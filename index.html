@@ -175,7 +175,7 @@ footer{background:#26241f;color:#eae5dc;padding:48px 0 22px}
 <div class="footgrid">
 <div><div class="footbrand">LUM<span>É</span>RA</div><p class="foottext" id="footText">متجر إلكتروني يقدّم تجربة تسوّق هادئة وأنيقة.</p></div>
 <div class="footcol"><h4 id="quickTitle">روابط سريعة</h4><a href="#home" id="footHome">الرئيسية</a><a href="#shop" id="footShop">تسوق الآن</a><a href="#about" id="footAbout">عن المتجر</a></div>
-<div class="footcol"><h4 id="contactTitle">تواصل معنا</h4><a href="mailto:hello@lumera-store.com">hello@lumera-store.com</a></div>
+<div class="footcol"><h4 id="contactTitle">تواصل معنا</h4><a href="mailto:hello@lumera-store.com">hello@lumera-store.com</a><a href="https://wa.me/971521515003" target="_blank" rel="noopener">واتساب المتجر: 052 151 5003</a></div>
 </div>
 <div class="copyright"><span>© <span id="year"></span> LUMÉRA. <span id="rights">جميع الحقوق محفوظة.</span></span><span id="country">الإمارات العربية المتحدة</span></div>
 </div></footer>
@@ -195,8 +195,8 @@ footer{background:#26241f;color:#eae5dc;padding:48px 0 22px}
 <label>رقم الهاتف<input id="customerPhone" required type="tel" maxlength="25" autocomplete="tel"></label>
 <label>عنوان التوصيل<textarea id="customerAddress" required maxlength="500"></textarea></label>
 <label>ملاحظات (اختياري)<textarea id="customerNote" maxlength="500"></textarea></label>
-<div id="checkoutWarning" class="status error">إعداد رقم واتساب المتجر مطلوب قبل تفعيل إرسال الطلب.</div>
-<button class="btn gold" type="submit" id="sendOrderBtn" disabled>إرسال الطلب عبر واتساب</button>
+<div id="checkoutWarning" class="status ok">سيتم إرسال الطلب مباشرة إلى واتساب المتجر.</div>
+<button class="btn gold" type="submit" id="sendOrderBtn">إرسال الطلب عبر واتساب</button>
 </form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -204,7 +204,9 @@ footer{background:#26241f;color:#eae5dc;padding:48px 0 22px}
 "use strict";
 const SUPABASE_URL = "https://iudfcfthxwydkhurqzyp.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3GW0ZoN6vTz88eXOOxH-Ow_f_0VGiFz";
-const WHATSAPP_NUMBER = "";
+
+/* رقم واتساب LUMÉRA بصيغة دولية دون + أو أصفار البداية */
+const WHATSAPP_NUMBER = "971521515003";
 
 const $ = id => document.getElementById(id);
 const state = {lang:"ar",products:[],cart:[],category:"all",search:"",sort:"default",supabase:null};
@@ -307,13 +309,13 @@ function openProduct(id){
 function closeModal(id){$(id).classList.remove("show")}
 function checkout(){
  if(!cartRows().length)return;closeCart();
- $("checkoutWarning").textContent=t("يجب إضافة رقم واتساب المتجر في إعدادات الكود أولاً.","Configure the store WhatsApp number in the code first.");
- $("sendOrderBtn").disabled=!/^\d{8,15}$/.test(WHATSAPP_NUMBER);
+ $("checkoutWarning").textContent=t("سيتم إرسال تفاصيل الطلب مباشرة إلى واتساب المتجر.","Your order details will be sent directly to the store WhatsApp.");
+ $("sendOrderBtn").disabled=false;
  $("checkoutModal").classList.add("show");
 }
 function sendOrder(e){
  e.preventDefault();
- if(!/^\d{8,15}$/.test(WHATSAPP_NUMBER)){alert(t("لم يتم إعداد رقم واتساب المتجر بعد.","Store WhatsApp number is not configured."));return}
+ if(!/^\d{8,15}$/.test(WHATSAPP_NUMBER)){alert(t("رقم واتساب المتجر غير صحيح.","Store WhatsApp number is invalid."));return}
  const name=safeText($("customerName").value),phone=safeText($("customerPhone").value),address=safeText($("customerAddress").value),note=safeText($("customerNote").value);
  if(!name||!phone||!address)return;
  const rows=cartRows();if(!rows.length)return;
