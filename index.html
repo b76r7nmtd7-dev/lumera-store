@@ -237,7 +237,7 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 <option>الفجيرة</option>
 </select>
 </label>
-<label>عنوان التوصيل<textarea id="customerAddress" required maxlength="500"></textarea></label>
+<label>عنوان التوصيل<textarea id="customerAddress" required minlength="10" maxlength="500"></textarea></label>
 <label>ملاحظات (اختياري)<textarea id="customerNote" maxlength="500"></textarea></label>
 <div id="checkoutWarning" class="status">سيتم حفظ الطلب في المتجر ثم فتح واتساب.</div>
 <button class="btn gold" type="submit" id="sendOrderBtn">إرسال الطلب عبر واتساب</button>
@@ -542,6 +542,7 @@ function checkout(){
  $("checkoutWarning").className="status";
  $("checkoutWarning").textContent=t("سيتم حفظ الطلب في المتجر ثم فتح واتساب.","Your order will be saved before WhatsApp opens.");
  $("sendOrderBtn").disabled=false;
+ $("sendOrderBtn").textContent=t("إرسال الطلب عبر واتساب","Send order via WhatsApp");
  $("checkoutModal").classList.add("show");
 }
 
@@ -666,7 +667,7 @@ async function sendOrder(event){
    "error"
   );
 
- warning.textContent += " | " + (error.code || "") + " " + (error.message || ""); button.disabled=false;
+ button.disabled=false;
   button.textContent=t("إرسال الطلب عبر واتساب","Send order via WhatsApp");
  }
 }
@@ -715,6 +716,19 @@ function language(lang){
  $("f3Text").textContent=t("وضوح في معلومات المنتجات والطلب.","Clear product and order information.");
  $("cartNote").textContent=t("سيتم تأكيد تفاصيل الطلب قبل إرساله.","Order details will be confirmed before sending.");
 
+ document.querySelectorAll(".nav a").forEach(a=>a.textContent=a.dataset[lang]);
+ $("cartBtn").firstChild.textContent=t("السلة ","Bag ");
+ $("footHome").textContent=t("الرئيسية","Home");
+ $("footShop").textContent=t("تسوق الآن","Shop");
+ $("footAbout").textContent=t("عن المتجر","About");
+ $("quickTitle").textContent=t("روابط سريعة","Quick links");
+ $("contactTitle").textContent=t("تواصل معنا","Contact us");
+ const labels=[["الاسم الكامل","Full name"],["رقم الهاتف","Phone"],["الإمارة","Emirate"],["عنوان التوصيل","Delivery address"],["ملاحظات (اختياري)","Notes (optional)"]];
+ document.querySelectorAll("#checkoutForm label").forEach((el,i)=>el.firstChild.textContent=t(...labels[i]));
+ const sorts=[["الترتيب الافتراضي","Default order"],["السعر: الأقل أولاً","Price: low to high"],["السعر: الأعلى أولاً","Price: high to low"],["الاسم","Name"]];
+ [...$("sortSelect").options].forEach((o,i)=>o.textContent=t(...sorts[i]));
+ $("sendOrderBtn").textContent=t("إرسال الطلب عبر واتساب","Send order via WhatsApp");
+ $("checkoutWarning").textContent=t("سيتم حفظ الطلب في المتجر ثم فتح واتساب.","Your order will be saved before WhatsApp opens.");
  renderCategories();
  renderProducts();
  renderCart();
