@@ -50,7 +50,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(248,246,242,.96);border-
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .product{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer}
 .product-img{height:280px;background:#eee9e1}
-.product-img img{width:100%;height:100%;object-fit:cover}
+.product-img img{width:100%;height:100%;object-fit:contain}
 .product-info{padding:14px}
 .product-title{font-size:17px;margin:0 0 7px}
 .product-desc{font-size:13px;color:var(--muted);min-height:20px}
@@ -89,7 +89,7 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 .modal-box{background:white;border-radius:12px;width:min(700px,100%);max-height:92vh;overflow:auto;position:relative;padding:24px}
 .modal-close{position:absolute;left:14px;top:14px}
 .detail{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
-.detail img{width:100%;max-height:430px;object-fit:cover}
+.detail img{width:100%;max-height:430px;object-fit:contain}
 .detail p{color:var(--muted);line-height:1.8}
 .checkout-fields{display:grid;gap:12px;margin-top:15px}
 .checkout-fields label{font-size:14px;color:var(--muted)}
@@ -170,6 +170,16 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 <div class="feature"><div>◇</div><b id="f2Title">تجربة سهلة</b><span id="f2Text">تصفّح واضح وخطوات شراء بسيطة.</span></div>
 <div class="feature"><div>♡</div><b id="f3Title">نهتم بثقتك</b><span id="f3Text">وضوح في معلومات المنتجات والطلب.</span></div>
 </section>
+<section class="wrap section" id="policy">
+<div class="status">
+<h2 data-ar="سياسة التوصيل والاستبدال" data-en="Delivery and returns policy">سياسة التوصيل والاستبدال</h2>
+<p data-ar="التوصيل: من 2 إلى 4 أيام عمل داخل الإمارات، برسوم 20 درهمًا، والدفع عند الاستلام." data-en="Delivery: 2 to 4 business days within the UAE, AED 20 fee, cash on delivery.">التوصيل: من 2 إلى 4 أيام عمل داخل الإمارات، برسوم 20 درهمًا، والدفع عند الاستلام.</p>
+<p data-ar="الاستبدال والإرجاع: خلال 7 أيام من الاستلام، بشرط أن تكون العباية غير ملبوسة وبحالتها الأصلية." data-en="Exchange and return: within 7 days of receipt, if the abaya is unworn and in its original condition.">الاستبدال والإرجاع: خلال 7 أيام من الاستلام، بشرط أن تكون العباية غير ملبوسة وبحالتها الأصلية.</p>
+<p data-ar="عند تغيير المقاس أو الرأي: رسوم التوصيل على العميل." data-en="Change of size or mind: the customer pays the delivery fee.">عند تغيير المقاس أو الرأي: رسوم التوصيل على العميل.</p>
+<p data-ar="عند وجود عيب أو اختلاف عن الوصف: يتحمل المتجر كل التكاليف، مع استبدال المنتج أو استرداد المبلغ كاملًا." data-en="Defective or not as described: the store covers all costs, with a replacement or a full refund.">عند وجود عيب أو اختلاف عن الوصف: يتحمل المتجر كل التكاليف، مع استبدال المنتج أو استرداد المبلغ كاملًا.</p>
+<p data-ar="لا تنتقص هذه السياسة من حقوقك المقررة في قوانين دولة الإمارات." data-en="This policy does not limit your rights under UAE law.">لا تنتقص هذه السياسة من حقوقك المقررة في قوانين دولة الإمارات.</p>
+</div>
+</section>
 </main>
 
 <footer id="contact">
@@ -184,6 +194,7 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 <a href="#home" id="footHome">الرئيسية</a>
 <a href="#shop" id="footShop">تسوق الآن</a>
 <a href="#about" id="footAbout">عن المتجر</a>
+<a href="#policy" data-ar="التوصيل والاستبدال" data-en="Delivery and returns">التوصيل والاستبدال</a>
 </div>
 <div class="footcol">
 <h4 id="contactTitle">تواصل معنا</h4>
@@ -732,7 +743,7 @@ function language(lang){
  $("f3Text").textContent=t("وضوح في معلومات المنتجات والطلب.","Clear product and order information.");
  $("cartNote").textContent=t("سيتم تأكيد تفاصيل الطلب قبل إرساله.","Order details will be confirmed before sending.");
 
- document.querySelectorAll(".nav a").forEach(a=>a.textContent=a.dataset[lang]);
+ document.querySelectorAll(".nav a, #policy [data-ar], .footcol a[data-ar]").forEach(a=>a.textContent=a.dataset[lang]);
  $("cartBtn").firstChild.textContent=t("السلة ","Bag ");
  $("footHome").textContent=t("الرئيسية","Home");
  $("footShop").textContent=t("تسوق الآن","Shop");
