@@ -325,7 +325,7 @@ function showProductStatus(message,type=""){
 function readCart(){
  try{
   const data=JSON.parse(localStorage.getItem("lumera-cart")||"[]");
-  return Array.isArray(data)?data.filter(x=>x&&typeof x.id==="string"&&Number.isInteger(x.qty)&&x.qty>0):[];
+  return Array.isArray(data)?data.filter(x=>x&&typeof x.id==="string"&&Number.isInteger(x.qty)&&x.qty>0).map(x=>({id:x.id,qty:Math.min(4,x.qty)})):[];
  }catch{return []}
 }
 
@@ -448,7 +448,7 @@ function addToCart(id){
  if(!product)return;
 
  const existing=state.cart.find(item=>item.id===product.id);
- if(existing)existing.qty=Math.min(99,existing.qty+1);
+ if(existing)existing.qty=Math.min(4,existing.qty+1);
  else state.cart.push({id:product.id,qty:1});
 
  saveCart();
@@ -501,7 +501,7 @@ $("cartItems").addEventListener("click",event=>{
  const item=state.cart.find(x=>x.id===button.dataset.id);
  if(!item)return;
 
- if(button.dataset.act==="plus")item.qty=Math.min(99,item.qty+1);
+ if(button.dataset.act==="plus")item.qty=Math.min(4,item.qty+1);
  if(button.dataset.act==="minus")item.qty=Math.max(0,item.qty-1);
  if(button.dataset.act==="remove"||item.qty===0){
   state.cart=state.cart.filter(x=>x.id!==button.dataset.id);
