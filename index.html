@@ -236,6 +236,15 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 <option>الفجيرة</option>
 </select>
 </label>
+<label>المقاس
+<select id="customerSize" required>
+<option value="">اختر المقاس</option>
+<option>52</option>
+<option>54</option>
+<option>56</option>
+<option>58</option>
+</select>
+</label>
 <label>عنوان التوصيل<textarea id="customerAddress" required minlength="10" maxlength="500"></textarea></label>
 <label>ملاحظات (اختياري)<textarea id="customerNote" maxlength="500"></textarea></label>
 <div id="checkoutWarning" class="status">سيتم حفظ الطلب في المتجر ثم فتح واتساب.</div>
@@ -569,11 +578,12 @@ async function sendOrder(event){
  const name=safeText($("customerName").value);
  const phone=safeText($("customerPhone").value);
  const emirate=safeText($("customerEmirate").value);
+ const size=safeText($("customerSize").value);
  const address=safeText($("customerAddress").value);
  const note=safeText($("customerNote").value);
  const rows=cartRows();
 
- if(!name||!phone||!emirate||!address||!rows.length)return;
+ if(!name||!phone||!emirate||!size||!address||!rows.length)return;
 
  if(!state.supabase){
   showWarning(t("تعذر الاتصال بقاعدة البيانات. أعد تحميل الصفحة.","Database connection unavailable. Reload the page."),"error");
@@ -598,6 +608,7 @@ async function sendOrder(event){
   `الاسم: ${name}`,
   `الهاتف: ${phone}`,
   `الإمارة: ${emirate}`,
+  `المقاس: ${size}`,
   `العنوان: ${address}`,
   "",
   "المنتجات:",
@@ -625,7 +636,7 @@ async function sendOrder(event){
    customer_phone:phone,
    emirate:emirate,
    delivery_address:address,
-   notes:note||null,
+   notes:("المقاس: "+size+(note?" | "+note:"")),
    items: rows.map(({item,product})=>({
   id: product.id, name: pname(product), qty: item.qty, price: product.price
 })),
@@ -728,10 +739,11 @@ function language(lang){
  $("footAbout").textContent=t("عن المتجر","About");
  $("quickTitle").textContent=t("روابط سريعة","Quick links");
  $("contactTitle").textContent=t("تواصل معنا","Contact us");
- const labels=[["الاسم الكامل","Full name"],["رقم الهاتف","Phone"],["الإمارة","Emirate"],["عنوان التوصيل","Delivery address"],["ملاحظات (اختياري)","Notes (optional)"]];
+ const labels=[["الاسم الكامل","Full name"],["رقم الهاتف","Phone"],["الإمارة","Emirate"],["المقاس","Size"],["عنوان التوصيل","Delivery address"],["ملاحظات (اختياري)","Notes (optional)"]];
  document.querySelectorAll("#checkoutForm label").forEach((el,i)=>el.firstChild.textContent=t(...labels[i]));
  const sorts=[["الترتيب الافتراضي","Default order"],["السعر: الأقل أولاً","Price: low to high"],["السعر: الأعلى أولاً","Price: high to low"],["الاسم","Name"]];
  [...$("sortSelect").options].forEach((o,i)=>o.textContent=t(...sorts[i]));
+  $("customerSize").options[0].textContent=t("اختر المقاس","Choose size");
  $("sendOrderBtn").textContent=t("إرسال الطلب عبر واتساب","Send order via WhatsApp");
  $("checkoutWarning").textContent=t("سيتم حفظ الطلب في المتجر ثم فتح واتساب.","Your order will be saved before WhatsApp opens.");
  renderCategories();
