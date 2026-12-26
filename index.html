@@ -622,6 +622,9 @@ async function sendOrder(event){
    emirate:emirate,
    delivery_address:address,
    notes:note||null,
+   items: rows.map(({item,product})=>({
+  id: product.id, name: pname(product), qty: item.qty, price: product.price
+})),
    subtotal:subtotal,
    delivery_fee:deliveryFee,
    total:total,
@@ -663,7 +666,7 @@ async function sendOrder(event){
    "error"
   );
 
-  button.disabled=false;
+ warning.textContent += " | " + (error.code || "") + " " + (error.message || ""); button.disabled=false;
   button.textContent=t("إرسال الطلب عبر واتساب","Send order via WhatsApp");
  }
 }
