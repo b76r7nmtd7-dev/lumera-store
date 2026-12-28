@@ -96,6 +96,8 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 .checkout-fields input,.checkout-fields textarea,.checkout-fields select{display:block;width:100%;border:1px solid var(--line);border-radius:5px;padding:12px;margin-top:5px;background:white;color:var(--ink)}
 .checkout-fields textarea{min-height:75px;resize:vertical}
 .note{font-size:12px}
+.size-list{display:grid;gap:12px}
+.size-row{font-size:14px;color:var(--muted)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){
 .nav{display:none}.head{height:66px}.brand{font-size:25px}
@@ -247,15 +249,7 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 <option>الفجيرة</option>
 </select>
 </label>
-<label>المقاس
-<select id="customerSize" required>
-<option value="">اختر المقاس</option>
-<option>52</option>
-<option>54</option>
-<option>56</option>
-<option>58</option>
-</select>
-</label>
+<div id="sizeList" class="size-list"></div>
 <label>عنوان التوصيل<textarea id="customerAddress" required minlength="10" maxlength="500"></textarea></label>
 <label>ملاحظات (اختياري)<textarea id="customerNote" maxlength="500"></textarea></label>
 <div id="checkoutWarning" class="status">سيتم حفظ الطلب في المتجر ثم فتح واتساب.</div>
@@ -559,9 +553,38 @@ function closeModal(id){
  $(id).classList.remove("show");
 }
 
+const SIZES=["52","54","56","58"];
+
+/* خانة مقاس لكل قطعة في السلة */
+function renderSizes(){
+ const box=$("sizeList");
+ const chosen={};
+ box.querySelectorAll("select").forEach(s=>chosen[s.dataset.key]=s.value);
+ box.innerHTML="";
+ cartRows().forEach(({item,product})=>{
+  for(let n=1;n<=item.qty;n++){
+   const row=document.createElement("div");
+   row.className="size-row";
+   const title=t("المقاس","Size")+" — "+pname(product)+(item.qty>1?" ("+t("قطعة","piece")+" "+n+")":"");
+   row.textContent=title;
+   const select=document.createElement("select");
+   select.required=true;
+   select.dataset.id=item.id;
+   select.dataset.key=item.id+"#"+n;
+   select.setAttribute("aria-label",title);
+   select.add(new Option(t("اختر المقاس","Choose size"),""));
+   SIZES.forEach(v=>select.add(new Option(v,v)));
+   select.value=chosen[select.dataset.key]||"";
+   row.appendChild(select);
+   box.appendChild(row);
+  }
+ });
+}
+
 function checkout(){
  if(!cartRows().length)return;
  closeCart();
+ renderSizes();
  $("checkoutWarning").className="status";
  $("checkoutWarning").textContent=t("سيتم حفظ الطلب في المتجر ثم فتح واتساب.","Your order will be saved before WhatsApp opens.");
  $("sendOrderBtn").disabled=false;
@@ -589,12 +612,27 @@ async function sendOrder(event){
  const name=safeText($("customerName").value);
  const phone=safeText($("customerPhone").value);
  const emirate=safeText($("customerEmirate").value);
- const size=safeText($("customerSize").value);
  const address=safeText($("customerAddress").value);
  const note=safeText($("customerNote").value);
  const rows=cartRows();
 
- if(!name||!phone||!emirate||!size||!address||!rows.length)return;
+ const picks=[...$("sizeList").querySelectorAll("select")];
+ const pieces=rows.reduce((sum,{item})=>sum+item.qty,0);
+
+ if(!name||!phone||!emirate||!address||!rows.length||picks.length!==pieces||picks.some(s=>!s.value))return;
+
+ /* تجميع القطع المتشابهة حسب المنتج والمقاس */
+ const lines=[];
+ const sizeCount={};
+ rows.forEach(({item,product})=>{
+  const bySize={};
+  picks.filter(s=>s.dataset.id===item.id).forEach(s=>{
+   bySize[s.value]=(bySize[s.value]||0)+1;
+   sizeCount[s.value]=(sizeCount[s.value]||0)+1;
+  });
+  Object.entries(bySize).forEach(([size,qty])=>lines.push({product,size,qty}));
+ });
+ const sizeSummary=Object.entries(sizeCount).map(([size,qty])=>qty>1?size+" × "+qty:size).join("، ");
 
  if(!state.supabase){
   showWarning(t("تعذر الاتصال بقاعدة البيانات. أعد تحميل الصفحة.","Database connection unavailable. Reload the page."),"error");
@@ -609,8 +647,8 @@ async function sendOrder(event){
  const total=Number((subtotal+deliveryFee).toFixed(2));
  const orderNumber="LUM-"+Date.now().toString().slice(-8);
 
- const productLines=rows.map(({item,product})=>
-  `• ${pname(product)} × ${item.qty} — ${money(product.price*item.qty)}`
+ const productLines=lines.map(({product,size,qty})=>
+  `• ${pname(product)} — مقاس ${size} × ${qty} — ${money(product.price*qty)}`
  );
 
  const message=[
@@ -619,7 +657,6 @@ async function sendOrder(event){
   `الاسم: ${name}`,
   `الهاتف: ${phone}`,
   `الإمارة: ${emirate}`,
-  `المقاس: ${size}`,
   `العنوان: ${address}`,
   "",
   "المنتجات:",
@@ -647,10 +684,10 @@ async function sendOrder(event){
    customer_phone:phone,
    emirate:emirate,
    delivery_address:address,
-   notes:("المقاس: "+size+(note?" | "+note:"")),
-   items: rows.map(({item,product})=>({
-  id: product.id, name: pname(product), qty: item.qty, price: product.price
-})),
+   notes:("المقاس: "+sizeSummary+(note?" | "+note:"")),
+   items: lines.map(({product,size,qty})=>({
+    id: product.id, name: pname(product), size: size, qty: qty, price: product.price
+   })),
    subtotal:subtotal,
    delivery_fee:deliveryFee,
    total:total,
@@ -750,11 +787,11 @@ function language(lang){
  $("footAbout").textContent=t("عن المتجر","About");
  $("quickTitle").textContent=t("روابط سريعة","Quick links");
  $("contactTitle").textContent=t("تواصل معنا","Contact us");
- const labels=[["الاسم الكامل","Full name"],["رقم الهاتف","Phone"],["الإمارة","Emirate"],["المقاس","Size"],["عنوان التوصيل","Delivery address"],["ملاحظات (اختياري)","Notes (optional)"]];
+ const labels=[["الاسم الكامل","Full name"],["رقم الهاتف","Phone"],["الإمارة","Emirate"],["عنوان التوصيل","Delivery address"],["ملاحظات (اختياري)","Notes (optional)"]];
  document.querySelectorAll("#checkoutForm label").forEach((el,i)=>el.firstChild.textContent=t(...labels[i]));
  const sorts=[["الترتيب الافتراضي","Default order"],["السعر: الأقل أولاً","Price: low to high"],["السعر: الأعلى أولاً","Price: high to low"],["الاسم","Name"]];
  [...$("sortSelect").options].forEach((o,i)=>o.textContent=t(...sorts[i]));
-  $("customerSize").options[0].textContent=t("اختر المقاس","Choose size");
+ renderSizes();
  $("sendOrderBtn").textContent=t("إرسال الطلب عبر واتساب","Send order via WhatsApp");
  $("checkoutWarning").textContent=t("سيتم حفظ الطلب في المتجر ثم فتح واتساب.","Your order will be saved before WhatsApp opens.");
  renderCategories();
