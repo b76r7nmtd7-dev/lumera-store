@@ -112,6 +112,104 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 .copyright{flex-direction:column;gap:8px}.detail{grid-template-columns:1fr}
 .detail img{max-height:280px}
 }
+/* Premium depth system: controlled light, layered surfaces, and crisp geometry. */
+:root{--bg:#f5f2ec;--paper:#fffefa;--ink:#292720;--muted:#7d786e;--line:#e7e0d5;--gold:#a48655;--soft:#eee9df;--shadow-sm:0 4px 14px rgba(47,39,25,.055)}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:radial-gradient(ellipse at 50% -20%,#fffdf8 0,transparent 58%),var(--bg);letter-spacing:.005em}
+.announcement{background:linear-gradient(100deg,#eee8de,#f6f2eb 50%,#eee8de)}
+header{background:rgba(250,248,244,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 24px rgba(45,39,29,.045)}
+.nav a{position:relative;transition:color .2s ease}.nav a:hover{color:var(--gold)}
+.icon-btn{box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease}.icon-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #30291b18}
+.hero{padding-top:34px;padding-bottom:58px;perspective:1200px}
+.hero-card{position:relative;isolation:isolate;min-height:490px;border-radius:28px;background-image:linear-gradient(90deg,rgba(19,18,15,.76),rgba(25,23,19,.39) 43%,rgba(25,23,19,.04)),url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85');background-position:center 42%;box-shadow:0 30px 65px rgba(40,34,24,.19),0 8px 20px rgba(40,34,24,.1),inset 0 1px 0 rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7)}
+.hero-card:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.2);border-radius:19px;pointer-events:none}
+.hero-copy{padding:58px;max-width:620px;text-shadow:0 2px 18px rgba(0,0,0,.16)}.hero h1{line-height:1.25;text-wrap:balance}.hero p{color:rgba(255,255,255,.88)}
+.btn{border-radius:7px;box-shadow:0 8px 18px rgba(24,22,18,.12);transition:transform .2s ease,box-shadow .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(24,22,18,.19)}.btn.gold{background:linear-gradient(135deg,#b59a68,#927547)}
+.section{padding-top:34px;padding-bottom:68px}.field{border-radius:8px;box-shadow:inset 0 1px 2px rgba(40,34,25,.035),0 2px 6px rgba(40,34,25,.025);transition:border-color .2s,box-shadow .2s}.field:focus,.checkout-fields input:focus,.checkout-fields textarea:focus,.checkout-fields select:focus{outline:none;border-color:#b59a68;box-shadow:0 0 0 3px rgba(168,139,93,.14)}
+.status{border-radius:12px;box-shadow:var(--shadow-sm)}.grid{gap:22px}
+.product{position:relative;border-radius:14px;border-color:#ebe5db;box-shadow:0 5px 16px rgba(42,36,27,.055),0 1px 2px rgba(42,36,27,.04);transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s}.product:hover{transform:translateY(-7px);box-shadow:0 22px 38px rgba(42,36,27,.14),0 5px 12px rgba(42,36,27,.07);border-color:#d9cdb9}
+.product-img{position:relative;height:300px;background:linear-gradient(145deg,#f7f4ee,#ece6dc);overflow:hidden}.product-img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.15),transparent 45%,rgba(36,30,22,.035));pointer-events:none}.product-img img{transition:transform .55s cubic-bezier(.2,.7,.2,1);padding:8px}.product:hover .product-img img{transform:scale(1.045)}.product-info{padding:17px}
+.features{gap:18px;padding-bottom:76px}.feature{position:relative;overflow:hidden;border:1px solid #e6dfd3;border-radius:14px;background:linear-gradient(145deg,#f6f2eb,#eee9df);box-shadow:0 8px 22px rgba(47,39,25,.055),inset 0 1px rgba(255,255,255,.9);transition:transform .25s,box-shadow .25s}.feature:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(47,39,25,.09)}.feature>div{color:var(--gold);font-size:24px}
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-25px auto 30px;position:relative;z-index:2;width:min(1020px,calc(100% - 52px))}.trust-item{display:flex;align-items:center;gap:13px;padding:17px 20px;border:1px solid #e8e0d3;border-radius:12px;background:rgba(255,254,250,.96);box-shadow:0 12px 30px rgba(47,39,25,.09),inset 0 1px rgba(255,255,255,.9)}.trust-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:50%;background:#f1ece2;color:var(--gold);font-size:18px}.trust-item strong{display:block;font-size:14px}.trust-item small{display:block;color:var(--muted);margin-top:3px;font-size:12px}
+.mobile-menu-btn{display:none}.grand-total{border-top:1px solid var(--line);padding-top:12px;font-size:17px}.delivery-line{font-size:14px;color:var(--muted)}
+.product-assurance{display:grid;gap:8px;margin-top:22px;padding:14px;border-radius:9px;background:#f7f4ee;color:#686254;font-size:13px}
+footer{background:linear-gradient(145deg,#302e28,#211f1b 70%);box-shadow:0 -12px 36px rgba(42,36,27,.07)}.drawer{box-shadow:-24px 0 70px rgba(21,19,16,.2)}.modal-box{border:1px solid rgba(255,255,255,.7);border-radius:18px;box-shadow:0 32px 90px rgba(15,14,12,.28)}
+:focus-visible{outline:2px solid #a48655;outline-offset:3px}
+@media(max-width:900px){.hero-card{min-height:440px}.product-img{height:270px}}
+@media(max-width:650px){.hero{padding-top:20px;padding-bottom:38px}.hero-card{min-height:420px;border-radius:20px;background-position:58% center}.hero-card:after{inset:8px;border-radius:14px}.hero-copy{padding:27px}.product-img{height:215px}.product-info{padding:11px}}
+@media(max-width:650px){.head{position:relative}.mobile-menu-btn{display:inline-flex;padding:9px 10px}.mobile-menu-btn span{display:none}.nav.open{display:grid;position:absolute;top:calc(100% + 8px);right:0;left:0;gap:0;padding:8px 16px;background:#fffefa;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 38px rgba(38,32,23,.16)}.nav.open a{padding:13px 4px;border-bottom:1px solid #f0ece4}.nav.open a:last-child{border-bottom:0}.trust-strip{width:calc(100% - 38px);grid-template-columns:1fr;gap:8px;margin:-15px auto 22px}.trust-item{padding:12px 15px}.hero{padding-bottom:30px}.tools{grid-template-columns:1fr 1fr}.tools #searchInput{grid-column:1/-1}.grid{gap:12px}.product-img{height:235px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+/* LUMÉRA editorial direction: warm gallery, quiet type, and larger product imagery. */
+:root{--bg:#f4f1eb;--paper:#fffdf9;--ink:#25221e;--muted:#777166;--line:#e4ded3;--gold:#98794f;--soft:#eeeadf}
+body{background:#f7f5f0}
+.announcement{background:#292722;color:#f4efe5;border:0;padding:9px 12px;letter-spacing:.04em;font-size:12px}
+header{background:rgba(255,253,249,.94);border-bottom:1px solid #e7e2d9;box-shadow:none}
+.head{height:82px}.brand{font-size:30px;letter-spacing:4px}.nav{gap:31px}.nav a{font-size:14px;color:#49463f}
+.hero{width:min(1320px,calc(100% - 48px));padding-top:24px;padding-bottom:45px}
+.hero-card{min-height:570px;border:0;border-radius:3px;overflow:hidden;color:var(--ink);background-color:#f2eee6;background-image:linear-gradient(90deg,transparent 0 51%,#f2eee6 51% 100%),url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=90');background-position:center,center 38%;background-size:100% 100%,cover;box-shadow:none}
+.hero-card:after{display:none}.hero-card:before{z-index:0;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 0 49%,rgba(242,238,230,.12) 50%,rgba(242,238,230,0) 68%)}
+.hero-copy{position:relative;z-index:1;width:49%;max-width:600px;padding:68px 66px;text-shadow:none}
+.eyebrow{color:#88704a;font-size:11px;letter-spacing:3px}.hero h1{font-size:clamp(42px,5.2vw,70px);font-weight:500;line-height:1.2;letter-spacing:-.035em;margin:20px 0}.hero p{max-width:390px;color:#656056;font-size:16px;line-height:2}
+.btn.light{background:#292722;color:#fffdf9}.btn{border-radius:2px;padding:15px 25px;box-shadow:none}.btn:hover{box-shadow:0 8px 20px rgba(30,28,24,.13)}
+.trust-strip{width:min(1110px,calc(100% - 80px));margin:-13px auto 58px;gap:0;border-top:1px solid #e6e0d6;border-bottom:1px solid #e6e0d6;background:#fffdf9;box-shadow:0 12px 30px rgba(50,43,33,.045)}.trust-item{border:0;border-radius:0;box-shadow:none;background:transparent;padding:18px 24px}.trust-item+.trust-item{border-right:1px solid #ece6dc}.trust-icon{background:transparent;border:1px solid #e4dccd}
+.section{padding-top:30px;padding-bottom:70px}.section-head{align-items:end;margin-bottom:30px}.section h2{font-size:32px;font-weight:500}.kicker{font-size:10px;letter-spacing:2.6px;color:#8e744c}
+.tools{gap:9px}.field{border-radius:2px;border-color:#ddd7cb;background:#fffdf9;box-shadow:none;padding:12px 14px}.field:focus{box-shadow:0 0 0 2px #98794f24}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px}.product{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}.product:hover{transform:translateY(-3px);box-shadow:none;border-color:transparent}
+.product-img{height:390px;background:#eeeae2;border:1px solid #ece7de}.product-img img{object-fit:cover;padding:0;mix-blend-mode:multiply}.product-img:after{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%,rgba(32,28,22,.025))}.product-info{padding:13px 1px}.product-title{font-size:17px;font-weight:500}.product-desc{font-size:13px;color:#817c72}.product-bottom{margin-top:15px}.add{border-radius:2px;padding:9px 13px;background:transparent;border-color:#cfc6b8}.add:hover{background:#292722;border-color:#292722}
+.features{gap:0;padding-top:20px;border-top:1px solid #e5dfd5}.feature{border:0;border-radius:0;box-shadow:none;background:transparent;padding:25px 22px}.feature+.feature{border-right:1px solid #e5dfd5}.feature:hover{transform:none;box-shadow:none}
+footer{background:#292722;box-shadow:none}
+@media(max-width:900px){.hero-card{min-height:480px}.hero-copy{padding:48px 42px}.product-img{height:320px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-strip{width:calc(100% - 46px)}}
+@media(max-width:650px){.head{height:68px}.hero{width:calc(100% - 24px);padding-top:12px}.hero-card{min-height:590px;align-items:flex-end;background-image:linear-gradient(180deg,rgba(0,0,0,0) 0 37%,rgba(242,238,230,.94) 58% 100%),url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85');background-position:center,center top;background-size:100% 100%,cover}.hero-copy{width:100%;max-width:none;padding:28px 25px 34px}.hero h1{font-size:43px;margin:13px 0}.hero p{font-size:14px;line-height:1.8;margin:8px 0 18px}.trust-strip{width:calc(100% - 34px);margin:0 auto 38px;grid-template-columns:1fr}.trust-item{padding:12px 16px}.trust-item+.trust-item{border-right:0;border-top:1px solid #ece6dc}.section h2{font-size:27px}.grid{gap:20px 10px}.product-img{height:250px}.product-info{padding:11px 0}.product-title{font-size:15px}.product-desc{font-size:12px}.features{grid-template-columns:1fr}.feature{padding:16px}.feature+.feature{border-right:0;border-top:1px solid #e5dfd5}}
+/* Complete art direction: campaign cover, visual collection entry points, and commerce below. */
+body{background:#fbfaf8;color:#231f1c}
+.announcement{background:#4b2226;color:#fffaf4;font-size:11px;letter-spacing:.12em;padding:10px}
+header{background:#fbfaf8;border-bottom:1px solid #e8e3dd}.head{height:76px}.brand{font-size:30px;letter-spacing:4px}.nav{gap:32px}.nav a{font-size:13px;text-transform:none;color:#39342f}.actions{gap:10px}.icon-btn{border:0;border-radius:0;background:transparent;box-shadow:none;padding:10px 12px}.icon-btn:hover{background:#f1eee9;box-shadow:none}
+.hero{width:100%;padding:0;margin:0}.hero-card{min-height:min(720px,76vh);height:680px;border-radius:0;background-image:linear-gradient(90deg,rgba(18,15,14,.04),rgba(18,15,14,.02) 40%,rgba(18,15,14,.23)),url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2200&q=90');background-position:center 36%;background-size:cover;border:0;box-shadow:none;align-items:flex-end;justify-content:flex-start}
+.hero-card:before{display:block;z-index:0;background:linear-gradient(0deg,rgba(20,17,15,.35),transparent 22%)}.hero-copy{width:min(510px,44vw);max-width:none;margin:0 7.2vw 62px 0;padding:42px 46px;background:rgba(251,249,245,.96);border-right:4px solid #8e5558;box-shadow:0 20px 70px rgba(20,16,14,.12)}
+.eyebrow{color:#86575a;font-size:10px;letter-spacing:2.5px}.hero h1{font-size:clamp(46px,5.2vw,75px);line-height:1.16;font-weight:500;letter-spacing:-.04em;margin:18px 0}.hero p{font-size:15px;color:#6f6962;line-height:1.95;margin:0 0 24px}.btn.light{background:#4b2226;color:#fff}.hero-caption{position:absolute;left:6vw;bottom:36px;z-index:2;display:flex;gap:16px;align-items:center;color:#fff;font:10px "DM Sans",sans-serif;letter-spacing:2px}.hero-caption span:first-child{padding:9px 11px;border:1px solid #ffffff99}
+.collections{padding-top:84px;padding-bottom:74px}.collections-heading{text-align:center;margin-bottom:34px}.collections-heading .kicker{color:#946a6d}.collections-heading h2{font-size:34px;font-weight:500;margin:10px 0}.collections-heading p{color:#77716a;margin:0}.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.collection-card{position:relative;height:450px;overflow:hidden;background:#ebe6e0;color:#fff;text-decoration:none;display:flex;align-items:end;isolation:isolate}.collection-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,rgba(20,17,15,.67),transparent 50%)}.collection-card img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.collection-card:hover img{transform:scale(1.04)}.collection-copy{padding:25px 27px}.collection-copy small{font:10px "DM Sans",sans-serif;letter-spacing:2px;opacity:.78}.collection-copy h3{font-size:24px;font-weight:500;margin:9px 0}.collection-copy span{font-size:13px;border-bottom:1px solid #ffffff99;padding-bottom:4px}
+.trust-strip{margin:0 auto 70px;background:#f4f1ed;border:0;box-shadow:none;width:min(1150px,calc(100% - 64px))}.trust-item{padding:20px 25px}.trust-icon{color:#78474a;border-color:#d8c9c6}
+.section#shop{max-width:1320px;padding-top:62px}.section-head{align-items:end;padding-bottom:22px;border-bottom:1px solid #e7e1da}.section h2{font-size:36px}.sub{font-size:14px}.tools{display:grid;grid-template-columns:minmax(200px,1.3fr) minmax(150px,.8fr) minmax(175px,.9fr);width:min(600px,56%)}.field{min-width:0;width:100%;border:1px solid #e4ddd5;background:#fff;padding:13px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 22px}.product{background:transparent}.product-img{height:auto;aspect-ratio:4/5;position:relative;border:0;background:#f1efec;overflow:hidden}.product-img img{object-fit:cover;mix-blend-mode:normal;transition:transform .5s}.product:hover .product-img img{transform:scale(1.035)}.product-img:after{display:none}.product-info{padding:14px 0}.product-title{font-size:17px}.product-desc{margin:5px 0 12px}.product-bottom{border-top:1px solid #e9e4de;padding-top:12px}.add{border:1px solid #4b2226;color:#4b2226;font-size:13px;padding:10px 14px}.add:hover{background:#4b2226;color:white}
+.features{max-width:1240px;padding:38px 0 70px}.feature{padding:30px}.feature>div{color:#87585b}.feature b{font-size:17px}.feature span{line-height:1.8}.feature+.feature{border-right-color:#ded8d0}
+.status{background:#fff;border:1px solid #eee8e1;border-radius:2px;box-shadow:none}.status.ok{color:#536d57}
+@media(max-width:900px){.hero-card{height:600px;min-height:0}.hero-copy{width:min(460px,52vw);margin-right:4vw;padding:34px}.hero-caption{left:4vw}.collection-card{height:350px}.tools{width:100%;grid-template-columns:1fr 1fr 1fr}.section-head{display:grid}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.hero-card{height:690px;min-height:0;align-items:flex-end;background-image:linear-gradient(180deg,rgba(0,0,0,0) 0 37%,rgba(242,238,230,.94) 58% 100%),url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=90');background-position:55% top;background-size:100% 100%,cover}.hero-copy{width:calc(100% - 32px);margin:0 16px 45px 0;padding:27px 24px}.hero h1{font-size:46px}.hero p{font-size:14px}.hero-caption{left:18px;bottom:12px;font-size:8px}.collections{padding:54px 18px 45px}.collections-heading h2{font-size:28px}.collection-grid{grid-template-columns:1fr 1fr;gap:9px}.collection-card{height:270px}.collection-copy{padding:16px}.collection-copy h3{font-size:18px}.collection-copy span{font-size:11px}.trust-strip{width:calc(100% - 32px);margin-bottom:42px}.trust-item{padding:13px 15px}.section#shop{padding:40px 16px 56px}.section-head{gap:16px}.section h2{font-size:29px}.tools{grid-template-columns:1fr 1fr}.tools #searchInput{grid-column:1/-1}.grid{gap:28px 11px}.product-img{height:auto;aspect-ratio:3/4}.product-title{font-size:15px}.product-desc{min-height:0}.add{font-size:12px;padding:8px 10px}.features{padding:22px 18px 45px}.feature{padding:18px}.feature+.feature{border-right:0;border-top:1px solid #ded8d0}}
+</style>
+<style>
+/* Gold palette and abaya campaign image */
+:root{--gold:#92753f}
+.announcement{background:#8a6d3d;color:#fffaf4}
+.hero-card{background-image:linear-gradient(90deg,rgba(18,15,14,.04),rgba(18,15,14,.02) 40%,rgba(18,15,14,.23)),url('https://images.unsplash.com/photo-1752794674824-865d28b67680?auto=format&fit=crop&w=2200&q=90')}
+.hero-copy{border-right-color:#b49a60}
+.eyebrow,.collections-heading .kicker,.feature>div{color:#92753f}
+.btn.light{background:#8a6d3d;color:#fff}
+.trust-icon{color:#92753f;border-color:#d8d0c0}
+.add{border-color:#92753f;color:#806535}.add:hover{background:#92753f;color:#fff}
+@media(max-width:650px){.hero-card{background-image:linear-gradient(180deg,rgba(0,0,0,0) 0 37%,rgba(242,238,230,.94) 58% 100%),url('https://images.unsplash.com/photo-1752794674824-865d28b67680?auto=format&fit=crop&w=1200&q=90')}}
+</style>
+<style>
+/* Live-store layout: campaign collage, collection entry points, and trendsetters. */
+.hero-card{display:grid;grid-template-columns:.95fr 1.05fr;align-items:stretch;background:#f4f1eb;background-image:none}
+.hero-card:before{background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 45%)}
+.hero-copy{grid-column:1;align-self:center;width:auto;max-width:none;margin:0;padding:35px 36px;background:transparent;border-right:3px solid #b49a60;box-shadow:none}
+.hero-collage{grid-column:2;align-self:center;display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr;gap:10px;height:430px;padding:0 18px;overflow:hidden}
+.hero-tile{position:relative;min-height:0;margin:0;overflow:hidden;background:#e8e3dc;border:4px solid #fffdf9;box-shadow:0 5px 18px rgba(38,31,22,.13)}
+.hero-tile.tile-1{grid-row:auto}
+.hero-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(24,20,16,.52));pointer-events:none}
+.hero-collage img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;background:#e8e3dc;transition:transform .5s}
+.hero-tile:hover img{transform:scale(1.04)}
+.hero-tile figcaption{position:absolute;z-index:1;right:8px;bottom:8px;padding:5px 8px;background:rgba(180,154,96,.94);color:white;font-size:10px;letter-spacing:.03em}
+.collection-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero-caption{position:absolute;left:4vw;right:auto;bottom:20px;z-index:2;margin:0;color:#79633d;flex-direction:row;align-items:center;gap:12px}
+.featured{padding-top:60px;padding-bottom:65px}
+.featured-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px;border-bottom:1px solid #e7e1da;padding-bottom:18px}
+.featured-heading h2{margin:8px 0;font-size:34px;font-weight:500}.featured-heading p{margin:0;color:#77716a;font-size:14px}.featured-heading>a{color:#775b29;text-decoration:none;border-bottom:1px solid #b49a60;padding-bottom:6px;font-size:13px}
+.featured-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.featured-grid .product-img{aspect-ratio:4/5}.featured-grid .product-title{font-size:15px}.featured-grid .product-desc{display:none}.featured-grid .product-bottom{margin-top:9px}
+.product-sale{position:absolute;z-index:2;top:12px;right:12px;padding:6px 10px;background:#b49a60;color:#fff;font-size:11px;letter-spacing:.04em}
+.copyright #imageCredit{flex-basis:100%;font-size:11px;color:#c8c1b5}.copyright #imageCredit a{color:#d9c394;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.hero-card{grid-template-columns:.9fr 1.1fr;height:570px;min-height:0}.hero-copy{padding:24px}.hero-collage{height:350px;padding:0 8px;gap:7px}.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.hero-card{display:block;height:680px;min-height:0;background:#f4f1eb}.hero-collage{position:absolute;top:24px;right:16px;left:16px;width:auto;height:310px;padding:0;gap:8px}.hero-tile{border-width:3px}.hero-tile figcaption{font-size:9px;right:5px;bottom:5px;padding:4px 6px}.hero-copy{position:absolute;right:14px;left:14px;bottom:46px;width:auto;margin:0;padding:24px 20px;background:rgba(251,249,245,.96);border-right:3px solid #b49a60}.hero h1{font-size:43px;margin:12px 0}.hero p{margin-bottom:16px}.hero-caption{position:absolute;left:16px;right:auto;bottom:12px;margin:0;align-items:flex-start;font-size:8px}.featured{padding:42px 16px 48px}.featured-heading{align-items:start;flex-direction:column;gap:12px}.featured-heading h2{font-size:28px}.featured-grid{gap:20px 11px}.featured-grid .product-title{font-size:14px}.product-sale{top:8px;right:8px;font-size:10px;padding:5px 8px}}
 </style>
 </head>
 <body>
@@ -120,13 +218,14 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 <header>
 <div class="wrap head">
 <a class="brand" href="#">LUM<span>É</span>RA</a>
-<nav class="nav">
+<nav class="nav" id="mainNav">
 <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
 <a href="#shop" data-ar="تسوق الآن" data-en="Shop">تسوق الآن</a>
 <a href="#about" data-ar="عن المتجر" data-en="About">عن المتجر</a>
 <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
 </nav>
 <div class="actions">
+<button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNav">☰ <span>القائمة</span></button>
 <button class="icon-btn" id="langBtn">EN</button>
 <button class="icon-btn" id="cartBtn">السلة <span class="count" id="cartCount">0</span></button>
 </div>
@@ -134,15 +233,23 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 </header>
 
 <main>
-<section class="wrap hero" id="home">
+<section class="hero" id="home">
 <div class="hero-card">
 <div class="hero-copy">
-<div class="eyebrow">THE LUMÉRA EDIT</div>
-<h1 id="heroTitle">أناقة تُشبهك،<br>وتفاصيل تبقى.</h1>
-<p id="heroText">اكتشف اختياراتنا بعناية، وصمّم لحظاتك اليومية بلمسة من الرقي والبساطة.</p>
+<div class="eyebrow">LUMÉRA · NEW SEASON</div>
+<h1 id="heroTitle">حضورٌ هادئ.<br>أثرٌ لا يُنسى.</h1>
+<p id="heroText">عبايات مختارة بعناية، صُمّمت لترافق لحظاتك بثقة وأناقة.</p>
 <a class="btn light" href="#shop" id="heroCta">اكتشف المجموعة</a>
 </div>
+<div class="hero-collage" id="heroCollage" aria-hidden="true"></div>
+<div class="hero-caption"><span>01 / 03</span><span>THE LUMÉRA COLLECTION</span></div>
 </div>
+</section>
+
+<section class="trust-strip" aria-label="مزايا التسوق">
+<div class="trust-item"><span class="trust-icon">◇</span><div><strong>توصيل داخل الإمارات</strong><small>خلال 2–4 أيام عمل</small></div></div>
+<div class="trust-item"><span class="trust-icon">↺</span><div><strong>استبدال وإرجاع واضح</strong><small>خلال 7 أيام من الاستلام</small></div></div>
+<div class="trust-item"><span class="trust-icon">♡</span><div><strong>الدفع عند الاستلام</strong><small>رسوم توصيل ثابتة 20 درهم</small></div></div>
 </section>
 
 <section class="wrap section" id="shop">
@@ -207,6 +314,7 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 <div class="copyright">
 <span>© <span id="year"></span> LUMÉRA. <span id="rights">جميع الحقوق محفوظة.</span></span>
 <span id="country">الإمارات العربية المتحدة</span>
+<small id="imageCredit">صور العبايات من <a href="https://www.freepixel.com/images/free-photos-an-array-of-beautiful-and-colorful-muslim-womens-clothing-specifically-abayas-hanging-on-a-store-rac-100341436" target="_blank" rel="noopener">FreePixel</a>، والإكسسوارات من <a href="https://unsplash.com/photos/collection-of-assorted-gold-earrings-and-jewelry-in-a-box-v5V99uy_Qus" target="_blank" rel="noopener">Unsplash</a>.</small>
 </div>
 </div>
 </footer>
@@ -217,6 +325,8 @@ footer{background:#26241f;color:#eae5dc;padding:42px 0 20px}
 <div class="cart-items" id="cartItems"></div>
 <div class="cart-total">
 <div class="total-line"><span id="subtotalLabel">المجموع</span><span id="cartTotal">0.00 AED</span></div>
+<div class="total-line delivery-line"><span id="deliveryLabel">التوصيل</span><span id="deliveryTotal">20.00 AED</span></div>
+<div class="total-line grand-total"><span id="grandLabel">الإجمالي</span><span id="grandTotal">20.00 AED</span></div>
 <button class="btn gold" style="width:100%" id="checkoutBtn">إتمام الطلب</button>
 <p class="note" id="cartNote">سيتم تأكيد تفاصيل الطلب قبل إرساله.</p>
 </div>
@@ -366,43 +476,68 @@ function renderProducts(){
  }
 
  showProductStatus(`${list.length} ${t("منتج","products")}`,"ok");
+ list.forEach(p=>grid.appendChild(createProductCard(p)));
+}
 
- list.forEach(p=>{
-  const card=document.createElement("article");
-  card.className="product";
-  card.tabIndex=0;
-  const img=p.image||"https://placehold.co/700x850/f1ede6/8a806f?text=LUMERA";
+function productStillImage(p){
+ const text=[p?.name_ar,p?.name_en,p?.category_ar,p?.category_en,p?.description_ar,p?.description_en].join(" ");
+ return /اكسسوار|إكسسوار|accessor|jewel|necklace|bracelet|earring|شنطة|حقيبة/i.test(text)
+  ? "https://images.unsplash.com/photo-1778182530965-b7dd00070c17?auto=format&fit=crop&w=1200&q=85"
+  : "https://cdn.freepixel.com/preview/free-photos-an-array-of-beautiful-and-colorful-muslim-womens-clothing-specifically-abayas-hanging-on-a-store-rac-preview-100341436.jpg";
+}
 
-  card.innerHTML=`
-   <div class="product-img">
-    <img loading="lazy" src="${escapeHTML(img)}" alt="${escapeHTML(pname(p))}">
-   </div>
-   <div class="product-info">
-    <h3 class="product-title">${escapeHTML(pname(p))}</h3>
-    <p class="product-desc">${escapeHTML(pdesc(p))}</p>
-    <div class="price-row">
-     <span class="price">${money(p.price)}</span>
-     ${p.old_price>p.price?`<span class="old-price">${money(p.old_price)}</span>`:""}
-    </div>
-    <div class="product-bottom">
-     <small>${escapeHTML(pcat(p))}</small>
-     <button class="add" type="button">${t("أضف للسلة","Add to bag")}</button>
-    </div>
-   </div>`;
+function createProductCard(p){
+ const card=document.createElement("article");
+ card.className="product";
+ card.tabIndex=0;
+ const img=p.image||"https://placehold.co/700x850/f1ede6/8a806f?text=LUMERA";
+ const discount=p.old_price>p.price&&p.old_price>0?Math.round((1-p.price/p.old_price)*100):0;
+ card.innerHTML=`
+  <div class="product-img">
+   ${discount?`<span class="product-sale">${t("خصم","Save")} ${discount}%</span>`:""}
+   <img loading="lazy" src="${escapeHTML(img)}" alt="${escapeHTML(pname(p))}">
+  </div>
+  <div class="product-info">
+   <h3 class="product-title">${escapeHTML(pname(p))}</h3>
+   <p class="product-desc">${escapeHTML(pdesc(p))}</p>
+   <div class="price-row"><span class="price">${money(p.price)}</span>${p.old_price>p.price?`<span class="old-price">${money(p.old_price)}</span>`:""}</div>
+   <div class="product-bottom"><small>${escapeHTML(pcat(p))}</small><button class="add" type="button">${t("أضف للسلة","Add to bag")}</button></div>
+  </div>`;
+ card.querySelector("img").addEventListener("error",e=>{e.target.src="https://placehold.co/700x850/f1ede6/8a806f?text=LUMERA";});
+ card.addEventListener("click",e=>{if(e.target.closest("button"))addToCart(p.id);else openProduct(p.id);});
+ card.addEventListener("keydown",e=>{if(e.key==="Enter")openProduct(p.id);});
+ return card;
+}
 
-  card.querySelector("img").addEventListener("error",e=>{
-   e.target.src="https://placehold.co/700x850/f1ede6/8a806f?text=LUMERA";
-  });
+function renderFeaturedProducts(){
+ const grid=$("featuredGrid");
+ if(!grid)return;
+ const live=state.products.filter(p=>p.active);
+ const kinds=[
+  {key:"abaya",match:/عباي|abaya/,label:t("تصاميم عبايات","Abaya designs"),src:"https://cdn.freepixel.com/preview/free-photos-an-array-of-beautiful-and-colorful-muslim-womens-clothing-specifically-abayas-hanging-on-a-store-rac-preview-100341436.jpg"},
+  {key:"accessory",match:/اكسسوار|إكسسوار|accessor|jewel|necklace|bracelet|earring|شنطة|حقيبة/,label:t("إكسسوارات ذهبية","Gold accessories"),src:"https://images.unsplash.com/photo-1778182530965-b7dd00070c17?auto=format&fit=crop&w=1500&q=85"}
+ ];
+ const picks=kinds.map(kind=>{
+  const product=live.find(p=>kind.match.test([p.name_ar,p.name_en,p.category_ar,p.category_en,p.description_ar,p.description_en].join(" ")));
+  return product?{...kind,category:pcat(product)}:null;
+ }).filter(Boolean);
+ grid.innerHTML=picks.map((item,index)=>`<a class="collection-card featured-still-life" href="#shop" data-category="${escapeHTML(item.category)}"><img loading="lazy" src="${item.src}" alt="${escapeHTML(item.label)}"><div class="collection-copy"><small>${String(index+1).padStart(2,"0")} · LUMÉRA</small><h3>${escapeHTML(item.label)}</h3><span>${t("تسوّقي الآن","Shop now")} ↗</span></div></a>`).join("");
+ grid.querySelectorAll("[data-category]").forEach(card=>card.addEventListener("click",()=>{
+  state.category=card.dataset.category;
+  $("categorySelect").value=state.category;
+  renderProducts();
+ }));
+ $("featured").hidden=!picks.length;
+}
 
-  card.addEventListener("click",e=>{
-   if(e.target.closest("button"))addToCart(p.id);
-   else openProduct(p.id);
-  });
-  card.addEventListener("keydown",e=>{
-   if(e.key==="Enter")openProduct(p.id);
-  });
-  grid.appendChild(card);
- });
+function renderHeroCollage(){
+ const grid=$("heroCollage");
+ const stills=[
+  {src:"https://cdn.freepixel.com/preview/free-photos-an-array-of-beautiful-and-colorful-muslim-womens-clothing-specifically-abayas-hanging-on-a-store-rac-preview-100341436.jpg",alt:t("عبايات معلّقة على علاقات","Abayas displayed on hangers"),label:t("تصاميم عبايات","Abaya designs")},
+  {src:"https://images.unsplash.com/photo-1778182530965-b7dd00070c17?auto=format&fit=crop&w=1500&q=85",alt:t("تشكيلة مجوهرات ذهبية","A collection of gold jewellery"),label:t("إكسسوارات ذهبية","Gold accessories")}
+ ];
+ grid.innerHTML=stills.map((item,index)=>`<figure class="hero-tile tile-${index+1}"><img loading="lazy" src="${item.src}" alt="${escapeHTML(item.alt)}"><figcaption>${escapeHTML(item.label)}</figcaption></figure>`).join("");
+ grid.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>img.closest(".hero-tile")?.classList.add("image-unavailable")));
 }
 
 function renderCategories(){
@@ -413,7 +548,36 @@ function renderCategories(){
   categories.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
  select.value=categories.includes(previous)?previous:"all";
  state.category=select.value;
+ renderCollectionTiles(categories);
+ renderHeroCollage();
+ renderFeaturedProducts();
 }
+
+function renderCollectionTiles(categories){
+ const grid=$("collectionGrid");
+ if(!grid)return;
+ const picks=categories.map(category=>{
+  const product=state.products.find(p=>p.active&&pcat(p)===category);
+  const text=[category,product?.name_ar,product?.name_en,product?.category_ar,product?.category_en].join(" ").toLowerCase();
+  const kind=/عباي|abaya/.test(text)?"abaya":/اكسسوار|إكسسوار|accessor|jewel|necklace|bracelet|earring|شنطة|حقيبة/.test(text)?"accessory":"";
+  return {category,product,kind};
+ }).filter(item=>item.product&&item.kind).slice(0,4);
+ grid.innerHTML=picks.map(({category,product,kind},index)=>`
+  <a class="collection-card" href="#shop" data-category="${escapeHTML(category)}">
+   <img loading="lazy" src="${kind==="accessory"?"https://images.unsplash.com/photo-1778182530965-b7dd00070c17?auto=format&fit=crop&w=1200&q=85":"https://cdn.freepixel.com/preview/free-photos-an-array-of-beautiful-and-colorful-muslim-womens-clothing-specifically-abayas-hanging-on-a-store-rac-preview-100341436.jpg"}" alt="${kind==="accessory"?t("إكسسوارات ذهبية","Gold accessories"):t("عبايات معلّقة على علاقات","Abayas displayed on hangers")}">
+   <div class="collection-copy"><small>${String(index+1).padStart(2,"0")} · LUMÉRA</small><h3>${escapeHTML(category)}</h3><span>${t("اكتشفي المجموعة","Explore collection")} ↗</span></div>
+  </a>`).join("");
+ $("collectionsTitle").textContent=t("تصفّحي حسب المجموعة","Explore by collection");
+ document.querySelector(".collections-heading p").textContent=t("قطع تعبّر عنك، لكل وقت ومناسبة.","Pieces that feel like you, for every moment.");
+}
+
+$("collectionGrid")?.addEventListener("click",event=>{
+ const card=event.target.closest("[data-category]");
+ if(!card)return;
+ state.category=card.dataset.category;
+ $("categorySelect").value=state.category;
+ renderProducts();
+});
 
 async function loadProducts(){
  showProductStatus(t("جارٍ تحميل المنتجات...","Loading products..."));
@@ -467,21 +631,22 @@ function renderCart(){
  $("cartCount").textContent=state.cart.reduce((sum,item)=>sum+item.qty,0);
  $("cartItems").innerHTML="";
 
+ const subtotal=rows.reduce((sum,{item,product})=>sum+product.price*item.qty,0);
+ $("cartTotal").textContent=money(subtotal);
+ $("deliveryTotal").textContent=money(rows.length?DELIVERY_FEE:0);
+ $("grandTotal").textContent=money(subtotal+(rows.length?DELIVERY_FEE:0));
+
  if(!rows.length){
   $("cartItems").innerHTML=`<div class="empty">${t("سلتك فارغة حالياً.","Your cart is empty.")}</div>`;
-  $("cartTotal").textContent=money(0);
   return;
  }
 
- let subtotal=0;
-
  rows.forEach(({item,product})=>{
-  subtotal+=product.price*item.qty;
   const element=document.createElement("div");
   element.className="cart-item";
 
   element.innerHTML=`
-   <img src="${escapeHTML(product.image||"https://placehold.co/200x250/f1ede6/8a806f?text=LUMERA")}" alt="">
+   <img src="${escapeHTML(product.image||"https://placehold.co/200x250/f1ede6/8a806f?text=LUMERA")}" alt="${escapeHTML(pname(product))}">
    <div>
     <h4>${escapeHTML(pname(product))}</h4>
     <small>${money(product.price)}</small>
@@ -496,7 +661,6 @@ function renderCart(){
   $("cartItems").appendChild(element);
  });
 
- $("cartTotal").textContent=money(subtotal);
 }
 
 $("cartItems").addEventListener("click",event=>{
@@ -531,12 +695,13 @@ function openProduct(id){
 
  $("productDetail").innerHTML=`
   <div class="detail">
-   <img src="${escapeHTML(product.image||"https://placehold.co/700x850/f1ede6/8a806f?text=LUMERA")}" alt="">
+   <img src="${escapeHTML(product.image||"https://placehold.co/700x850/f1ede6/8a806f?text=LUMERA")}" alt="${escapeHTML(pname(product))}">
    <div>
     <div class="kicker">${escapeHTML(pcat(product))}</div>
     <h2>${escapeHTML(pname(product))}</h2>
     <p>${escapeHTML(pdesc(product))}</p>
     <span class="price">${money(product.price)}</span>
+   <div class="product-assurance"><span>✓ ${t("توصيل خلال 2–4 أيام عمل","Delivery in 2–4 business days")}</span><span>✓ ${t("استبدال أو إرجاع خلال 7 أيام","Exchange or return within 7 days")}</span></div>
     <br><br>
     <button class="btn gold" id="detailAdd">${t("أضف للسلة","Add to bag")}</button>
    </div>
@@ -742,27 +907,31 @@ function language(lang){
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 
  $("langBtn").textContent=lang==="ar"?"EN":"عربي";
+ $("mobileMenuBtn").querySelector("span").textContent=t("القائمة","Menu");
  $("announcement").textContent=t(
-  "اختيارات أنيقة، وتجربة تسوّق بسيطة وآمنة",
-  "Thoughtful selections. A simple and elegant shopping experience."
+  "تشكيلة الموسم وصلت — اكتشفي اختيارات LUMÉRA",
+  "The new season edit has arrived — discover LUMÉRA."
  );
 
  $("heroTitle").innerHTML=t(
-  "أناقة تُشبهك،<br>وتفاصيل تبقى.",
-  "Elegance that feels like you,<br>details that stay."
+  "حضورٌ هادئ.<br>أثرٌ لا يُنسى.",
+  "Quiet presence.<br>Unforgettable impact."
  );
 
  $("heroText").textContent=t(
-  "اكتشف اختياراتنا بعناية، وصمّم لحظاتك اليومية بلمسة من الرقي والبساطة.",
-  "Discover thoughtfully selected pieces and bring understated elegance to everyday moments."
+  "عبايات مختارة بعناية، صُمّمت لترافق لحظاتك بثقة وأناقة.",
+  "Thoughtfully selected abayas, designed to accompany every moment with confidence and elegance."
  );
 
  $("heroCta").textContent=t("اكتشف المجموعة","Explore the collection");
+ document.querySelector(".hero-caption span:last-child").textContent=t("مجموعة لومييرا","THE LUMÉRA COLLECTION");
  $("shopTitle").textContent=t("تسوّق المجموعة","Shop the collection");
  $("shopSub").textContent=t("منتجات مختارة لتناسب ذوقك.","Thoughtfully selected products for your style.");
  $("searchInput").placeholder=t("ابحث عن منتج...","Search products...");
  $("cartTitle").textContent=t("سلة التسوق","Shopping bag");
  $("subtotalLabel").textContent=t("المجموع","Subtotal");
+ $("deliveryLabel").textContent=t("التوصيل","Delivery");
+ $("grandLabel").textContent=t("الإجمالي","Total");
  $("checkoutBtn").textContent=t("إتمام الطلب","Checkout");
  $("checkoutTitle").textContent=t("بيانات الطلب","Order details");
  $("checkoutIntro").textContent=t("أدخل بيانات التواصل والتوصيل لإتمام طلبك.","Enter your contact and delivery details.");
@@ -772,6 +941,9 @@ function language(lang){
  );
  $("rights").textContent=t("جميع الحقوق محفوظة.","All rights reserved.");
  $("country").textContent=t("الإمارات العربية المتحدة","United Arab Emirates");
+ $("imageCredit").innerHTML=lang==="ar"
+  ?'صور العبايات من <a href="https://www.freepixel.com/images/free-photos-an-array-of-beautiful-and-colorful-muslim-womens-clothing-specifically-abayas-hanging-on-a-store-rac-100341436" target="_blank" rel="noopener">FreePixel</a>، والإكسسوارات من <a href="https://unsplash.com/photos/collection-of-assorted-gold-earrings-and-jewelry-in-a-box-v5V99uy_Qus" target="_blank" rel="noopener">Unsplash</a>.'
+  :'Abaya image: <a href="https://www.freepixel.com/images/free-photos-an-array-of-beautiful-and-colorful-muslim-womens-clothing-specifically-abayas-hanging-on-a-store-rac-100341436" target="_blank" rel="noopener">FreePixel</a>. Accessories image: <a href="https://unsplash.com/photos/collection-of-assorted-gold-earrings-and-jewelry-in-a-box-v5V99uy_Qus" target="_blank" rel="noopener">Unsplash</a>.';
  $("f1Title").textContent=t("اختيارات بعناية","Thoughtfully selected");
  $("f1Text").textContent=t("نهتم بالتفاصيل التي تصنع الفرق.","We care about details.");
  $("f2Title").textContent=t("تجربة سهلة","Easy experience");
@@ -787,6 +959,15 @@ function language(lang){
  $("footAbout").textContent=t("عن المتجر","About");
  $("quickTitle").textContent=t("روابط سريعة","Quick links");
  $("contactTitle").textContent=t("تواصل معنا","Contact us");
+ const trustTexts=[
+  ["توصيل داخل الإمارات","UAE delivery","خلال 2–4 أيام عمل","Within 2–4 business days"],
+  ["استبدال وإرجاع واضح","Clear returns and exchanges","خلال 7 أيام من الاستلام","Within 7 days of receipt"],
+  ["الدفع عند الاستلام","Cash on delivery","رسوم توصيل ثابتة 20 درهم","AED 20 flat delivery fee"]
+ ];
+ document.querySelectorAll(".trust-item").forEach((item,i)=>{
+  item.querySelector("strong").textContent=t(trustTexts[i][0],trustTexts[i][1]);
+  item.querySelector("small").textContent=t(trustTexts[i][2],trustTexts[i][3]);
+ });
  const labels=[["الاسم الكامل","Full name"],["رقم الهاتف","Phone"],["الإمارة","Emirate"],["عنوان التوصيل","Delivery address"],["ملاحظات (اختياري)","Notes (optional)"]];
  document.querySelectorAll("#checkoutForm label").forEach((el,i)=>el.firstChild.textContent=t(...labels[i]));
  const sorts=[["الترتيب الافتراضي","Default order"],["السعر: الأقل أولاً","Price: low to high"],["السعر: الأعلى أولاً","Price: high to low"],["الاسم","Name"]];
@@ -801,6 +982,24 @@ function language(lang){
 
 $("langBtn").addEventListener("click",()=>{
  language(state.lang==="ar"?"en":"ar");
+});
+$("mobileMenuBtn").addEventListener("click",()=>{
+ const open=$("mainNav").classList.toggle("open");
+ $("mobileMenuBtn").setAttribute("aria-expanded",String(open));
+});
+$("mainNav").addEventListener("click",event=>{
+ if(event.target.closest("a")){
+  $("mainNav").classList.remove("open");
+  $("mobileMenuBtn").setAttribute("aria-expanded","false");
+ }
+});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeCart();
+  document.querySelectorAll(".modal.show").forEach(modal=>closeModal(modal.id));
+  $("mainNav").classList.remove("open");
+  $("mobileMenuBtn").setAttribute("aria-expanded","false");
+ }
 });
 $("cartBtn").addEventListener("click",openCart);
 $("closeCart").addEventListener("click",closeCart);
