@@ -522,118 +522,115 @@ html[lang="en"] .hero h1 {
   padding-top: 0;
 }
 .trust-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  margin-top: -22px;
+  margin-top: -28px;
   position: relative;
   z-index: 2;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   box-shadow: var(--shadow-sm);
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
 }
 .trust-item {
   display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 20px 24px;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 8px 20px;
 }
-.trust-item + .trust-item {
-  border-inline-start: 1px solid var(--line);
-}
+.trust-item + .trust-item { border-inline-start: 1px solid var(--line); }
 .trust-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gold-pale);
+  color: var(--gold-dark);
   display: grid;
   place-items: center;
-  flex: 0 0 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--gold-pale);
-  border: 1px solid rgba(138, 107, 54, .25);
-  color: var(--gold);
-  font-size: 18px;
 }
-.trust-item strong {
-  display: block;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.trust-item small {
-  display: block;
-  font-size: 12.5px;
-  color: var(--muted);
-  margin-top: 2px;
-}
+.trust-icon svg { width: 22px; height: 22px; }
+.trust-item strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 3px; font-weight: 700; }
+.trust-item small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
 
-/* Collections Section */
-.collections[hidden],
-.featured[hidden] { display: none; }
-.collection-grid {
+/* Collections */
+.collections { padding-top: 18px; }
+.section-heading { text-align: center; margin-bottom: 28px; }
+.section-heading .kicker { margin-bottom: 10px; display: inline-flex; }
+.section-heading h2 { margin: 0 0 10px; font-size: clamp(28px, 3.6vw, 42px); }
+.section-heading .sub { margin-inline: auto; }.collection-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 340px));
-  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 18px;
 }
 .collection-card {
   position: relative;
-  aspect-ratio: 4 / 5;
+  display: block;
+  min-height: 360px;
   overflow: hidden;
-  background: var(--surface-muted);
-  color: #fff;
-  text-decoration: none;
-  display: flex;
-  align-items: flex-end;
-  isolation: isolate;
   border: 1px solid var(--line);
-}
-.collection-card::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(20, 17, 13, .72) 0%, rgba(20, 17, 13, .16) 48%, transparent 100%);
-  transition: opacity .3s ease;
+  background: #ddd4c5;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
 }
 .collection-card img {
   position: absolute;
-  z-index: -2;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform .7s var(--ease);
+  transition: transform .75s var(--ease), filter .5s ease;
 }
-.collection-card:hover img { transform: scale(1.055); }
-.collection-copy {
-  padding: 24px;
-  width: 100%;
+.collection-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24,20,16,.05) 0%, rgba(24,20,16,.18) 35%, rgba(24,20,16,.68) 100%);
+  z-index: 1;
 }
-.collection-copy small {
-  display: block;
-  font-family: "DM Sans", sans-serif;
-  font-size: 10.5px;
-  letter-spacing: .18em;
-  opacity: .84;
-  direction: ltr;
-  text-align: start;
+.collection-card:hover img { transform: scale(1.045); filter: saturate(.95); }
+.collection-body {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 28px 24px;
+  color: #fff;
 }
-.collection-copy h3 {
-  font-size: 22px;
-  font-weight: 600;
-  margin: 7px 0 10px;
+.collection-kicker {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: rgba(255,255,255,.78);
+  margin-bottom: 8px;
 }
-.collection-copy span {
+.collection-body h3 {
+  margin: 0 0 10px;
+  font-family: "Playfair Display", Georgia, "Tajawal", serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.2;
+}
+.collection-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 13px;
-  border-bottom: 1px solid rgba(255, 255, 255, .7);
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f3eadc;
+  border-bottom: 1px solid rgba(255,255,255,.35);
   padding-bottom: 3px;
 }
-
-/* Featured Highlights */
+.collection-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+html[dir="rtl"] .collection-link svg { transform: scaleX(-1); }
 .featured {
-  background: var(--surface);
+  background: linear-gradient(180deg, #fbf9f5 0%, #f3eee6 100%);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -936,10 +933,16 @@ html[lang="en"] .hero h1 {
   border-inline-start: 1px solid var(--line);
 }
 .feature-icon {
-  font-size: 24px;
-  color: var(--gold);
-  margin-bottom: 10px;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  background: var(--gold-pale);
+  color: var(--gold-dark);
+  display: grid;
+  place-items: center;
 }
+.feature-icon svg { width: 22px; height: 22px; display: block; }
 .feature b {
   display: block;
   font-size: 17px;
@@ -1569,8 +1572,12 @@ html[dir="ltr"] .drawer {
 
 /* Responsive Breakpoints */
 @media (max-width: 980px) {
-  .hero-card { gap: 28px; min-height: 460px; }
-  .hero-collage { height: 420px; }
+  .hero-card { grid-template-columns: 1fr; gap: 28px; min-height: auto; }
+  .hero-collage { height: min(62vw, 500px); }
+  .hero-float-note { display: none; }
+  .trust-strip { grid-template-columns: 1fr; gap: 4px; padding: 14px 10px; margin-top: -18px; }
+  .trust-item { padding: 12px 10px; }
+  .trust-item + .trust-item { border-inline-start: 0; border-top: 1px solid var(--line); }
   .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-head {
     flex-direction: column;
@@ -1579,6 +1586,8 @@ html[dir="ltr"] .drawer {
   .tools { width: 100%; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .policy-grid { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; padding: 6px 0; }
+  .feature + .feature { border-inline-start: 0; border-top: 1px solid var(--line); }
 }
 
 @media (max-width: 720px) {
@@ -2107,6 +2116,51 @@ html[dir="ltr"] .drawer {
   transition: opacity .25s ease, transform .25s var(--ease);
 }
 .scroll-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.wa-float {
+  position: fixed;
+  z-index: 26;
+  bottom: 22px;
+  inset-inline-start: 20px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #1f6a45;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 28px rgba(31,106,69,.28);
+  text-decoration: none;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), opacity .25s ease;
+}
+.wa-float:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(31,106,69,.34); }
+.wa-float svg { width: 24px; height: 24px; fill: currentColor; display: block; }
+.wa-float-label {
+  position: absolute;
+  inset-inline-start: 62px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.wa-float:hover .wa-float-label, .wa-float:focus-visible .wa-float-label { opacity: 1; }
+body.has-mobile-bar .wa-float,
+body.has-mobile-bar .scroll-top { bottom: 96px; }
+@media (max-width: 680px) {
+  .wa-float-label { display: none; }
+  .wa-float { width: 50px; height: 50px; inset-inline-start: 16px; bottom: 18px; }
+  .scroll-top { bottom: 18px; inset-inline-end: 16px; }
+  body.has-mobile-bar .wa-float,
+  body.has-mobile-bar .scroll-top { bottom: 92px; }
+}
 body.has-mobile-bar { padding-bottom: 74px; }
 body.has-mobile-bar .scroll-top { bottom: 80px; }
 body.has-mobile-bar .toast { bottom: 82px; }
@@ -2195,28 +2249,34 @@ body.has-mobile-bar .toast { bottom: 82px; }
       </div>
     </div>
   </section>
-  <!-- Trust Strip -->
-  <section class="wrap trust-wrap" aria-label="مزايا التسوق" id="trustSection">
+    <!-- Trust Strip -->
+  <section class="wrap trust-wrap" aria-label="مزايا المتجر" id="trustSection">
     <div class="trust-strip">
       <div class="trust-item">
-        <span class="trust-icon" aria-hidden="true">◇</span>
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
+        </span>
         <div>
-          <strong data-i18n="trust1Title">توصيل داخل الإمارات</strong>
-          <small data-i18n="trust1Sub">خلال 2–4 أيام عمل</small>
+          <strong data-i18n="trust1Title">توصيل سريع داخل الإمارات</strong>
+          <small data-i18n="trust1Sub">شحن آمن خلال 2–4 أيام عمل</small>
         </div>
       </div>
       <div class="trust-item">
-        <span class="trust-icon" aria-hidden="true">↺</span>
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 7l-2 3v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7l-2-3z"/><path d="M7 7h10"/><path d="M9 11a3 3 0 0 0 6 0"/></svg>
+        </span>
         <div>
-          <strong data-i18n="trust2Title">استبدال وإرجاع واضح</strong>
-          <small data-i18n="trust2Sub">خلال 7 أيام من الاستلام</small>
+          <strong data-i18n="trust2Title">استبدال سهل ومريح</strong>
+          <small data-i18n="trust2Sub">خلال 7 أيام حسب السياسة</small>
         </div>
       </div>
       <div class="trust-item">
-        <span class="trust-icon" aria-hidden="true">♡</span>
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+        </span>
         <div>
           <strong data-i18n="trust3Title">الدفع عند الاستلام</strong>
-          <small data-i18n="trust3Sub">رسوم توصيل ثابتة 20 درهم</small>
+          <small data-i18n="trust3Sub">اطمئني وادفعي عند استلام طلبك</small>
         </div>
       </div>
     </div>
@@ -2226,28 +2286,25 @@ body.has-mobile-bar .toast { bottom: 82px; }
   <section class="wrap section collections" id="collections" hidden>
     <div class="section-heading">
       <span class="kicker">COLLECTIONS</span>
-      <h2 id="collectionsTitle" data-i18n="collectionsTitle">تصفّحي حسب المجموعة</h2>
-      <p class="sub" id="collectionsSub" data-i18n="collectionsSub">قطع تعبّر عنك، لكل وقت ومناسبة.</p>
+      <h2 id="collectionsTitle" data-i18n="collectionsTitle">تسوقي حسب المجموعة</h2>
+      <p class="sub" id="collectionsSub" data-i18n="collectionsSub">اختيارات منسّقة لتجربة تسوّق أسهل وأجمل.</p>
     </div>
     <div class="collection-grid" id="collectionGrid"></div>
   </section>
 
-  <!-- Featured Highlights (live products prioritized by discounts) -->
-  <section class="section featured" id="featured" hidden>
+  <!-- Featured Highlights (live products prioritized by discounts) -->  <section class="section featured" id="featured" hidden>
     <div class="wrap">
-      <div class="featured-heading">
+      <div class="section-head">
         <div>
-          <span class="kicker">SELECTED EDIT</span>
+          <span class="kicker">FEATURED</span>
           <h2 id="featuredTitle" data-i18n="featuredTitle">مختارات LUMÉRA المميزة</h2>
-          <p class="sub" id="featuredSub" data-i18n="featuredSub">قطع مختارة وعروض متاحة الآن بكميات محدودة.</p>
+          <p class="sub" id="featuredSub" data-i18n="featuredSub">قطع مختارة بعناية تمنحك حضوراً أنيقاً وواثقاً.</p>
         </div>
-        <a class="featured-link" href="#shop" data-i18n="viewAll">عرض كل المنتجات ↗</a>
+        <a class="btn outline sm" href="#shop" data-i18n="viewAll">عرض الكل</a>
       </div>
-      <div class="featured-grid" id="featuredGrid"></div>
+      <div class="product-grid compact" id="featuredGrid"></div>
     </div>
   </section>
-
-  <!-- Full Catalog -->
   <section class="wrap section" id="shop">
     <div class="section-head">
       <div>
@@ -2288,26 +2345,36 @@ body.has-mobile-bar .toast { bottom: 82px; }
   </section>
 
   <!-- Brand Values -->
-  <section class="wrap" id="about">
+  <section class="wrap section" id="about">
+    <div class="section-heading">
+      <span class="kicker">WHY LUMÉRA</span>
+      <h2 data-i18n="whyTitle">لماذا تختارين LUMÉRA؟</h2>
+      <p class="sub" data-i18n="whySub">تفاصيل صغيرة تصنع فرقاً كبيراً في إطلالتك وثقتك.</p>
+    </div>
     <div class="features">
       <div class="feature">
-        <div class="feature-icon" aria-hidden="true">✧</div>
-        <b data-i18n="f1Title">اختيارات بعناية</b>
-        <span data-i18n="f1Text">نهتم بالتفاصيل التي تصنع الفرق.</span>
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.9 5.9 6.1.9-4.4 4.3 1 6.1-5.6-3-5.6 3 1-6.1L3 9.8l6.1-.9L12 3z"/></svg>
+        </div>
+        <b data-i18n="f1Title">خامات مختارة بعناية</b>
+        <span data-i18n="f1Text">نختار الأقمشة لمظهر أنيق ولمسة مريحة تدوم.</span>
       </div>
       <div class="feature">
-        <div class="feature-icon" aria-hidden="true">◇</div>
-        <b data-i18n="f2Title">تجربة سهلة</b>
-        <span data-i18n="f2Text">تصفّح واضح وخطوات شراء بسيطة.</span>
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h10v8H4z"/><path d="M14 10h3l3 2v3h-6z"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="17.5" cy="17.5" r="1.5"/></svg>
+        </div>
+        <b data-i18n="f2Title">تجربة تسوّق سهلة</b>
+        <span data-i18n="f2Text">اختيار واضح، طلب سريع، وتأكيد مباشر عبر واتساب.</span>
       </div>
       <div class="feature">
-        <div class="feature-icon" aria-hidden="true">♡</div>
-        <b data-i18n="f3Title">نهتم بثقتك</b>
-        <span data-i18n="f3Text">وضوح في معلومات المنتجات والطلب.</span>
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/></svg>
+        </div>
+        <b data-i18n="f3Title">اهتمام بالتفاصيل</b>
+        <span data-i18n="f3Text">من التغليف إلى خدمة ما بعد الطلب، نهتم بكل خطوة.</span>
       </div>
     </div>
   </section>
-
   <!-- Delivery & Returns Policy -->
   <section class="wrap section" id="policy">
     <div class="section-heading">
@@ -2516,6 +2583,10 @@ body.has-mobile-bar .toast { bottom: 82px; }
   <button class="btn gold sm" type="button" id="mobileBarCheckout" data-i18n="checkout">إتمام الطلب</button>
 </div>
 
+<a class="wa-float" id="waFloat" href="https://wa.me/971521515003" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.38.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.14-1.6A11.95 11.95 0 0 0 12.02 24C18.64 24 24 18.62 24 12c0-3.2-1.25-6.21-3.48-8.52zM12.02 21.8c-1.86 0-3.68-.5-5.27-1.44l-.38-.23-3.64.95.97-3.55-.25-.37A9.75 9.75 0 0 1 2.25 12c0-5.39 4.38-9.77 9.77-9.77 2.61 0 5.06 1.02 6.9 2.86A9.69 9.69 0 0 1 21.8 12c0 5.39-4.39 9.8-9.78 9.8zm5.36-7.33c-.29-.15-1.72-.85-1.99-.95-.27-.1-.46-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.45-.87-.77-1.46-1.73-1.63-2.02-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.91-2.18-.24-.58-.49-.5-.66-.5h-.56c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.56-.35z"/></svg>
+  <span class="wa-float-label" data-i18n="waFloatLabel">تحدثي معنا</span>
+</a>
 <button class="scroll-top" id="scrollTopBtn" type="button" aria-label="العودة للأعلى">↑</button>
 
 <!-- Toast Feedback -->
@@ -2594,18 +2665,18 @@ const I18N = {
     heroAbayaAlt: "عباءة سوداء بتصميم عصري أنيق",
     heroAccLabel: "إكسسوارات ناعمة",
     heroAccAlt: "تفاصيل ذهبية وإكسسوارات أنثوية",
-    trust1Title: "توصيل داخل الإمارات",
-    trust1Sub: "خلال 2–4 أيام عمل",
-    trust2Title: "استبدال وإرجاع واضح",
-    trust2Sub: "خلال 7 أيام من الاستلام",
+    trust1Title: "توصيل سريع داخل الإمارات",
+    trust1Sub: "شحن آمن خلال 2–4 أيام عمل",
+    trust2Title: "استبدال سهل ومريح",
+    trust2Sub: "خلال 7 أيام وفق سياسة المتجر",
     trust3Title: "الدفع عند الاستلام",
-    trust3Sub: "رسوم توصيل ثابتة 20 درهم",
-    collectionsTitle: "تصفّحي حسب المجموعة",
-    collectionsSub: "قطع تعبّر عنك، لكل وقت ومناسبة.",
+    trust3Sub: "اطمئني وادفعي عند استلام طلبك",
+    collectionsTitle: "تسوقي حسب المجموعة",
+    collectionsSub: "اختيارات منسّقة لتجربة تسوّق أسهل وأجمل.",
     exploreCollection: "اكتشفي المجموعة",
     featuredTitle: "مختارات LUMÉRA المميزة",
-    featuredSub: "قطع مختارة وعروض متاحة الآن بكميات محدودة.",
-    viewAll: "عرض كل المنتجات ↗",
+    featuredSub: "قطع مختارة بعناية تمنحك حضوراً أنيقاً وواثقاً.",
+    viewAll: "عرض الكل",
     shopTitle: "تسوّق المجموعة",
     shopSub: "منتجات مختارة لتناسب ذوقك.",
     searchPlaceholder: "ابحث عن منتج...",
@@ -2625,12 +2696,14 @@ const I18N = {
     saveBadge: pct => `خصم ${pct}%`,
     addToBag: "أضف للسلة",
     quickView: "عرض التفاصيل",
-    f1Title: "اختيارات بعناية",
-    f1Text: "نهتم بالتفاصيل التي تصنع الفرق.",
-    f2Title: "تجربة سهلة",
-    f2Text: "تصفّح واضح وخطوات شراء بسيطة.",
-    f3Title: "نهتم بثقتك",
-    f3Text: "وضوح في معلومات المنتجات والطلب.",
+    whyTitle: "لماذا تختارين LUMÉRA؟",
+    whySub: "تفاصيل صغيرة تصنع فرقاً كبيراً في إطلالتك وثقتك.",
+    f1Title: "خامات مختارة بعناية",
+    f1Text: "نختار الأقمشة لمظهر أنيق ولمسة مريحة تدوم.",
+    f2Title: "تجربة تسوّق سهلة",
+    f2Text: "اختيار واضح، طلب سريع، وتأكيد مباشر عبر واتساب.",
+    f3Title: "اهتمام بالتفاصيل",
+    f3Text: "من التغليف إلى خدمة ما بعد الطلب، نهتم بكل خطوة.",
     policyTitle: "سياسة التوصيل والاستبدال",
     policy1Title: "التوصيل والدفع",
     policy1Text: "من 2 إلى 4 أيام عمل داخل دولة الإمارات، برسوم ثابتة 20 درهمًا، والدفع عند الاستلام.",
@@ -2645,6 +2718,7 @@ const I18N = {
     contactTitle: "تواصل معنا",
     emailUs: "البريد الإلكتروني:",
     whatsappLink: `واتساب المتجر: <span class="ltr-inline" dir="ltr">${CONFIG.WHATSAPP_DISPLAY}</span>`,
+    waFloatLabel: "تحدثي معنا عبر واتساب",
     rights: "جميع الحقوق محفوظة.",
     country: "الإمارات العربية المتحدة",
     imageCredit: 'صور الحملة من <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.',
@@ -2813,18 +2887,18 @@ const I18N = {
     heroAbayaAlt: "عباءة سوداء بتصميم عصري أنيق",
     heroAccLabel: "إكسسوارات ناعمة",
     heroAccAlt: "تفاصيل ذهبية وإكسسوارات أنثوية",
-    trust1Title: "UAE delivery",
-    trust1Sub: "Within 2–4 business days",
-    trust2Title: "Clear returns & exchanges",
-    trust2Sub: "Within 7 days of receipt",
+    trust1Title: "Fast UAE delivery",
+    trust1Sub: "Secure shipping within 2–4 business days",
+    trust2Title: "Easy exchange",
+    trust2Sub: "Within 7 days per store policy",
     trust3Title: "Cash on delivery",
-    trust3Sub: "Flat AED 20 delivery fee",
-    collectionsTitle: "Explore by collection",
-    collectionsSub: "Pieces that feel like you, for every moment.",
+    trust3Sub: "Pay comfortably when your order arrives",
+    collectionsTitle: "Shop by collection",
+    collectionsSub: "Curated selections for an easier, more elegant shopping experience.",
     exploreCollection: "Explore collection",
-    featuredTitle: "LUMÉRA highlights",
-    featuredSub: "Curated pieces and limited seasonal offers.",
-    viewAll: "View all products ↗",
+    featuredTitle: "LUMÉRA featured picks",
+    featuredSub: "Carefully selected pieces that bring elegance and confidence to your look.",
+    viewAll: "View all",
     shopTitle: "Shop the collection",
     shopSub: "Thoughtfully selected pieces for your style.",
     searchPlaceholder: "Search products...",
@@ -2844,12 +2918,14 @@ const I18N = {
     saveBadge: pct => `Save ${pct}%`,
     addToBag: "Add to bag",
     quickView: "Quick view",
-    f1Title: "Thoughtfully curated",
-    f1Text: "Every piece is chosen for the details that matter.",
-    f2Title: "Effortless shopping",
-    f2Text: "Clean browsing and a smooth checkout flow.",
-    f3Title: "Built on trust",
-    f3Text: "Transparent pricing, sizing, and order policies.",
+    whyTitle: "Why choose LUMÉRA?",
+    whySub: "Small details that make a big difference in your look and confidence.",
+    f1Title: "Carefully selected fabrics",
+    f1Text: "We choose materials for an elegant look and lasting comfort.",
+    f2Title: "Easy shopping experience",
+    f2Text: "Clear choices, quick ordering, and direct WhatsApp confirmation.",
+    f3Title: "Attention to detail",
+    f3Text: "From packaging to after-order support, we care about every step.",
     policyTitle: "Delivery and returns policy",
     policy1Title: "Delivery & payment",
     policy1Text: "2 to 4 business days within the UAE, flat AED 20 delivery fee, cash on delivery.",
@@ -2864,6 +2940,7 @@ const I18N = {
     contactTitle: "Contact us",
     emailUs: "Email:",
     whatsappLink: `Store WhatsApp: <span class="ltr-inline" dir="ltr">${CONFIG.WHATSAPP_DISPLAY}</span>`,
+    waFloatLabel: "Chat on WhatsApp",
     rights: "All rights reserved.",
     country: "United Arab Emirates",
     imageCredit: 'Campaign photography: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.',
@@ -3448,30 +3525,41 @@ function renderCategoryChips() {
   `).join("");
 }
 
-function renderCollectionTiles(cats) {
-  const section = $("collections");
+function renderCollectionTiles(categories) {
   const grid = $("collectionGrid");
-  if (!cats.length) {
+  const section = $("collections");
+  if (!categories.length) {
     section.hidden = true;
     grid.innerHTML = "";
     return;
   }
+  const featured = categories.slice(0, 4);
   section.hidden = false;
-  grid.innerHTML = cats.slice(0, 4).map((c, idx) => {
-    const img = c.sample.image || getCategoryFallbackMedia(c.label);
+  grid.innerHTML = featured.map((c, i) => {
+    const img = productByCategory(c.key)?.image || Object.values(MEDIA)[i % 2];
+    const label = escapeHTML(c.label);
+    const count = state.products.filter(p => p.category_key === c.key).length;
+    const countLabel = state.lang === "ar" ? `${count} قطعة` : `${count} item${count === 1 ? "" : "s"}`;
     return `
-      <a class="collection-card" href="#shop" data-category="${escapeHTML(c.key)}">
-        <img loading="lazy" src="${escapeHTML(img)}" alt="${escapeHTML(c.label)}">
-        <div class="collection-copy">
-          <small>${String(idx + 1).padStart(2, "0")} · LUMÉRA</small>
-          <h3>${escapeHTML(c.label)}</h3>
-          <span>${escapeHTML(L().exploreCollection)} ↗</span>
+      <a class="collection-card" href="#shop" data-collection="${escapeHTML(c.key)}" aria-label="${label}">
+        <img loading="lazy" src="${escapeHTML(img)}" alt="${label}">
+        <div class="collection-body">
+          <span class="collection-kicker">${escapeHTML(countLabel)}</span>
+          <h3>${label}</h3>
+          <span class="collection-link">${escapeHTML(L().exploreCollection)} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="1.6"/></svg></span>
         </div>
       </a>`;
   }).join("");
-  grid.querySelectorAll("img").forEach(attachImgFallback);
-}
 
+  grid.querySelectorAll("img").forEach(attachImgFallback);
+  grid.querySelectorAll("[data-collection]").forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      selectCategory(link.dataset.collection);
+      $("shop").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
 function renderFeaturedProducts() {
   const section = $("featured");
   const grid = $("featuredGrid");
@@ -4450,6 +4538,14 @@ function applyLanguage(lang) {
   $("imageCredit").innerHTML = L().imageCredit;
   $("footerEmail").href = "mailto:" + CONFIG.STORE_EMAIL;
   $("footerEmail").querySelector(".ltr-inline").textContent = CONFIG.STORE_EMAIL;
+  const wa = $("waFloat");
+  if (wa) {
+    const waMsg = state.lang === "ar" ? "مرحباً LUMÉRA، أود الاستفسار عن منتج." : "Hello LUMÉRA, I would like to ask about a product.";
+    wa.href = "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waMsg);
+    wa.setAttribute("aria-label", L().waFloatLabel || "WhatsApp");
+    const lbl = wa.querySelector(".wa-float-label");
+    if (lbl) lbl.textContent = L().waFloatLabel || "WhatsApp";
+  }
   $("wishlistBtn").setAttribute("aria-label", L().ariaWishlist);
   $("wishlistBtn").title = L().ariaWishlist;
   document.querySelector('[data-close="wishlistModal"]')?.setAttribute("aria-label", L().ariaCloseWishlist);
