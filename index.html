@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -32,6 +32,7 @@
   "description": "متجر عبايات وإكسسوارات راقية مع توصيل داخل الإمارات والدفع عند الاستلام",
   "image": "https://images.unsplash.com/photo-1752794674824-865d28b67680?auto=format&fit=crop&w=1200&q=80",
   "telephone": "+971521515003",
+  "email": "bilalali3262@yahoo.com",
   "address": { "@type": "PostalAddress", "addressCountry": "AE" },
   "priceRange": "AED"
 }
@@ -331,29 +332,50 @@ html[lang="en"] .featured-heading h2 {
 
 /* Hero Section */
 .hero {
-  background: linear-gradient(180deg, #f3eee5 0%, #f8f6f2 100%);
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 900px 520px at 12% 18%, rgba(198,163,98,.18), transparent 60%),
+    radial-gradient(ellipse 700px 420px at 88% 75%, rgba(138,107,54,.10), transparent 60%),
+    linear-gradient(180deg, #f3eee5 0%, #f8f6f2 55%, #f5f1e9 100%);
   border-bottom: 1px solid var(--line);
-  padding: 36px 0 46px;
+  padding: 44px 0 54px;
 }
+.hero-ambient { position: absolute; inset: 0; pointer-events: none; }
+.orb { position: absolute; border-radius: 50%; filter: blur(2px); }
+.orb-a { width: 320px; height: 320px; top: -80px; inset-inline-start: 42%; background: radial-gradient(circle at 35% 35%, rgba(255,253,249,.9), rgba(198,163,98,.12)); border: 1px solid rgba(198,163,98,.18); }
+.orb-b { width: 180px; height: 180px; bottom: 40px; inset-inline-start: 6%; background: radial-gradient(circle at 30% 30%, rgba(255,253,249,.7), rgba(138,107,54,.08)); border: 1px solid rgba(138,107,54,.10); }
 .hero-card {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
   align-items: center;
-  gap: 44px;
-  min-height: 520px;
+  gap: 52px;
+  min-height: 540px;
 }
 .hero-copy {
   position: relative;
-  padding-inline-start: 28px;
+  padding-inline-start: 30px;
   border-inline-start: 3px solid var(--gold-bright);
-  max-width: 520px;
+  max-width: 540px;
+  animation: heroFade .8s ease both;
 }
-.hero h1 {
-  font-size: clamp(38px, 4.9vw, 66px);
+.hero-copy .eyebrow { margin-bottom: 20px; }
+.eyebrow-line { width: 28px; height: 1px; background: var(--gold); display: inline-block; vertical-align: middle; margin-inline-end: 10px; }
+.hero-kicker {
+  margin: 0 0 10px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.18;
-  margin: 18px 0;
+  letter-spacing: .08em;
+  color: var(--gold-dark);
+  text-transform: uppercase;
+}
+html[lang="ar"] .hero-kicker { letter-spacing: 0; font-size: 14px; }
+.hero h1 {
+  font-size: clamp(40px, 5vw, 70px);
+  font-weight: 600;
+  line-height: 1.14;
+  margin: 0 0 20px;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -361,14 +383,14 @@ html[lang="en"] .hero h1 {
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 500;
   letter-spacing: -.02em;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 .hero p {
   font-size: 16.5px;
-  line-height: 1.9;
+  line-height: 1.95;
   color: var(--ink-soft);
-  margin: 0 0 28px;
-  max-width: 440px;
+  margin: 0 0 30px;
+  max-width: 450px;
 }
 .hero-actions {
   display: flex;
@@ -376,8 +398,27 @@ html[lang="en"] .hero h1 {
   align-items: center;
   gap: 12px;
 }
-.hero-caption {
+.hero-meta {
   margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(138,107,54,.22);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; min-width: 90px; }
+.hero-meta-item strong {
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .04em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.hero-meta-item span { font-size: 12.5px; color: var(--muted); }
+.hero-caption {
+  margin-top: 28px;
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -396,24 +437,23 @@ html[lang="en"] .hero h1 {
 }
 
 /* Hero Collage */
+.hero-visual { position: relative; animation: heroFade .9s .12s ease both; }
 .hero-collage {
   display: grid;
   grid-template-columns: 1.18fr .82fr;
-  gap: 14px;
-  height: 490px;
+  gap: 16px;
+  height: 520px;
 }
 .hero-tile {
   position: relative;
   margin: 0;
   overflow: hidden;
   background: var(--surface-muted);
-  border: 5px solid var(--surface);
-  box-shadow: var(--shadow-md);
+  border: 6px solid var(--surface);
+  box-shadow: 0 18px 50px rgba(34,31,26,.12);
   cursor: pointer;
 }
-.hero-tile.tile-2 {
-  margin-top: 36px;
-}
+.hero-tile.tile-2 { margin-top: 42px; }
 .hero-tile::after {
   content: "";
   position: absolute;
@@ -427,18 +467,16 @@ html[lang="en"] .hero h1 {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform .65s var(--ease);
+  transition: transform .75s var(--ease);
 }
-.hero-tile:hover img {
-  transform: scale(1.045);
-}
+.hero-tile:hover img { transform: scale(1.045); }
 .hero-tile figcaption {
   position: absolute;
   z-index: 2;
-  inset-inline-start: 14px;
-  bottom: 14px;
-  padding: 6px 11px;
-  background: rgba(138, 107, 54, .92);
+  inset-inline-start: 16px;
+  bottom: 16px;
+  padding: 7px 13px;
+  background: rgba(138, 107, 54, .94);
   color: #fff;
   font-size: 11.5px;
   font-weight: 600;
@@ -456,7 +494,29 @@ html[lang="en"] .hero h1 {
   color: var(--gold);
   background: linear-gradient(145deg, #f3eee4, #e7dfd1);
 }
+.hero-float-note {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: -22px;
+  bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 14px 20px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hero-float-title { font-family: "Playfair Display", Georgia, serif; font-size: 16px; letter-spacing: 3px; color: var(--ink); }
+.hero-float-sub { font-size: 11px; color: var(--muted); letter-spacing: .08em; }
 
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy, .hero-visual { animation: none; }
+}
 /* Trust Strip */
 .trust-wrap {
   padding-top: 0;
@@ -969,7 +1029,8 @@ footer {
   transition: color .2s ease;
 }
 .footcol a:hover { color: var(--gold-bright); }
-#footerWhatsapp span { white-space: nowrap; unicode-bidi: isolate; }
+#footerWhatsapp span, .ltr-inline { white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.ltr-num, #customerPhone, #trackPhone, #trackNumber { direction: ltr; unicode-bidi: isolate; }
 .copyright {
   border-top: 1px solid #3c3830;
   margin-top: 34px;
@@ -1926,7 +1987,7 @@ html[dir="ltr"] .drawer {
   color: var(--ink-soft);
   margin-bottom: 16px;
 }
-.track-meta code { font-family: "DM Sans", sans-serif; font-weight: 700; direction: ltr; }
+.track-meta code { font-family: "DM Sans", sans-serif; font-weight: 700; direction: ltr; unicode-bidi: isolate; }
 .timeline { display: grid; gap: 0; }
 .timeline-step {
   display: flex;
@@ -2100,25 +2161,40 @@ body.has-mobile-bar .toast { bottom: 82px; }
 
 <main>
   <!-- Hero -->
-  <section class="hero" id="home">
+    <section class="hero" id="home">
+    <div class="hero-ambient" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+    </div>
     <div class="wrap hero-card">
       <div class="hero-copy">
-        <div class="eyebrow">LUMÉRA · NEW SEASON</div>
-        <h1 id="heroTitle">حضورٌ هادئ.<br>أثرٌ لا يُنسى.</h1>
-        <p id="heroText">عبايات وإكسسوارات مختارة بعناية، صُمّمت لترافق لحظاتك بثقة وأناقة.</p>
+        <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>LUMÉRA · NEW SEASON</span></div>
+        <p class="hero-kicker" data-i18n="heroKicker">عبايات فاخرة مصممة لتمنحك حضوراً راقياً</p>
+        <h1 id="heroTitle">أناقة تُحاكيك.<br>فخامة تُكمّلك.</h1>
+        <p id="heroText">تسوقي عبايات مختارة بعناية وجودة استثنائية — مع توصيل داخل الإمارات والدفع عند الاستلام.</p>
         <div class="hero-actions">
-          <a class="btn gold" href="#shop" id="heroCta" data-i18n="heroCta">اكتشف المجموعة</a>
-          <a class="btn outline" href="#collections" id="heroSecondaryCta" data-i18n="heroSecondaryCta">تصفّح حسب الفئة</a>
+          <a class="btn gold" href="#shop" id="heroCta" data-i18n="heroCta">تسوقي الآن</a>
+          <a class="btn outline" href="#collections" id="heroSecondaryCta" data-i18n="heroSecondaryCta">استكشفي المجموعات</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item"><strong>COD</strong><span data-i18n="heroMeta1">الدفع عند الاستلام</span></div>
+          <div class="hero-meta-item"><strong>UAE</strong><span data-i18n="heroMeta2">توصيل سريع</span></div>
+          <div class="hero-meta-item"><strong>52–58</strong><span data-i18n="heroMeta3">مقاسات متوفرة</span></div>
         </div>
         <div class="hero-caption">
           <span class="cap-badge">01 / 02</span>
           <span id="heroCaptionLabel" data-i18n="heroCaption">THE LUMÉRA COLLECTION</span>
         </div>
       </div>
-      <div class="hero-collage" id="heroCollage"></div>
+      <div class="hero-visual">
+        <div class="hero-collage" id="heroCollage"></div>
+        <div class="hero-float-note" aria-hidden="true">
+          <span class="hero-float-title">LUMÉRA</span>
+          <span class="hero-float-sub">Elegance in every detail</span>
+        </div>
+      </div>
     </div>
   </section>
-
   <!-- Trust Strip -->
   <section class="wrap trust-wrap" aria-label="مزايا التسوق" id="trustSection">
     <div class="trust-strip">
@@ -2275,7 +2351,8 @@ body.has-mobile-bar .toast { bottom: 82px; }
       </div>
       <div class="footcol">
         <h4 data-i18n="contactTitle">تواصل معنا</h4>
-        <a id="footerWhatsapp" href="https://wa.me/971521515003" target="_blank" rel="noopener">واتساب المتجر: <span dir="ltr">052 151 5003</span></a>
+        <a id="footerWhatsapp" href="https://wa.me/971521515003" target="_blank" rel="noopener">واتساب المتجر: <span dir="ltr">00971 52 151 5003</span></a>
+        <a id="footerEmail" href="mailto:bilalali3262@yahoo.com"><span data-i18n="emailUs">البريد الإلكتروني:</span> <span class="ltr-inline" dir="ltr">bilalali3262@yahoo.com</span></a>
       </div>
     </div>
     <div class="copyright">
@@ -2332,7 +2409,7 @@ body.has-mobile-bar .toast { bottom: 82px; }
       <div class="field-row">
         <label class="form-field">
           <span data-i18n="labelPhone">رقم الهاتف</span>
-          <input id="customerPhone" required type="tel" maxlength="25" autocomplete="tel" placeholder="05X XXX XXXX">
+          <input id="customerPhone" required type="tel" dir="ltr" maxlength="25" autocomplete="tel" placeholder="05X XXX XXXX">
         </label>
         <label class="form-field">
           <span data-i18n="labelEmirate">الإمارة</span>
@@ -2456,7 +2533,8 @@ const CONFIG = {
   SUPABASE_URL: "https://iudfcfthxwydkhurqzyp.supabase.co",
   SUPABASE_PUBLISHABLE_KEY: "sb_publishable_3GW0ZoN6vTz88eXOOxH-Ow_f_0VGiFz",
   WHATSAPP_NUMBER: "971521515003",
-  WHATSAPP_DISPLAY: "052 151 5003",
+  WHATSAPP_DISPLAY: "00971 52 151 5003",
+  STORE_EMAIL: "bilalali3262@yahoo.com",
   DELIVERY_FEE: 20,
   MAX_QTY_PER_ITEM: 4,
   SIZES: ["52", "54", "56", "58"],
@@ -2503,15 +2581,19 @@ const I18N = {
     navPolicy: "التوصيل والاستبدال",
     navContact: "تواصل معنا",
     bag: "السلة",
-    heroTitle: "حضورٌ هادئ.<br>أثرٌ لا يُنسى.",
-    heroText: "عبايات وإكسسوارات مختارة بعناية، صُمّمت لترافق لحظاتك بثقة وأناقة.",
-    heroCta: "اكتشف المجموعة",
-    heroSecondaryCta: "تصفّح حسب الفئة",
+    heroKicker: "عبايات فاخرة مصممة لتمنحك حضوراً راقياً",
+    heroTitle: "أناقة تُحاكيك.<br>فخامة تُكمّلك.",
+    heroText: "تسوقي عبايات مختارة بعناية وجودة استثنائية — مع توصيل داخل الإمارات والدفع عند الاستلام.",
+    heroCta: "تسوقي الآن",
+    heroSecondaryCta: "استكشفي المجموعات",
     heroCaption: "مجموعة لومييرا",
-    heroAbayaLabel: "تصاميم عبايات",
-    heroAbayaAlt: "عبايات معلّقة على علاقات بألوان هادئة",
-    heroAccLabel: "إكسسوارات ذهبية",
-    heroAccAlt: "تشكيلة مجوهرات وإكسسوارات ذهبية",
+    heroMeta1: "الدفع عند الاستلام",
+    heroMeta2: "توصيل سريع داخل الإمارات",
+    heroMeta3: "مقاسات متوفرة",
+    heroAbayaLabel: "عبايات فاخرة",
+    heroAbayaAlt: "عباءة سوداء بتصميم عصري أنيق",
+    heroAccLabel: "إكسسوارات ناعمة",
+    heroAccAlt: "تفاصيل ذهبية وإكسسوارات أنثوية",
     trust1Title: "توصيل داخل الإمارات",
     trust1Sub: "خلال 2–4 أيام عمل",
     trust2Title: "استبدال وإرجاع واضح",
@@ -2561,7 +2643,8 @@ const I18N = {
     footText: "متجر إلكتروني يقدّم تجربة تسوّق هادئة وأنيقة، مع اختيارات نعمل على انتقائها بعناية.",
     quickTitle: "روابط سريعة",
     contactTitle: "تواصل معنا",
-    whatsappLink: `واتساب المتجر: <span dir="ltr">${CONFIG.WHATSAPP_DISPLAY}</span>`,
+    emailUs: "البريد الإلكتروني:",
+    whatsappLink: `واتساب المتجر: <span class="ltr-inline" dir="ltr">${CONFIG.WHATSAPP_DISPLAY}</span>`,
     rights: "جميع الحقوق محفوظة.",
     country: "الإمارات العربية المتحدة",
     imageCredit: 'صور الحملة من <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.',
@@ -2716,15 +2799,20 @@ const I18N = {
     navPolicy: "Delivery & Returns",
     navContact: "Contact",
     bag: "Bag",
-    heroTitle: "Quiet presence.<br>Unforgettable grace.",
-    heroText: "Thoughtfully curated abayas and accessories, designed to accompany your moments with elegance.",
-    heroCta: "Explore collection",
-    heroSecondaryCta: "Browse by category",
+    heroKicker: "عبايات فاخرة مصممة لتمنحك حضوراً راقياً",
+    heroKicker: "Luxury abayas designed to elevate your presence",
+    heroTitle: "Elegance that fits you.<br>Luxury that completes you.",
+    heroText: "Shop carefully selected abayas with exceptional quality — UAE delivery and cash on delivery.",
+    heroCta: "Shop now",
+    heroSecondaryCta: "Explore collections",
     heroCaption: "THE LUMÉRA COLLECTION",
-    heroAbayaLabel: "Abaya designs",
-    heroAbayaAlt: "Abayas displayed on hangers in soft tones",
-    heroAccLabel: "Gold accessories",
-    heroAccAlt: "Curated gold jewellery and accessories",
+    heroMeta1: "Cash on delivery",
+    heroMeta2: "Fast UAE delivery",
+    heroMeta3: "Available sizes",
+    heroAbayaLabel: "عبايات فاخرة",
+    heroAbayaAlt: "عباءة سوداء بتصميم عصري أنيق",
+    heroAccLabel: "إكسسوارات ناعمة",
+    heroAccAlt: "تفاصيل ذهبية وإكسسوارات أنثوية",
     trust1Title: "UAE delivery",
     trust1Sub: "Within 2–4 business days",
     trust2Title: "Clear returns & exchanges",
@@ -2774,7 +2862,8 @@ const I18N = {
     footText: "An online store offering a calm and elegant shopping experience with carefully selected pieces.",
     quickTitle: "Quick links",
     contactTitle: "Contact us",
-    whatsappLink: `Store WhatsApp: <span dir="ltr">${CONFIG.WHATSAPP_DISPLAY}</span>`,
+    emailUs: "Email:",
+    whatsappLink: `Store WhatsApp: <span class="ltr-inline" dir="ltr">${CONFIG.WHATSAPP_DISPLAY}</span>`,
     rights: "All rights reserved.",
     country: "United Arab Emirates",
     imageCredit: 'Campaign photography: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.',
@@ -3140,6 +3229,15 @@ function generateOrderNumber() {
 function isValidPhone(raw) {
   const cleaned = raw.replace(/[\s\-().]/g, "");
   return /^\+?\d{8,15}$/.test(cleaned);
+}
+/* تحويل البادئة 00 إلى + وتوحيد صيغة الرقم في الطلب والتتبّع */
+function normalizePhone(raw) {
+  const cleaned = safeText(raw).replace(/[\s\-().]/g, "");
+  return cleaned.startsWith("00") ? "+" + cleaned.slice(2) : cleaned;
+}
+/* عزل الأرقام ذات الاتجاه LTR داخل النصوص العربية ورسائل واتساب */
+function ltrIsolate(text) {
+  return "\u2066" + safeText(text) + "\u2069";
 }
 
 /* Status Banner Helper */
@@ -3811,7 +3909,7 @@ async function sendOrder(event) {
   }
 
   const name = safeText($("customerName").value);
-  const phone = safeText($("customerPhone").value);
+  const phone = normalizePhone($("customerPhone").value);
   const emirate = safeText($("customerEmirate").value);
   const address = safeText($("customerAddress").value);
   const note = safeText($("customerNote").value);
@@ -3870,7 +3968,7 @@ async function sendOrder(event) {
     "New order from LUMÉRA",
     `Order #: ${orderNumber}`,
     `Name: ${name}`,
-    `Phone: ${phone}`,
+    `Phone: ${ltrIsolate(phone)}`,
     `Emirate: ${emirateLabel}`,
     `Address: ${address}`,
     "",
@@ -3886,7 +3984,7 @@ async function sendOrder(event) {
     "طلب جديد من LUMÉRA",
     `رقم الطلب: ${orderNumber}`,
     `الاسم: ${name}`,
-    `الهاتف: ${phone}`,
+    `الهاتف: ${ltrIsolate(phone)}`,
     `الإمارة: ${emirate}`,
     `العنوان: ${address}`,
     "",
@@ -4211,7 +4309,7 @@ function renderTrackResult(order) {
 
   $("trackResult").innerHTML = `
     <div class="track-meta">
-      <span>${escapeHTML(L().trackOrderNumber)}: <code>${escapeHTML(order.order_number)}</code></span>
+      <span>${escapeHTML(L().trackOrderNumber)}: <code dir="ltr">${escapeHTML(order.order_number)}</code></span>
       <span>${escapeHTML(L().trackMetaDate)}: ${escapeHTML(new Date(order.created_at).toLocaleDateString(dateLabel))}</span>
       <span>${escapeHTML(L().trackMetaItems)}: ${escapeHTML(order.item_count)}</span>
       <span>${escapeHTML(L().trackMetaTotal)}: ${money(order.total)}</span>
@@ -4231,7 +4329,7 @@ function renderTrackResult(order) {
 async function lookupOrder(event) {
   event.preventDefault();
   const orderNumber = compact($("trackNumber").value);
-  const phone = compact($("trackPhone").value);
+  const phone = normalizePhone($("trackPhone").value);
   if (orderNumber.length < 6 || !isValidPhone(phone)) {
     setTrackWarning(L().trackValidation, "error");
     return;
@@ -4350,6 +4448,8 @@ function applyLanguage(lang) {
   $("customerNote").placeholder = L().notesPlaceholder;
   $("footerWhatsapp").innerHTML = L().whatsappLink;
   $("imageCredit").innerHTML = L().imageCredit;
+  $("footerEmail").href = "mailto:" + CONFIG.STORE_EMAIL;
+  $("footerEmail").querySelector(".ltr-inline").textContent = CONFIG.STORE_EMAIL;
   $("wishlistBtn").setAttribute("aria-label", L().ariaWishlist);
   $("wishlistBtn").title = L().ariaWishlist;
   document.querySelector('[data-close="wishlistModal"]')?.setAttribute("aria-label", L().ariaCloseWishlist);
