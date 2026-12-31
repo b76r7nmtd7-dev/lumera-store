@@ -13,6 +13,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index, follow">
+<meta property="og:locale" content="ar_AE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="LUMÉRA">
+<meta property="og:image" content="https://images.unsplash.com/photo-1752794674824-865d28b67680?auto=format&fit=crop&w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#221f1a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://iudfcfthxwydkhurqzyp.supabase.co https://images.unsplash.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "LUMÉRA",
+  "description": "متجر عبايات وإكسسوارات راقية مع توصيل داخل الإمارات والدفع عند الاستلام",
+  "image": "https://images.unsplash.com/photo-1752794674824-865d28b67680?auto=format&fit=crop&w=1200&q=80",
+  "telephone": "+971521515003",
+  "address": { "@type": "PostalAddress", "addressCountry": "AE" },
+  "priceRange": "AED"
+}
+</script>
 <style>
 /* =========================================================
    LUMÉRA — Unified Design System (Warm Editorial Luxury)
@@ -1115,7 +1138,8 @@ html[dir="ltr"] .drawer {
   line-height: 1;
   border-radius: 2px;
 }
-.qty button:hover { background: var(--surface-muted); }
+.qty button:hover:not(:disabled) { background: var(--surface-muted); }
+.qty button:disabled { opacity: .4; cursor: not-allowed; }
 .qty span {
   min-width: 18px;
   text-align: center;
@@ -1611,6 +1635,436 @@ html[dir="ltr"] .drawer {
   }
 }
 </style>
+
+<style>
+/* =========================================================
+   LUMÉRA — Enhanced Experience (v2)
+   ========================================================= */
+@keyframes lumeraReveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-copy > *, .trust-strip, .section-heading, .featured-heading {
+  animation: lumeraReveal .65s var(--ease) both;
+}
+.hero-copy > *:nth-child(2) { animation-delay: .06s; }
+.hero-copy > *:nth-child(3) { animation-delay: .12s; }
+.hero-copy > *:nth-child(4) { animation-delay: .18s; }
+.hero-copy > *:nth-child(5) { animation-delay: .24s; }
+
+/* Badges & Wishlist Heart on Product Cards */
+.product-img { overflow: visible; }
+.product-img > img { border: 1px solid var(--line); }
+.badge-stack {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  inset-inline-end: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+.badge {
+  padding: 4px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-xs);
+}
+.badge.sale { background: var(--gold); color: #fff; border-color: var(--gold); }
+.badge.featured { background: var(--ink); color: #fffdf9; border-color: var(--ink); }
+.badge.low { background: #fbf3e4; color: #8a5a1a; border-color: #e6cd9f; }
+.badge.out { background: #f3e8e6; color: var(--error); border-color: var(--error-line); }
+.heart-btn {
+  position: absolute;
+  z-index: 4;
+  bottom: 12px;
+  inset-inline-end: 12px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 249, .94);
+  color: var(--ink-soft);
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: var(--shadow-xs);
+  transition: transform .2s var(--ease), color .2s ease, border-color .2s ease, background .2s ease;
+}
+.product-quick { inset-inline-end: 56px; }
+.heart-btn:hover { transform: scale(1.08); color: var(--error); border-color: var(--error-line); }
+.heart-btn.active { color: var(--error); background: #fff5f3; border-color: var(--error-line); }
+.product.out-of-stock .product-img img { filter: grayscale(.65); opacity: .75; }
+.add:disabled { opacity: .45; cursor: not-allowed; border-color: var(--line-strong); color: var(--muted); }
+.add:disabled:hover { background: transparent; color: var(--muted); }
+.stock-note { font-size: 12px; color: var(--error); margin-top: 6px; }
+
+/* Header Badges & Install Button */
+.header-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line-strong);
+  color: var(--gold-dark);
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+.header-count:empty, .header-count[data-zero="1"] { display: none; }
+.install-btn { display: none; }
+.install-btn.available { display: inline-flex; }
+
+/* Advanced Filters */
+.filter-extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 2px 0 16px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+}
+.filter-toggle input { accent-color: var(--gold); width: 15px; height: 15px; margin: 0; }
+.price-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.price-range input {
+  width: 84px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+}
+.price-range input:focus { outline: none; border-color: var(--gold); }
+.reset-link {
+  border: 0;
+  background: none;
+  color: var(--gold-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px;
+  margin-inline-start: auto;
+}
+.reset-link:hover { color: var(--ink); }
+.load-more-wrap { text-align: center; margin-top: 30px; }
+.load-more-wrap[hidden] { display: none; }
+
+/* Modal Sections: Share, Ratings & Reviews */
+.detail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.detail-actions .btn { flex: 1; }
+.detail-actions .heart-btn {
+  position: static;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+}
+.detail-zoom {
+  position: absolute;
+  z-index: 3;
+  bottom: 12px;
+  inset-inline-end: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 249, .94);
+  color: var(--ink);
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+.detail-zoom:hover { background: var(--ink); color: #fff; }
+.share-btn {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color .2s ease, background .2s ease;
+}
+.share-btn:hover { border-color: var(--ink); background: var(--surface-alt); }
+
+.reviews-block {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.rating-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+.rating-score {
+  font-family: "DM Sans", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  direction: ltr;
+}
+.stars { color: var(--gold-bright); letter-spacing: 2px; font-size: 16px; direction: ltr; unicode-bidi: isolate; }
+.stars .empty-star { color: var(--line-strong); }
+.review-count { font-size: 13px; color: var(--muted); }
+.reviews-list { display: grid; gap: 10px; margin-bottom: 18px; }
+.review-item {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+}
+.review-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+.review-item strong { font-size: 13.5px; }
+.review-item time { font-size: 11.5px; color: var(--muted); }
+.review-item p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
+.review-form {
+  display: grid;
+  gap: 10px;
+  background: var(--gold-pale);
+  border: 1px solid rgba(138, 107, 54, .22);
+  padding: 14px;
+}
+.review-form h4 { margin: 0; font-size: 15px; }
+.star-picker { display: inline-flex; gap: 4px; direction: ltr; }
+.star-picker button {
+  border: 0;
+  background: none;
+  padding: 2px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--line-strong);
+  transition: color .15s ease, transform .15s ease;
+}
+.star-picker button.on, .star-picker button:hover { color: var(--gold-bright); transform: scale(1.1); }
+.review-form input, .review-form textarea {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.review-form textarea { min-height: 68px; resize: vertical; }
+.review-form .status[hidden] { display: none; }
+
+/* Wishlist Modal */
+.wishlist-empty { text-align: center; color: var(--muted); padding: 36px 12px; }
+.wishlist-empty p { margin: 0 0 16px; }
+.wishlist-item {
+  display: grid;
+  grid-template-columns: 66px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.wishlist-item img {
+  width: 66px;
+  height: 82px;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+.wishlist-item h4 { margin: 0 0 4px; font-size: 14.5px; }
+.wishlist-item .price { font-size: 14px; }
+.wishlist-item-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.wishlist-item-actions .btn.sm { padding: 7px 12px; font-size: 12px; }
+
+/* Order Tracking Modal */
+.track-form { display: grid; gap: 12px; margin: 18px 0; }
+.track-result {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.track-result[hidden] { display: none; }
+.track-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+.track-meta code { font-family: "DM Sans", sans-serif; font-weight: 700; direction: ltr; }
+.timeline { display: grid; gap: 0; }
+.timeline-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  position: relative;
+}
+.timeline-step::before {
+  content: "";
+  flex: 0 0 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  z-index: 1;
+}
+.timeline-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 5px;
+  top: 24px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--line);
+}
+.timeline-step.done { color: var(--ink); font-weight: 600; }
+.timeline-step.done::before { border-color: var(--gold); background: var(--gold); }
+.timeline-step.current { color: var(--gold-dark); font-weight: 700; }
+.timeline-step.current::before { border-color: var(--gold); background: var(--gold-bright); box-shadow: 0 0 0 4px var(--gold-pale); }
+.timeline-step.cancelled::before { border-color: var(--error); background: var(--error); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(16, 14, 10, .92);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+.lightbox.show { opacity: 1; pointer-events: auto; }
+.lightbox img {
+  max-width: min(900px, 92vw);
+  max-height: 84vh;
+  object-fit: contain;
+  box-shadow: var(--shadow-lg);
+}
+.lightbox-close, .lightbox-nav {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 253, 249, .1);
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+}
+.lightbox-close { top: 18px; inset-inline-end: 18px; }
+.lightbox-nav.prev { inset-inline-start: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox-nav.next { inset-inline-end: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox-nav[hidden] { display: none; }
+.lightbox-counter {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #eae4da;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12.5px;
+  letter-spacing: .08em;
+}
+
+/* Mobile Sticky Cart Bar & Scroll Top */
+.mobile-cart-bar {
+  position: fixed;
+  z-index: 28;
+  bottom: 0;
+  inset-inline: 0;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--line-strong);
+  box-shadow: 0 -8px 24px rgba(34, 31, 26, .08);
+}
+.mobile-cart-bar.show { display: flex; }
+.mobile-cart-bar strong { display: block; font-size: 15px; font-family: "DM Sans", sans-serif; direction: ltr; text-align: start; }
+.mobile-cart-bar small { display: block; font-size: 11.5px; color: var(--muted); }
+.mobile-cart-bar .btn { padding: 10px 18px; font-size: 13px; }
+.scroll-top {
+  position: fixed;
+  z-index: 25;
+  bottom: 22px;
+  inset-inline-end: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 20px;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s var(--ease);
+}
+.scroll-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+body.has-mobile-bar { padding-bottom: 74px; }
+body.has-mobile-bar .scroll-top { bottom: 80px; }
+body.has-mobile-bar .toast { bottom: 82px; }
+
+@media (max-width: 720px) {
+  .badge-stack { top: 8px; inset-inline-end: 8px; gap: 4px; }
+  .badge { font-size: 9.5px; padding: 3px 7px; }
+  .heart-btn { bottom: 8px; inset-inline-end: 8px; width: 32px; height: 32px; font-size: 16px; }
+  .filter-extras { gap: 8px 12px; }
+  .reset-link { margin-inline-start: 0; }
+  .price-range input { width: 72px; }
+  .detail-actions .btn, .share-btn { width: 100%; flex: none; }
+  .mobile-cart-bar { display: none; }
+  .mobile-cart-bar.show { display: flex; }
+  .wishlist-item { grid-template-columns: 54px 1fr auto; }
+  .wishlist-item img { width: 54px; height: 68px; }
+  .lightbox-nav { width: 36px; height: 36px; }
+}
+</style>
 </head>
 <body>
 <div class="topline" aria-hidden="true"></div>
@@ -1626,10 +2080,16 @@ html[dir="ltr"] .drawer {
       <a href="#about" data-i18n="navAbout">عن المتجر</a>
       <a href="#policy" data-i18n="navPolicy">التوصيل والاستبدال</a>
       <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+      <a href="#track" id="navTrack" data-i18n="navTrack">تتبّع الطلب</a>
     </nav>
     <div class="actions">
       <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="القائمة">☰ <span class="sr-only" data-i18n="menu">القائمة</span></button>
+      <button class="icon-btn install-btn" id="installBtn" type="button" data-i18n="installApp">تثبيت التطبيق</button>
       <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch language to English">EN</button>
+      <button class="icon-btn" id="wishlistBtn" type="button" aria-label="المفضلة" title="المفضلة">
+        <span aria-hidden="true">♡</span>
+        <span class="header-count" id="wishlistCount" data-zero="1"></span>
+      </button>
       <button class="icon-btn" id="cartBtn" type="button" aria-controls="cartDrawer" aria-expanded="false">
         <span data-i18n="bag">السلة</span>
         <span class="count" id="cartCount">0</span>
@@ -1733,8 +2193,22 @@ html[dir="ltr"] .drawer {
       </div>
     </div>
     <div class="chip-bar" id="categoryChips" hidden role="tablist" aria-label="فئات المنتجات"></div>
+    <div class="filter-extras" id="filterExtras" hidden>
+      <label class="filter-toggle"><input type="checkbox" id="onlyOffers"> <span data-i18n="onlyOffers">العروض فقط</span></label>
+      <label class="filter-toggle"><input type="checkbox" id="onlyAvailable"> <span data-i18n="onlyAvailable">المتوفر فقط</span></label>
+      <label class="price-range">
+        <span data-i18n="priceRange">السعر</span>
+        <input id="minPrice" type="number" min="0" step="1" inputmode="decimal" aria-label="أقل سعر" placeholder="من">
+        <span>–</span>
+        <input id="maxPrice" type="number" min="0" step="1" inputmode="decimal" aria-label="أعلى سعر" placeholder="إلى">
+      </label>
+      <button class="reset-link" id="resetFiltersBtn" type="button" data-i18n="resetFilters">إعادة ضبط البحث</button>
+    </div>
     <div id="productStatus" class="status" role="status" aria-live="polite">جارٍ تحميل المنتجات...</div>
     <div id="productGrid" class="grid"></div>
+    <div class="load-more-wrap" id="loadMoreWrap" hidden>
+      <button class="btn outline" id="loadMoreBtn" type="button" data-i18n="loadMore">تحميل المزيد</button>
+    </div>
   </section>
 
   <!-- Brand Values -->
@@ -1797,6 +2271,7 @@ html[dir="ltr"] .drawer {
         <a href="#shop" data-i18n="navShop">تسوق الآن</a>
         <a href="#about" data-i18n="navAbout">عن المتجر</a>
         <a href="#policy" data-i18n="navPolicy">التوصيل والاستبدال</a>
+        <a href="#track" id="footTrack" data-i18n="navTrack">تتبّع الطلب</a>
       </div>
       <div class="footcol">
         <h4 data-i18n="contactTitle">تواصل معنا</h4>
@@ -1914,6 +2389,58 @@ html[dir="ltr"] .drawer {
   </div>
 </div>
 
+<!-- Wishlist Modal -->
+<div class="modal" id="wishlistModal" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle" aria-hidden="true">
+  <div class="modal-box narrow">
+    <button class="close modal-close" type="button" data-close="wishlistModal" aria-label="إغلاق المفضلة">×</button>
+    <h2 class="modal-title" id="wishlistTitle" data-i18n="wishlistTitle">المفضلة</h2>
+    <p class="note" id="wishlistIntro" data-i18n="wishlistIntro">القطع التي أحببتِها محفوظة على هذا الجهاز.</p>
+    <div id="wishlistContent"></div>
+  </div>
+</div>
+
+<!-- Order Tracking Modal -->
+<div class="modal" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackTitle" aria-hidden="true">
+  <div class="modal-box narrow">
+    <button class="close modal-close" type="button" data-close="trackModal" aria-label="إغلاق تتبّع الطلب">×</button>
+    <h2 class="modal-title" id="trackTitle" data-i18n="trackTitle">تتبّع طلبك</h2>
+    <p class="note" id="trackIntro" data-i18n="trackIntro">أدخلي رقم الطلب ورقم الهاتف المستخدم عند الطلب للاطلاع على حالته.</p>
+    <form class="track-form" id="trackForm" novalidate>
+      <label class="form-field">
+        <span data-i18n="trackOrderNumber">رقم الطلب</span>
+        <input id="trackNumber" required dir="ltr" placeholder="LUM-261201-ABCDEF" maxlength="60">
+      </label>
+      <label class="form-field">
+        <span data-i18n="labelPhone">رقم الهاتف</span>
+        <input id="trackPhone" required type="tel" dir="ltr" placeholder="05X XXX XXXX" maxlength="25" autocomplete="tel">
+      </label>
+      <div id="trackWarning" class="status" role="alert" hidden></div>
+      <button class="btn gold full" type="submit" id="trackSubmitBtn" data-i18n="trackSubmit">عرض حالة الطلب</button>
+    </form>
+    <div class="track-result" id="trackResult" hidden></div>
+  </div>
+</div>
+
+<!-- Image Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة" aria-hidden="true">
+  <button class="lightbox-close" type="button" id="lightboxClose" aria-label="إغلاق الصورة">×</button>
+  <button class="lightbox-nav prev" type="button" id="lightboxPrev" aria-label="الصورة السابقة">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav next" type="button" id="lightboxNext" aria-label="الصورة التالية">›</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<!-- Mobile Sticky Cart Bar -->
+<div class="mobile-cart-bar" id="mobileCartBar">
+  <div>
+    <strong id="mobileBarTotal">0.00 AED</strong>
+    <small id="mobileBarMeta"></small>
+  </div>
+  <button class="btn gold sm" type="button" id="mobileBarCheckout" data-i18n="checkout">إتمام الطلب</button>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn" type="button" aria-label="العودة للأعلى">↑</button>
+
 <!-- Toast Feedback -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1935,7 +2462,11 @@ const CONFIG = {
   SIZES: ["52", "54", "56", "58"],
   REQUEST_TIMEOUT_MS: 12000,
   STORAGE_CART_KEY: "lumera-cart",
-  STORAGE_LANG_KEY: "lumera-lang"
+  STORAGE_LANG_KEY: "lumera-lang",
+  STORAGE_WISHLIST_KEY: "lumera-wishlist",
+  STORAGE_REVIEWS_KEY: "lumera-reviews",
+  PAGE_SIZE: 60,
+  NEW_DAYS: 30
 };
 
 const MEDIA = {
@@ -2100,7 +2631,78 @@ const I18N = {
     copyOrder: "نسخ",
     copiedToast: "تم نسخ رقم الطلب",
     openWhatsapp: "فتح واتساب لإرسال الطلب",
-    continueShopping: "متابعة التسوّق"
+    continueShopping: "متابعة التسوّق",
+    navTrack: "تتبّع الطلب",
+    installApp: "تثبيت التطبيق",
+    wishlistTitle: "المفضلة",
+    wishlistIntro: "القطع التي أحببتِها محفوظة على هذا الجهاز.",
+    wishlistEmpty: "لم تُضيفي أي قطعة إلى المفضلة بعد.",
+    wishlistBrowse: "تصفّحي المجموعة",
+    wishlistCountLabel: "المفضلة",
+    wishlistAdded: "أُضيفت إلى المفضلة",
+    wishlistRemoved: "أُزيلت من المفضلة",
+    addToWishlist: "إضافة إلى المفضلة",
+    removeFromWishlist: "إزالة من المفضلة",
+    onlyOffers: "العروض فقط",
+    onlyAvailable: "المتوفر فقط",
+    priceRange: "السعر",
+    minPriceAria: "أقل سعر",
+    maxPriceAria: "أعلى سعر",
+    loadMore: "تحميل المزيد",
+    loadingMore: "جارٍ التحميل...",
+    resetAllFilters: "إعادة ضبط كل الفلاتر",
+    newBadge: "جديد",
+    featuredBadge: "مختارة",
+    lowStockBadge: "كمية محدودة",
+    outOfStock: "نفدت الكمية",
+    soldOutAdd: "غير متوفر",
+    lowStockNote: n => `تبقّى ${n} ${n === 1 ? "قطعة" : "قطع"} فقط`,
+    stockLimitToast: max => `الحد الأقصى المتوفر ${max} ${max === 1 ? "قطعة" : "قطع"}`,
+    share: "مشاركة",
+    shareCopied: "تم نسخ رابط المنتج",
+    reviewsTitle: "تقييمات العميلات",
+    reviewsEmpty: "لا توجد تقييمات لهذه القطعة بعد. كوني الأولى!",
+    ratingLabel: "التقييم",
+    yourRating: "تقييمك",
+    reviewName: "الاسم",
+    reviewComment: "رأيك في القطعة",
+    submitReview: "إرسال التقييم",
+    reviewSaved: "شكراً لكِ، تم حفظ تقييمك",
+    reviewError: "تعذّر حفظ التقييم. حاولي مجدداً.",
+    reviewLocalNote: "يُحفظ تقييمك على هذا الجهاز حتى تُفعّل جدول التقييمات في قاعدة البيانات.",
+    reviewsCount: n => `${n} ${n === 1 ? "تقييم" : "تقييمات"}`,
+    reviewValidation: "يرجى اختيار التقييم وكتابة الاسم ورأيك (3 أحرف على الأقل).",
+    submittingReview: "جارٍ الإرسال...",
+    trackTitle: "تتبّع طلبك",
+    trackIntro: "أدخلي رقم الطلب ورقم الهاتف المستخدم عند الطلب للاطلاع على حالته.",
+    trackOrderNumber: "رقم الطلب",
+    trackSubmit: "عرض حالة الطلب",
+    trackTracking: "جارٍ البحث عن الطلب...",
+    trackNotFound: "لم نعثر على طلب مطابق لرقم الطلب ورقم الهاتف.",
+    trackError: "تعذّر الاتصال بخدمة التتبّع. حاولي لاحقاً.",
+    trackValidation: "يرجى إدخال رقم طلب ورقم هاتف صحيحين.",
+    trackMetaDate: "تاريخ الطلب",
+    trackMetaItems: "عدد القطع",
+    trackMetaTotal: "الإجمالي",
+    trackMetaEmirate: "الإمارة",
+    status_new: "طلب جديد",
+    status_confirmed: "تم التأكيد",
+    status_preparing: "قيد التجهيز",
+    status_shipped: "تم الشحن",
+    status_delivered: "تم التوصيل",
+    status_cancelled: "ملغي",
+    trackStep1: "استلمنا طلبك",
+    trackStep2: "تم تأكيد الطلب",
+    trackStep3: "قيد التجهيز والشحن",
+    trackStep4: "تم التوصيل",
+    ariaWishlist: "المفضلة",
+    ariaCloseWishlist: "إغلاق المفضلة",
+    ariaCloseTrack: "إغلاق تتبّع الطلب",
+    ariaLightbox: "عرض الصورة بالحجم الكامل",
+    ariaPrevImage: "الصورة السابقة",
+    ariaNextImage: "الصورة التالية",
+    ariaZoom: "تكبير الصورة",
+    ariaScrollTop: "العودة إلى الأعلى"
   },
   en: {
     pageTitle: "LUMÉRA | Online Store",
@@ -2242,7 +2844,78 @@ const I18N = {
     copyOrder: "Copy",
     copiedToast: "Order number copied",
     openWhatsapp: "Open WhatsApp to send order",
-    continueShopping: "Continue shopping"
+    continueShopping: "Continue shopping",
+    navTrack: "Track order",
+    installApp: "Install app",
+    wishlistTitle: "Wishlist",
+    wishlistIntro: "The pieces you saved are stored on this device.",
+    wishlistEmpty: "You have not saved any pieces yet.",
+    wishlistBrowse: "Shop the collection",
+    wishlistCountLabel: "Wishlist",
+    wishlistAdded: "Saved to your wishlist",
+    wishlistRemoved: "Removed from your wishlist",
+    addToWishlist: "Add to wishlist",
+    removeFromWishlist: "Remove from wishlist",
+    onlyOffers: "On sale",
+    onlyAvailable: "In stock",
+    priceRange: "Price",
+    minPriceAria: "Minimum price",
+    maxPriceAria: "Maximum price",
+    loadMore: "Load more",
+    loadingMore: "Loading...",
+    resetAllFilters: "Reset all filters",
+    newBadge: "New",
+    featuredBadge: "Selected",
+    lowStockBadge: "Low stock",
+    outOfStock: "Sold out",
+    soldOutAdd: "Unavailable",
+    lowStockNote: n => `Only ${n} ${n === 1 ? "piece" : "pieces"} left`,
+    stockLimitToast: max => `Maximum available quantity is ${max}`,
+    share: "Share",
+    shareCopied: "Product link copied",
+    reviewsTitle: "Customer reviews",
+    reviewsEmpty: "No reviews for this piece yet. Be the first!",
+    ratingLabel: "Rating",
+    yourRating: "Your rating",
+    reviewName: "Name",
+    reviewComment: "Your review",
+    submitReview: "Submit review",
+    reviewSaved: "Thank you — your review was saved",
+    reviewError: "Could not save your review. Please try again.",
+    reviewLocalNote: "Your review is saved on this device until the reviews table is enabled in the database.",
+    reviewsCount: n => `${n} ${n === 1 ? "review" : "reviews"}`,
+    reviewValidation: "Please choose a rating and enter your name and a review (at least 3 characters).",
+    submittingReview: "Submitting...",
+    trackTitle: "Track your order",
+    trackIntro: "Enter your order number and the phone number used at checkout.",
+    trackOrderNumber: "Order number",
+    trackSubmit: "Check order status",
+    trackTracking: "Looking up your order...",
+    trackNotFound: "No order matched that order number and phone number.",
+    trackError: "Could not reach the tracking service. Please try later.",
+    trackValidation: "Please enter a valid order number and phone number.",
+    trackMetaDate: "Order date",
+    trackMetaItems: "Items",
+    trackMetaTotal: "Total",
+    trackMetaEmirate: "Emirate",
+    status_new: "New order",
+    status_confirmed: "Confirmed",
+    status_preparing: "Preparing",
+    status_shipped: "Shipped",
+    status_delivered: "Delivered",
+    status_cancelled: "Cancelled",
+    trackStep1: "We received your order",
+    trackStep2: "Order confirmed",
+    trackStep3: "Preparing & shipping",
+    trackStep4: "Delivered",
+    ariaWishlist: "Wishlist",
+    ariaCloseWishlist: "Close wishlist",
+    ariaCloseTrack: "Close order tracking",
+    ariaLightbox: "Full-size image view",
+    ariaPrevImage: "Previous image",
+    ariaNextImage: "Next image",
+    ariaZoom: "Zoom image",
+    ariaScrollTop: "Back to top"
   }
 };
 
@@ -2260,6 +2933,22 @@ const validImage = url => {
     const parsed = new URL(raw, location.href);
     return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : "";
   } catch { return ""; }
+};
+const compact = value => safeText(value).replace(/\s+/g, " ");
+const readStored = (key, fallback) => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key));
+    return parsed ?? fallback;
+  } catch { return fallback; }
+};
+const writeStored = (key, value) => {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) { console.warn("Storage error:", err); }
+};
+const inStock = p => p.stock == null || p.stock > 0;
+const maxAllowedQty = p => Math.min(CONFIG.MAX_QTY_PER_ITEM, p.stock == null ? CONFIG.MAX_QTY_PER_ITEM : Math.max(0, p.stock));
+const isNewProduct = p => {
+  const t = Date.parse(p.created_at || "");
+  return Number.isFinite(t) && (Date.now() - t) <= CONFIG.NEW_DAYS * 86400000;
 };
 
 function readInitialLang() {
@@ -2281,7 +2970,22 @@ const state = {
   activeProductId: null,
   toastTimer: null,
   loading: true,
-  lastOrderNumber: ""
+  lastOrderNumber: "",
+  wishlist: [],
+  reviewRating: 0,
+  hasMore: false,
+  loadingMore: false,
+  lightboxImages: [],
+  lightboxIndex: 0,
+  deferredPrompt: null,
+  searchTimer: null,
+  onlyOffers: false,
+  onlyAvailable: false,
+  minPrice: "",
+  maxPrice: "",
+  reviewsCache: {},
+  reviewsRemoteAvailable: false,
+  lastTrackOrder: null
 };
 
 const L = () => I18N[state.lang];
@@ -2323,25 +3027,37 @@ function getCategoryFallbackMedia(text) {
 }
 
 function normalizeProduct(row, index) {
-  const nameAr = safeText(row.name_ar || row.name || row.title_ar || row.title || row.name_en);
-  const nameEn = safeText(row.name_en || row.name || row.title_en || row.title || nameAr);
+  const nameAr = compact(row.name_ar || row.name || row.title_ar || row.title || row.name_en);
+  const nameEn = compact(row.name_en || row.name || row.title_en || row.title || nameAr);
   const price = Number(row.price ?? row.sale_price ?? 0);
   const old = Number(row.compare_at_price ?? row.old_price ?? 0);
   const active = row.is_active == null
     ? true
     : row.is_active === true || row.is_active === 1 || row.is_active === "true";
+  const primaryImage = validImage(row.image_url || row.image || row.image_path || row.photo_url);
+  const extraImages = Array.isArray(row.images)
+    ? row.images.map(validImage).filter(Boolean)
+    : [row.image_url_2, row.image_url_3, row.image_url_4].map(validImage).filter(Boolean);
+  const rawStock = row.stock;
+  const stock = rawStock === null || rawStock === undefined || rawStock === ""
+    ? null
+    : Math.max(0, Math.floor(Number(rawStock)));
 
   return {
     id: String(row.id ?? `product-${index}`),
     name_ar: nameAr,
     name_en: nameEn,
-    description_ar: safeText(row.description_ar || row.description || row.details_ar),
-    description_en: safeText(row.description_en || row.description || row.details_en || row.description_ar),
-    category_ar: safeText(row.category_ar || row.category || "عام"),
-    category_en: safeText(row.category_en || row.category || row.category_ar || "General"),
+    description_ar: compact(row.description_ar || row.description || row.details_ar),
+    description_en: compact(row.description_en || row.description || row.details_en || row.description_ar),
+    category_ar: compact(row.category_ar || row.category || "عام"),
+    category_en: compact(row.category_en || row.category || row.category_ar || "General"),
     price: Number.isFinite(price) && price >= 0 ? price : 0,
-    old_price: Number.isFinite(old) && old > 0 ? old : 0,
-    image: validImage(row.image_url || row.image || row.image_path || row.photo_url),
+    old_price: Number.isFinite(old) && old > 0 && old > price ? old : 0,
+    image: primaryImage,
+    images: [...new Set([primaryImage, ...extraImages].filter(Boolean))],
+    stock: Number.isFinite(stock) ? stock : null,
+    is_featured: row.is_featured === true || row.is_featured === 1 || row.is_featured === "true",
+    created_at: row.created_at || "",
     requires_size: typeof row.requires_size === "boolean" ? row.requires_size : null,
     active
   };
@@ -2374,7 +3090,8 @@ function showToast(message) {
 /* Body Scroll Lock */
 function syncScrollLock() {
   const open = $("cartDrawer").classList.contains("show") ||
-    document.querySelector(".modal.show") !== null;
+    document.querySelector(".modal.show") !== null ||
+    $("lightbox").classList.contains("show");
   document.body.classList.toggle("no-scroll", open);
 }
 
@@ -2408,7 +3125,7 @@ function cartTotals() {
 
 /* Order Reference Generator (collision-resistant) */
 function generateOrderNumber() {
-  const bytes = new Uint8Array(3);
+  const bytes = new Uint8Array(4);
   if (window.crypto?.getRandomValues) {
     window.crypto.getRandomValues(bytes);
   } else {
@@ -2422,10 +3139,7 @@ function generateOrderNumber() {
 /* Phone Validation (accepts UAE local/intl or general intl 8-15 digits) */
 function isValidPhone(raw) {
   const cleaned = raw.replace(/[\s\-().]/g, "");
-  if (!/^\+?\d{8,15}$/.test(cleaned)) return false;
-  if (/^05\d{8}$/.test(cleaned)) return true;
-  if (/^(\+971|00971|971)5\d{8}$/.test(cleaned)) return true;
-  return cleaned.replace(/^\+/, "").length >= 8;
+  return /^\+?\d{8,15}$/.test(cleaned);
 }
 
 /* Status Banner Helper */
@@ -2490,15 +3204,26 @@ function renderHeroCollage() {
 /* Product Card Factory */
 function createProductCard(p, { compact = false } = {}) {
   const card = document.createElement("article");
-  card.className = "product";
-  card.tabIndex = 0;
-  const img = p.image || MEDIA.placeholder;
+  const soldOut = !inStock(p);
+  const wished = state.wishlist.includes(p.id);
   const disc = discountPercent(p);
+  const badges = [];
+  if (soldOut) badges.push(`<span class="badge out">${escapeHTML(L().outOfStock)}</span>`);
+  else if (disc) badges.push(`<span class="badge sale">${escapeHTML(L().saveBadge(disc))}</span>`);
+  if (p.is_featured) badges.push(`<span class="badge featured">${escapeHTML(L().featuredBadge)}</span>`);
+  if (isNewProduct(p)) badges.push(`<span class="badge">${escapeHTML(L().newBadge)}</span>`);
+  if (!soldOut && p.stock != null && p.stock <= 3) badges.push(`<span class="badge low">${escapeHTML(L().lowStockBadge)}</span>`);
+
+  card.className = "product" + (soldOut ? " out-of-stock" : "");
+  card.tabIndex = 0;
   card.innerHTML = `
     <div class="product-img">
-      ${disc ? `<span class="product-sale">${escapeHTML(L().saveBadge(disc))}</span>` : ""}
-      <img loading="lazy" src="${escapeHTML(img)}" alt="${escapeHTML(pname(p))}">
+      <img loading="lazy" src="${escapeHTML(p.image || MEDIA.placeholder)}" alt="${escapeHTML(pname(p))}">
       ${compact ? "" : `<button class="product-quick" type="button" data-quick="1">${escapeHTML(L().quickView)}</button>`}
+      <button class="heart-btn${wished ? " active" : ""}" type="button" data-wish="1"
+              aria-pressed="${wished}" aria-label="${escapeHTML(wished ? L().removeFromWishlist : L().addToWishlist)}"
+              title="${escapeHTML(wished ? L().removeFromWishlist : L().addToWishlist)}">${wished ? "♥" : "♡"}</button>
+      ${badges.length ? `<div class="badge-stack">${badges.join("")}</div>` : ""}
     </div>
     <div class="product-info">
       <div class="product-cat">${escapeHTML(pcat(p))}</div>
@@ -2508,14 +3233,16 @@ function createProductCard(p, { compact = false } = {}) {
         <span class="price">${money(p.price)}</span>
         ${p.old_price > p.price ? `<span class="old-price">${money(p.old_price)}</span>` : ""}
       </div>
+      ${!soldOut && p.stock != null && p.stock <= 3 ? `<div class="stock-note">${escapeHTML(L().lowStockNote(p.stock))}</div>` : ""}
       <div class="product-bottom">
-        <span class="product-tag">${needsSize(p) ? escapeHTML(state.lang === "ar" ? "مقاسات 52–58" : "Sizes 52–58") : escapeHTML(state.lang === "ar" ? "مقاس موحّد" : "One size")}</span>
-        <button class="add" type="button" data-add="1">${escapeHTML(L().addToBag)}</button>
+        <span class="product-tag">${escapeHTML(needsSize(p) ? (state.lang === "ar" ? "مقاسات 52–58" : "Sizes 52–58") : (state.lang === "ar" ? "مقاس موحّد" : "One size"))}</span>
+        <button class="add" type="button" data-add="1" ${soldOut ? "disabled" : ""}>${escapeHTML(soldOut ? L().soldOutAdd : L().addToBag)}</button>
       </div>
     </div>`;
 
   attachImgFallback(card.querySelector("img"));
   card.addEventListener("click", e => {
+    if (e.target.closest("[data-wish]")) { toggleWishlist(p.id); return; }
     if (e.target.closest("[data-add]")) addToCart(p.id);
     else openProduct(p.id);
   });
@@ -2531,6 +3258,25 @@ function createProductCard(p, { compact = false } = {}) {
 }
 
 /* Filter & Sort */
+function resetAllFilters() {
+  state.category = "all";
+  state.search = "";
+  state.sort = "default";
+  state.onlyOffers = false;
+  state.onlyAvailable = false;
+  state.minPrice = "";
+  state.maxPrice = "";
+  $("searchInput").value = "";
+  $("categorySelect").value = "all";
+  $("sortSelect").value = "default";
+  $("onlyOffers").checked = false;
+  $("onlyAvailable").checked = false;
+  $("minPrice").value = "";
+  $("maxPrice").value = "";
+  renderCategoryChips();
+  renderProducts();
+}
+
 function filteredProducts() {
   let list = state.products.filter(p => p.active);
   if (state.category !== "all") {
@@ -2539,6 +3285,14 @@ function filteredProducts() {
   if (state.search.trim()) {
     const q = state.search.trim().toLowerCase();
     list = list.filter(p => getProductText(p).toLowerCase().includes(q));
+  }
+  if (state.onlyOffers) list = list.filter(p => discountPercent(p) > 0);
+  if (state.onlyAvailable) list = list.filter(inStock);
+  if (state.minPrice !== "" && Number.isFinite(Number(state.minPrice))) {
+    list = list.filter(p => p.price >= Number(state.minPrice));
+  }
+  if (state.maxPrice !== "" && Number.isFinite(Number(state.maxPrice))) {
+    list = list.filter(p => p.price <= Number(state.maxPrice));
   }
   if (state.sort === "low") list.sort((a, b) => a.price - b.price);
   if (state.sort === "high") list.sort((a, b) => b.price - a.price);
@@ -2559,19 +3313,14 @@ function renderProducts() {
   if (!list.length) {
     showProductStatus(L().noMatches, "", {
       label: L().resetFilters,
-      onClick: () => {
-        state.category = "all";
-        state.search = "";
-        $("searchInput").value = "";
-        $("categorySelect").value = "all";
-        renderCategoryChips();
-        renderProducts();
-      }
+      onClick: resetAllFilters
     });
     return;
   }
   showProductStatus(L().productCount(list.length), "ok");
-  list.forEach(p => grid.appendChild(createProductCard(p)));
+  const frag = document.createDocumentFragment();
+  list.forEach(p => frag.appendChild(createProductCard(p)));
+  grid.appendChild(frag);
 }
 
 /* Categories (Select + Chips + Collections Section) */
@@ -2628,18 +3377,21 @@ function renderCollectionTiles(cats) {
 function renderFeaturedProducts() {
   const section = $("featured");
   const grid = $("featuredGrid");
-  const live = state.products.filter(p => p.active);
-  if (live.length < 2) {
+  const live = state.products.filter(p => p.active && inStock(p));
+  if (!live.length) {
     section.hidden = true;
     grid.innerHTML = "";
     return;
   }
-  /* Prioritize discounted products first, then first live products */
-  const ranked = [...live].sort((a, b) => discountPercent(b) - discountPercent(a));
+  /* Prioritize store-flagged featured items, then discounts, then newest */
+  const score = p => (p.is_featured ? 100 : 0) + discountPercent(p) + (isNewProduct(p) ? 5 : 0);
+  const ranked = [...live].sort((a, b) => score(b) - score(a));
   const picks = ranked.slice(0, 4);
   section.hidden = false;
   grid.innerHTML = "";
-  picks.forEach(p => grid.appendChild(createProductCard(p, { compact: true })));
+  const frag = document.createDocumentFragment();
+  picks.forEach(p => frag.appendChild(createProductCard(p, { compact: true })));
+  grid.appendChild(frag);
 }
 
 function renderCategories() {
@@ -2649,6 +3401,7 @@ function renderCategories() {
     cats.map(c => `<option value="${escapeHTML(c.key)}">${escapeHTML(c.label)}</option>`).join("");
   if (!cats.some(c => c.key === state.category)) state.category = "all";
   select.value = state.category;
+  $("filterExtras").hidden = !state.products.length;
 
   renderCategoryChips();
   renderCollectionTiles(cats);
@@ -2700,7 +3453,8 @@ async function loadProducts() {
     const fetchPromise = state.supabase
       .from("products")
       .select("*")
-      .limit(200);
+      .order("created_at", { ascending: false })
+      .range(0, CONFIG.PAGE_SIZE - 1);
 
     const { data, error } = await Promise.race([fetchPromise, timeoutPromise]);
     clearTimeout(timer);
@@ -2711,17 +3465,27 @@ async function loadProducts() {
     state.products = data
       .map(normalizeProduct)
       .filter(p => p.active && (p.name_ar || p.name_en))
-      .map(p => ({ ...p, category_key: (p.category_ar || p.category_en).toLowerCase() }));
+      .map(p => ({ ...p, category_key: compact(p.category_ar || p.category_en).toLowerCase() }));
+    state.hasMore = data.length === CONFIG.PAGE_SIZE;
 
     state.loading = false;
+    handleDeepLink();
     renderHeroCollage();
     renderCategories();
     renderProducts();
+    $("loadMoreWrap").hidden = !state.hasMore;
 
-    /* Reconcile cart against active catalog */
-    const beforeLen = state.cart.length;
-    state.cart = state.cart.filter(i => state.products.some(p => p.id === i.id));
-    if (state.cart.length !== beforeLen) {
+    /* Reconcile cart against active catalog & stock */
+    const before = JSON.stringify(state.cart);
+    state.cart = state.cart
+      .map(i => {
+        const p = state.products.find(x => x.id === i.id);
+        if (!p) return null;
+        const limit = maxAllowedQty(p);
+        return limit > 0 ? { id: i.id, qty: Math.min(i.qty, limit) } : null;
+      })
+      .filter(Boolean);
+    if (JSON.stringify(state.cart) !== before) {
       saveCart();
       showToast(L().cartSyncedToast);
     }
@@ -2735,15 +3499,51 @@ async function loadProducts() {
   }
 }
 
+/* Load next page of catalog */
+async function loadMoreProducts() {
+  if (!state.hasMore || state.loadingMore || !state.supabase) return;
+  state.loadingMore = true;
+  const btn = $("loadMoreBtn");
+  btn.disabled = true;
+  btn.textContent = L().loadingMore;
+  try {
+    const start = state.products.length;
+    const { data, error } = await state.supabase
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .range(start, start + CONFIG.PAGE_SIZE - 1);
+    if (error) throw error;
+    const additions = (data || []).map(normalizeProduct)
+      .filter(p => p.active && (p.name_ar || p.name_en))
+      .map(p => ({ ...p, category_key: compact(p.category_ar || p.category_en).toLowerCase() }));
+    const known = new Set(state.products.map(p => p.id));
+    state.products.push(...additions.filter(p => !known.has(p.id)));
+    state.hasMore = (data || []).length === CONFIG.PAGE_SIZE;
+    renderCategories();
+    renderProducts();
+    $("loadMoreWrap").hidden = !state.hasMore;
+  } catch (err) {
+    console.error("LUMÉRA load more error:", err);
+    showToast(L().loadError);
+  } finally {
+    state.loadingMore = false;
+    btn.disabled = false;
+    btn.textContent = L().loadMore;
+  }
+}
+
 /* Cart Actions & Rendering */
 function addToCart(id) {
   const product = state.products.find(p => p.id === String(id));
   if (!product) return;
 
+  if (!inStock(product)) return;
+  const limit = maxAllowedQty(product);
   const existing = state.cart.find(i => i.id === product.id);
   if (existing) {
-    if (existing.qty >= CONFIG.MAX_QTY_PER_ITEM) {
-      showToast(L().maxQtyToast(CONFIG.MAX_QTY_PER_ITEM));
+    if (existing.qty >= limit) {
+      showToast(L().stockLimitToast(limit));
       openCart();
       return;
     }
@@ -2766,6 +3566,12 @@ function renderCart() {
   $("cartNote").textContent = L().deliveryNote(money(CONFIG.DELIVERY_FEE));
   $("checkoutBtn").disabled = !rows.length;
   $("clearCartBtn").hidden = !rows.length;
+
+  const mobileBar = $("mobileCartBar");
+  mobileBar.classList.toggle("show", rows.length > 0);
+  document.body.classList.toggle("has-mobile-bar", rows.length > 0);
+  $("mobileBarTotal").textContent = money(total);
+  $("mobileBarMeta").textContent = L().summaryItems(count);
 
   const container = $("cartItems");
   container.innerHTML = "";
@@ -2796,7 +3602,7 @@ function renderCart() {
         <div class="qty">
           <button type="button" data-act="minus" data-id="${escapeHTML(product.id)}" aria-label="${escapeHTML(state.lang === "ar" ? "إنقاص الكمية" : "Decrease quantity")}">−</button>
           <span>${item.qty}</span>
-          <button type="button" data-act="plus" data-id="${escapeHTML(product.id)}" aria-label="${escapeHTML(state.lang === "ar" ? "زيادة الكمية" : "Increase quantity")}">+</button>
+          <button type="button" data-act="plus" data-id="${escapeHTML(product.id)}" ${item.qty >= maxAllowedQty(product) ? "disabled" : ""} aria-label="${escapeHTML(state.lang === "ar" ? "زيادة الكمية" : "Increase quantity")}">+</button>
         </div>
       </div>
       <button class="remove" type="button" data-act="remove" data-id="${escapeHTML(product.id)}">${escapeHTML(L().remove)}</button>`;
@@ -2845,18 +3651,43 @@ function closeModal(id) {
 }
 
 /* Product Detail Modal */
+function injectProductJsonLd(p) {
+  $("productJsonLd")?.remove();
+  const script = document.createElement("script");
+  script.type = "application/ld+json";
+  script.id = "productJsonLd";
+  script.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: compact(p.name_ar || p.name_en),
+    description: compact(p.description_ar || p.description_en),
+    image: p.images.length ? p.images : undefined,
+    brand: { "@type": "Brand", name: "LUMÉRA" },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "AED",
+      price: p.price,
+      availability: inStock(p) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+    }
+  });
+  document.head.appendChild(script);
+}
+
 function openProduct(id) {
   const product = state.products.find(p => p.id === String(id));
   if (!product) return;
   state.activeProductId = product.id;
   const disc = discountPercent(product);
   const sized = needsSize(product);
+  const soldOut = !inStock(product);
+  const wished = state.wishlist.includes(product.id);
 
   $("productDetail").innerHTML = `
     <div class="detail">
       <div class="detail-media">
         ${disc ? `<span class="product-sale">${escapeHTML(L().saveBadge(disc))}</span>` : ""}
         <img src="${escapeHTML(product.image || MEDIA.placeholder)}" alt="${escapeHTML(pname(product))}">
+        ${product.images.length > 0 ? `<button class="detail-zoom" type="button" id="detailZoomBtn" aria-label="${escapeHTML(L().ariaZoom)}">⤢</button>` : ""}
       </div>
       <div class="detail-copy">
         <div class="kicker">${escapeHTML(pcat(product))}</div>
@@ -2872,14 +3703,35 @@ function openProduct(id) {
           <span>${escapeHTML(L().assurance3)}</span>
           <span>✓ ${escapeHTML(sized ? (state.lang === "ar" ? "المقاسات المتوفرة: 52، 54، 56، 58 (تُختار عند إتمام الطلب)" : "Available sizes: 52, 54, 56, 58 (selected at checkout)") : (state.lang === "ar" ? "مقاس موحّد" : "One size"))}</span>
         </div>
-        <button class="btn gold full" id="detailAddBtn" type="button">${escapeHTML(L().addToBag)}</button>
+        <div class="detail-actions">
+          <button class="btn gold" id="detailAddBtn" type="button" ${soldOut ? "disabled" : ""}>${escapeHTML(soldOut ? L().soldOutAdd : L().addToBag)}</button>
+          <button class="heart-btn${wished ? " active" : ""}" id="detailWishBtn" type="button"
+                  aria-pressed="${wished}" aria-label="${escapeHTML(wished ? L().removeFromWishlist : L().addToWishlist)}">${wished ? "♥" : "♡"}</button>
+          <button class="share-btn" id="detailShareBtn" type="button">${escapeHTML(L().share)}</button>
+        </div>
+        <div class="reviews-block" id="productReviews"></div>
       </div>
     </div>`;
-  attachImgFallback($("productDetail").querySelector("img"));
+
+  const img = $("productDetail").querySelector("img");
+  attachImgFallback(img);
   $("detailAddBtn").addEventListener("click", () => {
     closeModal("productModal");
     addToCart(product.id);
   });
+  $("detailWishBtn").addEventListener("click", () => {
+    toggleWishlist(product.id);
+    const on = state.wishlist.includes(product.id);
+    const btn = $("detailWishBtn");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "♥" : "♡";
+    btn.setAttribute("aria-pressed", String(on));
+    btn.setAttribute("aria-label", L()[on ? "removeFromWishlist" : "addToWishlist"]);
+  });
+  $("detailShareBtn").addEventListener("click", () => shareProduct(product));
+  $("detailZoomBtn")?.addEventListener("click", () => openLightbox(product.images, 0));
+  injectProductJsonLd(product);
+  loadReviews(product.id);
   if (!$("productModal").classList.contains("show")) openModal("productModal");
 }
 
@@ -3002,7 +3854,7 @@ async function sendOrder(event) {
 
   const sizeSummary = Object.entries(sizeCount)
     .map(([sz, qty]) => qty > 1 ? `${sz} × ${qty}` : sz)
-    .join("، ");
+    .join(state.lang === "en" ? ", " : "، ");
 
   const orderNumber = generateOrderNumber();
   const emirateObj = EMIRATES.find(e => e.value === emirate);
@@ -3063,7 +3915,7 @@ async function sendOrder(event) {
 
   try {
     const notesParts = [];
-    if (sizeSummary) notesParts.push(`المقاس: ${sizeSummary}`);
+    if (sizeSummary) notesParts.push(`${state.lang === "en" ? "Sizes" : "المقاس"}: ${sizeSummary}`);
     if (note) notesParts.push(note);
 
     const orderData = {
@@ -3117,6 +3969,358 @@ async function sendOrder(event) {
   }
 }
 
+/* =========================================================
+   Wishlist (localStorage, synced across AR/EN & card/modal)
+   ========================================================= */
+function readWishlist() {
+  const raw = readStored(CONFIG.STORAGE_WISHLIST_KEY, []);
+  return Array.isArray(raw) ? raw.filter(id => typeof id === "string") : [];
+}
+function saveWishlist() { writeStored(CONFIG.STORAGE_WISHLIST_KEY, state.wishlist); }
+function renderWishlistCount() {
+  const el = $("wishlistCount");
+  const n = state.wishlist.length;
+  el.textContent = n > 0 ? String(n) : "";
+  el.dataset.zero = n > 0 ? "0" : "1";
+  $("wishlistBtn").setAttribute("aria-label", `${L().ariaWishlist} (${n})`);
+}
+function syncWishlistButtons() {
+  document.querySelectorAll(".heart-btn[data-wish], #detailWishBtn").forEach(btn => {
+    const id = btn.dataset.wish || state.activeProductId;
+    const on = state.wishlist.includes(id);
+    btn.classList.toggle("active", on);
+    if (btn.dataset.wish) btn.textContent = on ? "♥" : "♡";
+    btn.setAttribute("aria-pressed", String(on));
+    btn.setAttribute("aria-label", L()[on ? "removeFromWishlist" : "addToWishlist"]);
+  });
+  renderWishlistCount();
+  if ($("wishlistModal").classList.contains("show")) renderWishlistModal();
+}
+function toggleWishlist(id) {
+  const key = String(id);
+  if (!state.products.some(p => p.id === key)) return;
+  const idx = state.wishlist.indexOf(key);
+  if (idx >= 0) {
+    state.wishlist.splice(idx, 1);
+    showToast(L().wishlistRemoved);
+  } else {
+    state.wishlist.push(key);
+    showToast(L().wishlistAdded);
+  }
+  saveWishlist();
+  syncWishlistButtons();
+}
+function renderWishlistModal() {
+  const box = $("wishlistContent");
+  const items = state.wishlist
+    .map(id => state.products.find(p => p.id === id))
+    .filter(Boolean);
+  if (!items.length) {
+    box.innerHTML = `
+      <div class="wishlist-empty">
+        <div class="empty-icon" aria-hidden="true">♡</div>
+        <p>${escapeHTML(L().wishlistEmpty)}</p>
+        <button class="btn outline sm" type="button" id="wishlistBrowseBtn">${escapeHTML(L().wishlistBrowse)}</button>
+      </div>`;
+    $("wishlistBrowseBtn").addEventListener("click", () => {
+      closeModal("wishlistModal");
+      $("shop").scrollIntoView({ behavior: "smooth" });
+    });
+    return;
+  }
+  box.innerHTML = items.map(p => `
+    <div class="wishlist-item">
+      <img src="${escapeHTML(p.image || MEDIA.placeholder)}" alt="${escapeHTML(pname(p))}" loading="lazy">
+      <div>
+        <h4>${escapeHTML(pname(p))}</h4>
+        <span class="price">${money(p.price)}</span>
+      </div>
+      <div class="wishlist-item-actions">
+        <button class="btn gold sm" type="button" data-wish-add="${escapeHTML(p.id)}" ${inStock(p) ? "" : "disabled"}>${escapeHTML(inStock(p) ? L().addToBag : L().soldOutAdd)}</button>
+        <button class="text-btn" type="button" data-wish-remove="${escapeHTML(p.id)}">${escapeHTML(L().remove)}</button>
+      </div>
+    </div>`).join("");
+  box.querySelectorAll("img").forEach(attachImgFallback);
+}
+function openWishlist() {
+  renderWishlistModal();
+  openModal("wishlistModal");
+}
+
+/* =========================================================
+   Share & Deep Links
+   ========================================================= */
+function productLink(id) {
+  const base = location.href.split("?")[0].split("#")[0];
+  return `${base}?product=${encodeURIComponent(id)}`;
+}
+async function shareProduct(p) {
+  const url = productLink(p.id);
+  const title = pname(p);
+  if (navigator.share) {
+    try { await navigator.share({ title, text: title, url }); return; }
+    catch (err) { if (err && err.name === "AbortError") return; }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast(L().shareCopied);
+  } catch {
+    showToast(url);
+  }
+}
+function handleDeepLink() {
+  let params;
+  try { params = new URLSearchParams(location.search); } catch { return; }
+  const productId = params.get("product");
+  const category = params.get("category");
+  if (category && state.products.some(p => p.category_key === category.toLowerCase())) {
+    selectCategory(category.toLowerCase());
+  }
+  if (productId && state.products.some(p => p.id === productId)) {
+    openProduct(productId);
+  }
+}
+
+/* =========================================================
+   Reviews (Supabase reviews table + local fallback)
+   ========================================================= */
+function readLocalReviews() {
+  const raw = readStored(CONFIG.STORAGE_REVIEWS_KEY, {});
+  return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+}
+function starMarkup(rating) {
+  const r = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+  return `<span class="stars" aria-label="${r}/5">${"★".repeat(r)}<span class="empty-star">${"★".repeat(5 - r)}</span></span>`;
+}
+async function loadReviews(productId) {
+  const local = readLocalReviews()[productId] || [];
+  let remote = [];
+  let remoteOk = false;
+  if (state.supabase) {
+    try {
+      const { data, error } = await state.supabase
+        .from("reviews")
+        .select("id, author_name, rating, comment, created_at")
+        .eq("product_id", productId)
+        .eq("approved", true)
+        .order("created_at", { ascending: false })
+        .limit(30);
+      if (!error && Array.isArray(data)) {
+        remote = data;
+        remoteOk = true;
+      }
+    } catch { /* reviews table not enabled yet */ }
+  }
+  state.reviewsRemoteAvailable = remoteOk;
+  const all = [...local, ...remote].sort((a, b) => Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0));
+  state.reviewsCache[productId] = all;
+  if (state.activeProductId === productId) renderReviews(productId);
+}
+function renderReviews(productId) {
+  const box = $("productReviews");
+  if (!box || state.activeProductId !== productId) return;
+  const list = state.reviewsCache[productId] || [];
+  const avg = list.length ? (list.reduce((s, r) => s + Number(r.rating || 0), 0) / list.length) : 0;
+  const dateLabel = state.lang === "ar" ? "ar-AE" : "en-GB";
+  box.innerHTML = `
+    <div class="rating-summary">
+      <strong class="rating-score">${avg.toFixed(1)}</strong>
+      <div>${starMarkup(avg)}</div>
+      <span class="review-count">${escapeHTML(L().reviewsCount(list.length))}</span>
+    </div>
+    <div class="reviews-list">
+      ${list.length ? list.map(r => `
+        <article class="review-item">
+          <div class="review-item-head">
+            <strong>${escapeHTML(r.author_name)}</strong>
+            <div>${starMarkup(r.rating)} <time>${escapeHTML(new Date(r.created_at || Date.now()).toLocaleDateString(dateLabel))}</time></div>
+          </div>
+          <p>${escapeHTML(r.comment)}</p>
+        </article>`).join("") : `<p class="note">${escapeHTML(L().reviewsEmpty)}</p>`}
+    </div>
+    <form class="review-form" id="reviewForm" novalidate>
+      <h4>${escapeHTML(L().reviewsTitle)}</h4>
+      <div class="star-picker" id="reviewStars" role="group" aria-label="${escapeHTML(L().yourRating)}">
+        ${[1, 2, 3, 4, 5].map(n => `<button type="button" data-star="${n}" aria-label="${n}">★</button>`).join("")}
+      </div>
+      <input id="reviewName" maxlength="60" required placeholder="${escapeHTML(L().reviewName)}" aria-label="${escapeHTML(L().reviewName)}">
+      <textarea id="reviewComment" maxlength="500" required placeholder="${escapeHTML(L().reviewComment)}" aria-label="${escapeHTML(L().reviewComment)}"></textarea>
+      <div class="status" id="reviewStatus" role="alert" hidden></div>
+      ${state.reviewsRemoteAvailable ? "" : `<p class="note">${escapeHTML(L().reviewLocalNote)}</p>`}
+      <button class="btn outline sm" type="submit" id="reviewSubmit">${escapeHTML(L().submitReview)}</button>
+    </form>`;
+
+  let picked = 0;
+  const stars = [...box.querySelectorAll("#reviewStars button")];
+  const paint = n => stars.forEach((s, i) => s.classList.toggle("on", i < n));
+  stars.forEach((s, i) => s.addEventListener("click", () => { picked = i + 1; paint(picked); }));
+  $("reviewForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = compact($("reviewName").value);
+    const comment = compact($("reviewComment").value);
+    const status = $("reviewStatus");
+    if (!picked || name.length < 2 || comment.length < 3) {
+      status.textContent = L().reviewValidation;
+      status.className = "status error";
+      status.hidden = false;
+      return;
+    }
+    const btn = $("reviewSubmit");
+    btn.disabled = true;
+    btn.textContent = L().submittingReview;
+    const entry = { id: `local-${Date.now()}`, author_name: name, rating: picked, comment, created_at: new Date().toISOString() };
+    let saved = false;
+    if (state.supabase && state.reviewsRemoteAvailable && /^[0-9a-f-]{36}$/i.test(productId)) {
+      try {
+        const { error } = await state.supabase.from("reviews").insert({
+          product_id: productId,
+          author_name: name,
+          rating: picked,
+          comment
+        });
+        saved = !error;
+      } catch { saved = false; }
+    }
+    if (!saved) {
+      const store = readLocalReviews();
+      store[productId] = [entry, ...(store[productId] || [])].slice(0, 30);
+      writeStored(CONFIG.STORAGE_REVIEWS_KEY, store);
+    }
+    state.reviewsCache[productId] = [entry, ...(state.reviewsCache[productId] || [])];
+    renderReviews(productId);
+    showToast(L().reviewSaved);
+  });
+}
+
+/* =========================================================
+   Order Tracking (privacy-safe RPC)
+   ========================================================= */
+function setTrackWarning(message, type = "") {
+  const box = $("trackWarning");
+  box.textContent = message;
+  box.className = "status" + (type ? " " + type : "");
+  box.hidden = !message;
+}
+function renderTrackResult(order) {
+  const status = compact(order.status || "new").toLowerCase();
+  const statuses = ["new", "confirmed", "preparing", "shipped", "delivered"];
+  const stepIndex = statuses.includes(status) ? (status === "shipped" ? 2 : statuses.indexOf(status)) : -1;
+  const steps = [L().trackStep1, L().trackStep2, L().trackStep3, L().trackStep4];
+  const dateLabel = state.lang === "ar" ? "ar-AE" : "en-GB";
+  const statusText = L()["status_" + status] || status;
+
+  $("trackResult").innerHTML = `
+    <div class="track-meta">
+      <span>${escapeHTML(L().trackOrderNumber)}: <code>${escapeHTML(order.order_number)}</code></span>
+      <span>${escapeHTML(L().trackMetaDate)}: ${escapeHTML(new Date(order.created_at).toLocaleDateString(dateLabel))}</span>
+      <span>${escapeHTML(L().trackMetaItems)}: ${escapeHTML(order.item_count)}</span>
+      <span>${escapeHTML(L().trackMetaTotal)}: ${money(order.total)}</span>
+      <span>${escapeHTML(L().trackMetaEmirate)}: ${escapeHTML(order.emirate)}</span>
+      <span><strong>${escapeHTML(statusText)}</strong></span>
+    </div>
+    <div class="timeline">
+      ${steps.map((label, i) => {
+        const cls = status === "cancelled" ? "cancelled"
+          : i < stepIndex ? "done"
+          : i === stepIndex ? "current" : "";
+        return `<div class="timeline-step ${cls}">${escapeHTML(label)}</div>`;
+      }).join("")}
+    </div>`;
+  $("trackResult").hidden = false;
+}
+async function lookupOrder(event) {
+  event.preventDefault();
+  const orderNumber = compact($("trackNumber").value);
+  const phone = compact($("trackPhone").value);
+  if (orderNumber.length < 6 || !isValidPhone(phone)) {
+    setTrackWarning(L().trackValidation, "error");
+    return;
+  }
+  if (!state.supabase) {
+    setTrackWarning(L().dbUnavailable, "error");
+    return;
+  }
+  setTrackWarning("");
+  $("trackResult").hidden = true;
+  const btn = $("trackSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = L().trackTracking;
+  try {
+    const { data, error } = await state.supabase.rpc("lookup_lumera_order", {
+      p_order_number: orderNumber,
+      p_phone: phone
+    });
+    if (error) throw error;
+    const row = Array.isArray(data) ? data[0] : data;
+    if (!row) {
+      setTrackWarning(L().trackNotFound, "error");
+      return;
+    }
+    state.lastTrackOrder = row;
+    renderTrackResult(row);
+  } catch (err) {
+    console.error("LUMÉRA tracking error:", err);
+    setTrackWarning(L().trackError, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = L().trackSubmit;
+  }
+}
+
+/* =========================================================
+   Image Lightbox
+   ========================================================= */
+function openLightbox(images, index = 0) {
+  const list = (images || []).filter(Boolean);
+  if (!list.length) return;
+  state.lastFocus = document.activeElement;
+  state.lightboxImages = list;
+  state.lightboxIndex = index;
+  renderLightbox();
+  const lb = $("lightbox");
+  lb.classList.add("show");
+  lb.setAttribute("aria-hidden", "false");
+  syncScrollLock();
+  $("lightboxClose").focus();
+}
+function renderLightbox() {
+  const list = state.lightboxImages;
+  const idx = state.lightboxIndex;
+  $("lightboxImg").src = list[idx];
+  $("lightboxImg").alt = L().ariaLightbox;
+  $("lightboxCounter").textContent = `${idx + 1} / ${list.length}`;
+  $("lightboxPrev").hidden = list.length < 2;
+  $("lightboxNext").hidden = list.length < 2;
+}
+function stepLightbox(delta) {
+  const n = state.lightboxImages.length;
+  if (n < 2) return;
+  state.lightboxIndex = (state.lightboxIndex + delta + n) % n;
+  renderLightbox();
+}
+function closeLightbox() {
+  const lb = $("lightbox");
+  lb.classList.remove("show");
+  lb.setAttribute("aria-hidden", "true");
+  syncScrollLock();
+  state.lastFocus?.focus?.();
+}
+
+/* =========================================================
+   Focus Trap & PWA Install
+   ========================================================= */
+function trapFocus(e, container) {
+  if (e.key !== "Tab") return;
+  const nodes = [...container.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )].filter(el => el.offsetParent !== null && !el.closest("[hidden]"));
+  if (!nodes.length) return;
+  const first = nodes[0];
+  const last = nodes[nodes.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
 /* Complete Translation Engine */
 function applyLanguage(lang) {
   state.lang = lang;
@@ -3146,6 +4350,26 @@ function applyLanguage(lang) {
   $("customerNote").placeholder = L().notesPlaceholder;
   $("footerWhatsapp").innerHTML = L().whatsappLink;
   $("imageCredit").innerHTML = L().imageCredit;
+  $("wishlistBtn").setAttribute("aria-label", L().ariaWishlist);
+  $("wishlistBtn").title = L().ariaWishlist;
+  document.querySelector('[data-close="wishlistModal"]')?.setAttribute("aria-label", L().ariaCloseWishlist);
+  document.querySelector('[data-close="trackModal"]')?.setAttribute("aria-label", L().ariaCloseTrack);
+  $("lightbox").setAttribute("aria-label", L().ariaLightbox);
+  $("lightboxClose").setAttribute("aria-label", L().ariaCloseWishlist);
+  $("lightboxPrev").setAttribute("aria-label", L().ariaPrevImage);
+  $("lightboxNext").setAttribute("aria-label", L().ariaNextImage);
+  $("scrollTopBtn").setAttribute("aria-label", L().ariaScrollTop);
+  $("installBtn").textContent = L().installApp;
+  $("minPrice").setAttribute("aria-label", L().minPriceAria);
+  $("minPrice").placeholder = L().minPriceAria;
+  $("maxPrice").setAttribute("aria-label", L().maxPriceAria);
+  $("maxPrice").placeholder = L().maxPriceAria;
+  $("loadMoreBtn").textContent = state.loadingMore ? L().loadingMore : L().loadMore;
+  $("resetFiltersBtn").textContent = L().resetFilters;
+  $("trackSubmitBtn").textContent = L().trackSubmit;
+  if (!$("trackWarning").hidden) setTrackWarning(L().trackValidation, "error");
+  if (!$("trackResult").hidden && state.lastTrackOrder) renderTrackResult(state.lastTrackOrder);
+  syncWishlistButtons();
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.dataset.i18n;
@@ -3173,6 +4397,7 @@ function applyLanguage(lang) {
 /* Event Bindings */
 window.addEventListener("scroll", () => {
   $("siteHeader").classList.toggle("scrolled", window.scrollY > 12);
+  $("scrollTopBtn").classList.toggle("show", window.scrollY > 420);
 }, { passive: true });
 
 $("langBtn").addEventListener("click", () => applyLanguage(state.lang === "ar" ? "en" : "ar"));
@@ -3217,7 +4442,23 @@ $("categoryChips").addEventListener("click", e => {
 
 $("categorySelect").addEventListener("change", e => selectCategory(e.target.value));
 $("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderProducts(); });
-$("searchInput").addEventListener("input", e => { state.search = e.target.value; renderProducts(); });
+$("searchInput").addEventListener("input", e => {
+  state.search = e.target.value;
+  clearTimeout(state.searchTimer);
+  state.searchTimer = setTimeout(renderProducts, 140);
+});
+
+$("onlyOffers").addEventListener("change", e => { state.onlyOffers = e.target.checked; renderProducts(); });
+$("onlyAvailable").addEventListener("change", e => { state.onlyAvailable = e.target.checked; renderProducts(); });
+["minPrice", "maxPrice"].forEach(id => {
+  $(id).addEventListener("input", e => {
+    state[id] = e.target.value;
+    clearTimeout(state.searchTimer);
+    state.searchTimer = setTimeout(renderProducts, 220);
+  });
+});
+$("resetFiltersBtn").addEventListener("click", resetAllFilters);
+$("loadMoreBtn").addEventListener("click", loadMoreProducts);
 
 $("cartBtn").addEventListener("click", openCart);
 $("closeCart").addEventListener("click", closeCart);
@@ -3237,8 +4478,10 @@ $("cartItems").addEventListener("click", e => {
   if (!item) return;
 
   if (btn.dataset.act === "plus") {
-    if (item.qty >= CONFIG.MAX_QTY_PER_ITEM) {
-      showToast(L().maxQtyToast(CONFIG.MAX_QTY_PER_ITEM));
+    const product = state.products.find(p => p.id === item.id);
+    const limit = product ? maxAllowedQty(product) : CONFIG.MAX_QTY_PER_ITEM;
+    if (item.qty >= limit) {
+      showToast(L().stockLimitToast(limit));
       return;
     }
     item.qty += 1;
@@ -3287,23 +4530,82 @@ document.querySelectorAll(".modal").forEach(modal => {
 });
 
 document.addEventListener("keydown", e => {
-  if (e.key !== "Escape") return;
-  const openModals = [...document.querySelectorAll(".modal.show")];
-  if (openModals.length) {
-    closeModal(openModals[openModals.length - 1].id);
-  } else if ($("cartDrawer").classList.contains("show")) {
-    closeCart();
-  } else if ($("mainNav").classList.contains("open")) {
+  if ($("lightbox").classList.contains("show")) {
+    if (e.key === "Escape") { closeLightbox(); return; }
+    if (e.key === "ArrowLeft") { stepLightbox(-1); return; }
+    if (e.key === "ArrowRight") { stepLightbox(1); return; }
+    trapFocus(e, $("lightbox"));
+    return;
+  }
+  if (e.key === "Escape") {
+    const openModals = [...document.querySelectorAll(".modal.show")];
+    if (openModals.length) closeModal(openModals[openModals.length - 1].id);
+    else if ($("cartDrawer").classList.contains("show")) closeCart();
+    else if ($("mainNav").classList.contains("open")) {
+      $("mainNav").classList.remove("open");
+      $("mobileMenuBtn").setAttribute("aria-expanded", "false");
+    }
+    return;
+  }
+  if (e.key === "Tab") {
+    const openModal = [...document.querySelectorAll(".modal.show")].pop();
+    if (openModal) trapFocus(e, openModal.querySelector(".modal-box"));
+    else if ($("cartDrawer").classList.contains("show")) trapFocus(e, $("cartDrawer"));
+  }
+});
+
+/* Wishlist, Tracking, Lightbox & PWA Bindings */
+$("wishlistBtn").addEventListener("click", openWishlist);
+$("wishlistContent").addEventListener("click", e => {
+  const addBtn = e.target.closest("[data-wish-add]");
+  if (addBtn) { closeModal("wishlistModal"); addToCart(addBtn.dataset.wishAdd); return; }
+  const removeBtn = e.target.closest("[data-wish-remove]");
+  if (removeBtn) toggleWishlist(removeBtn.dataset.wishRemove);
+});
+["navTrack", "footTrack"].forEach(id => {
+  $(id).addEventListener("click", e => {
+    e.preventDefault();
     $("mainNav").classList.remove("open");
     $("mobileMenuBtn").setAttribute("aria-expanded", "false");
-  }
+    $("trackWarning").hidden = true;
+    openModal("trackModal");
+  });
+});
+$("trackForm").addEventListener("submit", lookupOrder);
+$("mobileBarCheckout").addEventListener("click", openCheckout);
+$("scrollTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+$("lightboxClose").addEventListener("click", closeLightbox);
+$("lightboxPrev").addEventListener("click", () => stepLightbox(-1));
+$("lightboxNext").addEventListener("click", () => stepLightbox(1));
+$("lightbox").addEventListener("click", e => {
+  if (e.target === $("lightbox") || e.target.id === "lightboxImg") closeLightbox();
+});
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  state.deferredPrompt = e;
+  $("installBtn").classList.add("available");
+});
+$("installBtn").addEventListener("click", async () => {
+  if (!state.deferredPrompt) return;
+  state.deferredPrompt.prompt();
+  await state.deferredPrompt.userChoice.catch(() => {});
+  state.deferredPrompt = null;
+  $("installBtn").classList.remove("available");
 });
 
 /* Init */
 $("year").textContent = new Date().getFullYear();
 state.cart = readCart();
+state.wishlist = readWishlist();
 applyLanguage(state.lang);
 loadProducts();
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("SW registration:", err));
+  });
+}
 })();
 </script>
 </body>
