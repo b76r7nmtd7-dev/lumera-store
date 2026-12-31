@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#221f1a">
+<meta name="theme-color" content="#1d1a16">
 <title>LUMÉRA | لوحة الإدارة</title>
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,81 +12,154 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://iudfcfthxwydkhurqzyp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <style>
-:root{--bg:#f8f6f2;--surface:#fffdf9;--surface-alt:#f2ede4;--ink:#221f1a;--ink-soft:#4e4940;--muted:#70695d;--line:#e6dfd2;--line-strong:#d4c6b0;--gold:#8a6b36;--gold-dark:#6c5226;--gold-pale:#f5efe3;--ok:#335c3e;--ok-bg:#f4faf5;--error:#8c3b33;--error-bg:#fdf6f5;--shadow-sm:0 8px 24px rgba(34,31,26,.06);--radius:3px}
+:root{
+  --bg:#f5f2ed;--surface:#fffdf9;--surface-alt:#f0ebe2;--surface-muted:#e8e1d5;
+  --ink:#1d1a16;--ink-soft:#454039;--muted:#6f6759;
+  --line:#e4ddd0;--line-strong:#ccc0a8;
+  --gold:#8a6b36;--gold-dark:#6c5226;--gold-pale:#f6efe2;--gold-bright:#c6a362;
+  --ok:#2f5d3a;--ok-bg:#f2f8f3;--ok-line:#c9dfcd;
+  --error:#8c3b33;--error-bg:#fdf6f5;--error-line:#e7c5c0;
+  --warn:#8a5a1a;--warn-bg:#fbf4e7;
+  --info:#2f4e8c;--info-bg:#eef2fb;
+  --violet:#63428c;--violet-bg:#f3eefb;
+  --teal:#245d75;--teal-bg:#eaf3f7;
+  --shadow-xs:0 4px 12px rgba(29,26,22,.04);--shadow-sm:0 10px 28px rgba(29,26,22,.07);
+  --radius:6px;--radius-sm:4px;--transition:220ms cubic-bezier(.2,.8,.2,1);
+}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","DM Sans",sans-serif;line-height:1.6}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Tajawal","DM Sans",sans-serif;font-size:16px;line-height:1.6}
 html[lang="en"] body{font-family:"DM Sans","Tajawal",sans-serif}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-.wrap{width:min(1320px,calc(100% - 32px));margin-inline:auto}
-.topline{height:3px;background:linear-gradient(90deg,#d7c39c,#8a6b36 50%,#e5d7be)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:var(--radius);padding:10px 18px;background:var(--ink);color:#fffdf9;font-size:13.5px;font-weight:600;text-decoration:none;transition:opacity .2s ease,transform .2s ease}
-.btn:hover:not(:disabled){opacity:.9;transform:translateY(-1px)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.gold{background:var(--gold)}
+img{display:block;max-width:100%}
+[hidden]{display:none !important}
+.wrap{width:min(1420px,calc(100% - 40px));margin-inline:auto}
+.topline{height:3px;background:linear-gradient(90deg,#d9c79f,#8a6b36 35%,#c6a362 55%,#e6d9c0)}
+
+/* Buttons & fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:var(--radius-sm);padding:11px 20px;background:var(--ink);color:#fffdf9;font-size:13.5px;font-weight:600;text-decoration:none;transition:transform var(--transition),opacity var(--transition),box-shadow var(--transition),border-color var(--transition);white-space:nowrap}
+.btn:hover:not(:disabled){opacity:.92;transform:translateY(-1px);box-shadow:var(--shadow-xs)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:#fff}
 .btn.outline{background:transparent;color:var(--ink);border-color:var(--line-strong)}
-.btn.sm{padding:6px 12px;font-size:12.5px}
-.field{width:100%;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--radius);padding:10px 12px;font-size:14px}
-.field:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(138,107,54,.12)}
+.btn.outline:hover:not(:disabled){border-color:var(--gold);color:var(--gold-dark);background:var(--gold-pale);opacity:1}
+.btn.ghost{background:transparent;color:var(--ink-soft);border-color:transparent;padding-inline:10px}
+.btn.ghost:hover{background:var(--surface-alt);opacity:1}
+.btn.sm{padding:7px 13px;font-size:12.5px}
+.field{width:100%;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--radius-sm);padding:11px 14px;font-size:14px;transition:border-color var(--transition),box-shadow var(--transition)}
+.field:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(138,107,54,.10)}
+.field::placeholder{color:#9a9388}
+
 /* Login */
-.login-wrap{min-height:calc(100vh - 3px);display:grid;place-items:center;padding:24px}.login-wrap[hidden]{display:none}
-.login-card{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);padding:32px;box-shadow:var(--shadow-sm)}
-.brand{font-family:"Playfair Display",Georgia,serif;font-size:28px;letter-spacing:4px;direction:ltr;text-align:center;display:block;margin-bottom:6px}
+.login-wrap{min-height:calc(100vh - 3px);display:grid;place-items:center;padding:32px 20px;background:
+  radial-gradient(ellipse 700px 400px at 10% 10%, rgba(138,107,54,.10), transparent 60%),
+  radial-gradient(ellipse 500px 300px at 90% 80%, rgba(138,107,54,.08), transparent 60%),
+  var(--bg)}
+.login-card{width:min(460px,100%);background:var(--surface);border:1px solid var(--line);padding:40px 36px;box-shadow:var(--shadow-sm);border-radius:var(--radius);position:relative;overflow:hidden}
+.login-card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.brand{font-family:"Playfair Display",Georgia,serif;font-size:30px;letter-spacing:5px;direction:ltr;text-align:center;display:block;margin-bottom:8px;color:var(--ink);text-decoration:none}
 .brand span{color:var(--gold)}
-.login-card h1{font-size:19px;text-align:center;margin:0 0 6px}
-.login-card .sub{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 24px}
-.login-card form{display:grid;gap:14px}
-.form-field{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink-soft)}
-.status{padding:10px 14px;background:var(--surface-alt);border:1px solid var(--line);font-size:13.5px;color:var(--ink-soft)}
-.status.error{background:var(--error-bg);border-color:#e7c5c0;color:var(--error)}
-.status.ok{background:var(--ok-bg);border-color:#c9e0cd;color:var(--ok)}
+.login-kicker{text-align:center;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:6px}
+.login-card h1{font-size:20px;text-align:center;margin:0 0 6px;font-weight:700}
+.login-card .sub{text-align:center;color:var(--muted);font-size:13.5px;margin:0 0 28px}
+.login-card form{display:grid;gap:16px}
+.form-field{display:grid;gap:7px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.login-foot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);text-align:center;line-height:1.8}
+.status{padding:11px 14px;background:var(--surface-alt);border:1px solid var(--line);font-size:13.5px;color:var(--ink-soft);border-radius:var(--radius-sm)}
+.status.error{background:var(--error-bg);border-color:var(--error-line);color:var(--error)}
+.status.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
 .status[hidden]{display:none}
+
 /* Header */
-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
-.head .brand{font-size:23px;text-align:start;margin:0}
+header{background:rgba(255,253,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap;padding-block:8px}
+.head-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.head .brand{font-size:24px;text-align:start;margin:0}
+.admin-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--gold-pale);color:var(--gold-dark);font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid rgba(138,107,54,.18)}
+.admin-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
 .head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .who{font-size:12.5px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+
 /* Stats */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
-.stat{background:var(--surface);border:1px solid var(--line);padding:18px 20px}
-.stat small{display:block;color:var(--muted);font-size:12.5px}
-.stat strong{display:block;font-family:"DM Sans",sans-serif;font-size:26px;margin-top:4px;direction:ltr;text-align:start}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0}
+.stat{background:var(--surface);border:1px solid var(--line);padding:20px 22px;border-radius:var(--radius);box-shadow:var(--shadow-xs);transition:transform var(--transition),box-shadow var(--transition);position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.stat::after{content:"";position:absolute;inset-inline-end:-10px;top:-10px;width:72px;height:72px;border-radius:50%;background:rgba(138,107,54,.05)}
+.stat-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;margin-bottom:12px}
+.stat-icon.warn{background:var(--warn-bg);color:var(--warn)}
+.stat-icon.ok{background:var(--ok-bg);color:var(--ok)}
+.stat-icon.info{background:var(--info-bg);color:var(--info)}
+.stat-icon.gold{background:var(--gold-pale);color:var(--gold-dark)}
+.stat small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+.stat strong{display:block;font-family:"DM Sans",sans-serif;font-size:28px;margin-top:4px;direction:ltr;text-align:start;color:var(--ink);line-height:1.2}
 .stat.gold strong{color:var(--gold-dark)}
+
 /* Tabs & Toolbar */
-.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:18px}
-.tab{border:0;border-bottom:2px solid transparent;background:none;padding:11px 18px;font-size:14px;font-weight:600;color:var(--muted)}
+.panel-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-xs);margin-bottom:28px}
+.tabs{display:flex;gap:4px;padding:14px 18px 0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffdf9,#fbf8f3)}
+.tab{border:0;border-bottom:2px solid transparent;background:none;padding:12px 20px;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:-1px;transition:color var(--transition),border-color var(--transition);display:inline-flex;align-items:center;gap:8px}
+.tab:hover{color:var(--ink)}
 .tab.active{color:var(--ink);border-color:var(--gold)}
+.tab-count{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-alt);color:var(--muted);min-width:22px;text-align:center}
+.tab.active .tab-count{background:var(--gold-pale);color:var(--gold-dark)}
 .panel[hidden]{display:none}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
-.toolbar .field{width:auto;min-width:180px;flex:0 1 240px}
+.panel{padding:18px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
+.toolbar .field{width:auto;min-width:200px;flex:0 1 280px}
 .toolbar .spacer{flex:1}
+.toolbar-note{font-size:12.5px;color:var(--muted)}
+
 /* Table */
-.table-wrap{background:var(--surface);border:1px solid var(--line);overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:820px}
-th{text-align:start;background:var(--surface-alt);color:var(--ink-soft);font-size:12px;font-weight:700;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.table-wrap{border:1px solid var(--line);border-radius:var(--radius-sm);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:860px}
+th{text-align:start;background:var(--surface-alt);color:var(--ink-soft);font-size:11.5px;font-weight:700;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:.02em}
+td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink-soft)}
 tr:last-child td{border-bottom:0}
-tr.detail-row td{background:var(--bg);font-size:13px}
-.code{font-family:"DM Sans",sans-serif;font-weight:700;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+tbody tr{transition:background-color .15s ease}
+tbody tr:hover td{background:#fcfaf6}
+tr.detail-row td{background:var(--bg);font-size:13px;line-height:1.9;color:var(--ink-soft);border-inline-start:3px solid var(--gold)}
+.code{font-family:"DM Sans",monospace;font-weight:700;direction:ltr;unicode-bidi:isolate;white-space:nowrap;color:var(--ink);font-size:12.5px}
 .num{font-family:"DM Sans",sans-serif;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
-.pill.new{background:#fbf3e4;color:#8a5a1a}
-.pill.confirmed{background:#eef2fb;color:#2f4e8c}
-.pill.preparing{background:#f3eefb;color:#63428c}
-.pill.shipped{background:#eaf3f7;color:#245d75}
-.pill.delivered{background:var(--ok-bg);color:var(--ok)}
-.pill.cancelled{background:var(--error-bg);color:var(--error)}
-.actions-cell{display:flex;flex-wrap:wrap;gap:6px}
-select.status-select{border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--radius);padding:6px 8px;font-size:12.5px}
-.img-mini{width:44px;height:54px;object-fit:cover;object-position:center top;border:1px solid var(--line);background:var(--surface-alt)}
-.stock-input{width:74px;border:1px solid var(--line-strong);background:var(--surface);padding:6px 8px;font-family:"DM Sans",sans-serif;text-align:center}
-.stock-input.low{border-color:#d99b4a;background:#fdf7ee}
-.empty{text-align:center;color:var(--muted);padding:48px 16px}
-.toast{position:fixed;z-index:40;bottom:22px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fffdf9;padding:11px 20px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.pill.new{background:var(--warn-bg);color:var(--warn);border-color:#f0dfbf}
+.pill.confirmed{background:var(--info-bg);color:var(--info);border-color:#d6dff2}
+.pill.preparing{background:var(--violet-bg);color:var(--violet);border-color:#e0d6ec}
+.pill.shipped{background:var(--teal-bg);color:var(--teal);border-color:#cfe2ea}
+.pill.delivered{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+.pill.cancelled{background:var(--error-bg);color:var(--error);border-color:var(--error-line)}
+.actions-cell{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select.status-select{border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--radius-sm);padding:7px 10px;font-size:12.5px;min-width:140px}
+select.status-select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(138,107,54,.08)}
+.img-mini{width:46px;height:58px;object-fit:cover;object-position:center top;border:1px solid var(--line);background:var(--surface-alt);border-radius:3px;flex-shrink:0}
+.product-cell{display:flex;align-items:center;gap:12px}
+.product-cell strong{color:var(--ink);font-weight:600}
+.stock-input{width:78px;border:1px solid var(--line-strong);background:var(--surface);padding:7px 8px;font-family:"DM Sans",sans-serif;text-align:center;border-radius:var(--radius-sm);direction:ltr}
+.stock-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(138,107,54,.08)}
+.stock-input.low{border-color:#e2c080;background:#fdf8ee;color:var(--warn)}
+.stock-input.empty-stock{border-color:var(--error-line);background:var(--error-bg);color:var(--error)}
+.check-wrap{display:inline-flex;align-items:center;justify-content:center}
+.check-wrap input[type="checkbox"]{width:18px;height:18px;accent-color:var(--gold);cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:52px 16px;font-size:14px}
+.empty-icon{font-size:28px;margin-bottom:8px;opacity:.5}
+.toast{position:fixed;z-index:50;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fffdf9;padding:12px 24px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:var(--shadow-sm)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.stats{grid-template-columns:1fr}}
+.toast.error{background:var(--error)}
+.toast.ok{background:var(--ok)}
+
+@media(max-width:1024px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .wrap{width:min(1420px,calc(100% - 28px))}
+  .login-card{padding:28px 22px}
+  .head{gap:10px}
+  .head-left,.head-right{width:100%;justify-content:space-between}
+  .admin-badge{order:3}
+  .toolbar .field{flex:1 1 100%;min-width:0}
+  .toolbar .spacer{display:none}
+}
+@media(max-width:520px){.stats{grid-template-columns:1fr}.stat strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
 </style>
 </head>
 <body>
@@ -94,88 +167,110 @@ select.status-select{border:1px solid var(--line-strong);background:var(--surfac
 
 <section class="login-wrap" id="loginView">
   <div class="login-card">
+    <div class="login-kicker">LUMÉRA STORE</div>
     <span class="brand">LUM<span>É</span>RA</span>
     <h1 data-i18n="loginTitle">لوحة إدارة المتجر</h1>
     <p class="sub" data-i18n="loginSub">دخول المسؤولين فقط لإدارة الطلبات والمخزون</p>
     <form id="loginForm">
-      <label class="form-field"><span data-i18n="email">البريد الإلكتروني</span><input class="field" id="loginEmail" type="email" required autocomplete="username" dir="ltr"></label>
-      <label class="form-field"><span data-i18n="password">كلمة المرور</span><input class="field" id="loginPassword" type="password" required autocomplete="current-password"></label>
+      <label class="form-field"><span data-i18n="email">البريد الإلكتروني</span><input class="field" id="loginEmail" type="email" required autocomplete="username" dir="ltr" placeholder="name@example.com"></label>
+      <label class="form-field"><span data-i18n="password">كلمة المرور</span><input class="field" id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
       <div class="status error" id="loginError" role="alert" hidden></div>
       <button class="btn gold" type="submit" id="loginBtn" data-i18n="login">تسجيل الدخول</button>
     </form>
+    <div class="login-foot" data-i18n="loginFoot">الوصول مخصّص للمسؤولين المصرّح لهم فقط. يتم تسجيل الدخول عبر Supabase Auth.</div>
   </div>
 </section>
 
 <div id="appView" hidden>
   <header><div class="wrap head">
-    <a class="brand" href="#" id="homeLink">LUM<span>É</span>RA <small style="font-family:'Tajawal',sans-serif;font-size:12px;letter-spacing:0;color:var(--muted)">ADMIN</small></a>
+    <div class="head-left">
+      <a class="brand" href="#" id="homeLink" aria-label="LUMÉRA">LUM<span>É</span>RA</a>
+      <span class="admin-badge" data-i18n="adminBadge">لوحة الإدارة</span>
+    </div>
     <div class="head-right">
       <span class="who" id="adminEmail"></span>
       <button class="btn outline sm" id="refreshBtn" type="button" data-i18n="refresh">تحديث</button>
-      <button class="btn outline sm" id="langBtn" type="button">EN</button>
+      <button class="btn ghost sm" id="langBtn" type="button">EN</button>
       <button class="btn sm" id="logoutBtn" type="button" data-i18n="logout">خروج</button>
     </div>
   </div></header>
 
   <main class="wrap">
     <div class="stats">
-      <div class="stat gold"><small data-i18n="statNew">طلبات جديدة</small><strong id="statNew">0</strong></div>
-      <div class="stat"><small data-i18n="statRevenue">إجمالي الطلبات غير الملغاة</small><strong id="statRevenue">0.00 AED</strong></div>
-      <div class="stat"><small data-i18n="statToday">طلبات اليوم</small><strong id="statToday">0</strong></div>
-      <div class="stat"><small data-i18n="statLow">منتجات بمخزون منخفض</small><strong id="statLow">0</strong></div>
+      <div class="stat">
+        <div class="stat-icon warn">◷</div>
+        <small data-i18n="statNew">طلبات جديدة</small>
+        <strong id="statNew">0</strong>
+      </div>
+      <div class="stat gold">
+        <div class="stat-icon gold">د.إ</div>
+        <small data-i18n="statRevenue">إجمالي الطلبات غير الملغاة</small>
+        <strong id="statRevenue">0.00 AED</strong>
+      </div>
+      <div class="stat">
+        <div class="stat-icon info">◎</div>
+        <small data-i18n="statToday">طلبات اليوم</small>
+        <strong id="statToday">0</strong>
+      </div>
+      <div class="stat">
+        <div class="stat-icon ok">▦</div>
+        <small data-i18n="statLow">منتجات بمخزون منخفض</small>
+        <strong id="statLow">0</strong>
+      </div>
     </div>
 
-    <div class="tabs" role="tablist">
-      <button class="tab active" type="button" data-tab="ordersPanel" role="tab" data-i18n="ordersTab">الطلبات</button>
-      <button class="tab" type="button" data-tab="productsPanel" role="tab" data-i18n="productsTab">المنتجات والمخزون</button>
+    <div class="panel-card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" data-tab="ordersPanel" role="tab"><span data-i18n="ordersTab">الطلبات</span> <span class="tab-count" id="ordersTabCount">0</span></button>
+        <button class="tab" type="button" data-tab="productsPanel" role="tab"><span data-i18n="productsTab">المنتجات والمخزون</span> <span class="tab-count" id="productsTabCount">0</span></button>
+      </div>
+
+      <section class="panel" id="ordersPanel">
+        <div class="toolbar">
+          <input class="field" id="orderSearch" type="search" placeholder="ابحث برقم الطلب، الاسم أو الهاتف..." aria-label="بحث في الطلبات">
+          <select class="field" id="orderStatusFilter" aria-label="تصفية حسب الحالة"></select>
+          <div class="spacer"></div>
+          <button class="btn outline sm" id="exportBtn" type="button" data-i18n="exportCsv">تصدير CSV</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr>
+            <th data-i18n="colOrder">رقم الطلب</th>
+            <th data-i18n="colDate">التاريخ</th>
+            <th data-i18n="colCustomer">العميل</th>
+            <th data-i18n="colPhone">الهاتف</th>
+            <th data-i18n="colEmirate">الإمارة</th>
+            <th data-i18n="colTotal">الإجمالي</th>
+            <th data-i18n="colStatus">الحالة</th>
+            <th data-i18n="colActions">إجراءات</th>
+          </tr></thead>
+          <tbody id="ordersBody"></tbody>
+        </table></div>
+      </section>
+
+      <section class="panel" id="productsPanel" hidden>
+        <div class="toolbar">
+          <input class="field" id="productSearch" type="search" placeholder="ابحث عن منتج..." aria-label="بحث في المنتجات">
+          <div class="spacer"></div>
+          <span class="toolbar-note" data-i18n="stockHint">عدّل المخزون أو التفعيل ثم اضغط حفظ</span>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr>
+            <th data-i18n="colProduct">المنتج</th>
+            <th data-i18n="colCategory">الفئة</th>
+            <th data-i18n="colPrice">السعر</th>
+            <th data-i18n="colStock">المخزون</th>
+            <th data-i18n="colActive">مفعّل</th>
+            <th data-i18n="colFeatured">مختار</th>
+            <th data-i18n="colActions">إجراءات</th>
+          </tr></thead>
+          <tbody id="productsBody"></tbody>
+        </table></div>
+      </section>
     </div>
-
-    <section class="panel" id="ordersPanel">
-      <div class="toolbar">
-        <input class="field" id="orderSearch" type="search" placeholder="ابحث برقم الطلب، الاسم أو الهاتف..." aria-label="بحث في الطلبات">
-        <select class="field" id="orderStatusFilter" aria-label="تصفية حسب الحالة"></select>
-        <div class="spacer"></div>
-        <button class="btn outline sm" id="exportBtn" type="button" data-i18n="exportCsv">تصدير CSV</button>
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr>
-          <th data-i18n="colOrder">رقم الطلب</th>
-          <th data-i18n="colDate">التاريخ</th>
-          <th data-i18n="colCustomer">العميل</th>
-          <th data-i18n="colPhone">الهاتف</th>
-          <th data-i18n="colEmirate">الإمارة</th>
-          <th data-i18n="colTotal">الإجمالي</th>
-          <th data-i18n="colStatus">الحالة</th>
-          <th data-i18n="colActions">إجراءات</th>
-        </tr></thead>
-        <tbody id="ordersBody"></tbody>
-      </table></div>
-    </section>
-
-    <section class="panel" id="productsPanel" hidden>
-      <div class="toolbar">
-        <input class="field" id="productSearch" type="search" placeholder="ابحث عن منتج..." aria-label="بحث في المنتجات">
-        <div class="spacer"></div>
-        <span class="who" data-i18n="stockHint">عدّل المخزون أو التفعيل ثم اضغط حفظ</span>
-      </div>
-      <div class="table-wrap"><table>
-        <thead><tr>
-          <th data-i18n="colProduct">المنتج</th>
-          <th data-i18n="colCategory">الفئة</th>
-          <th data-i18n="colPrice">السعر</th>
-          <th data-i18n="colStock">المخزون</th>
-          <th data-i18n="colActive">مفعّل</th>
-          <th data-i18n="colFeatured">مختار</th>
-          <th data-i18n="colActions">إجراءات</th>
-        </tr></thead>
-        <tbody id="productsBody"></tbody>
-      </table></div>
-    </section>
   </main>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script>
 (() => {
@@ -189,6 +284,8 @@ const STATUSES = ["new", "confirmed", "preparing", "shipped", "delivered", "canc
 const I18N = {
   ar: {
     loginTitle: "لوحة إدارة المتجر", loginSub: "دخول المسؤولين فقط لإدارة الطلبات والمخزون",
+    loginFoot: "الوصول مخصّص للمسؤولين المصرّح لهم فقط. يتم تسجيل الدخول عبر Supabase Auth.",
+    adminBadge: "لوحة الإدارة",
     email: "البريد الإلكتروني", password: "كلمة المرور", login: "تسجيل الدخول",
     loginError: "تعذّر الدخول: تحقّقي من البريد وكلمة المرور ومن تفعيل سكربت الصلاحيات.",
     libError: "تعذّر تحميل مكتبة Supabase.",
@@ -208,6 +305,8 @@ const I18N = {
   },
   en: {
     loginTitle: "Store Admin", loginSub: "Authorized staff only — orders and inventory",
+    loginFoot: "Access is restricted to authorized admins. Sign-in is handled by Supabase Auth.",
+    adminBadge: "Admin Panel",
     email: "Email", password: "Password", login: "Sign in",
     loginError: "Sign-in failed: check credentials and make sure the security SQL was applied.",
     libError: "Supabase library is unavailable.",
@@ -240,12 +339,12 @@ const pname = p => state.lang === "ar" ? (p.name_ar || p.name_en) : (p.name_en |
 const pcat = p => state.lang === "ar" ? (p.category_ar || p.category_en) : (p.category_en || p.category_ar);
 const dateStr = s => { const d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString(state.lang === "ar" ? "ar-AE" : "en-GB"); };
 
-function showToast(msg) {
+function showToast(msg, type = "") {
   const el = $("toast");
   el.textContent = msg;
-  el.classList.add("show");
+  el.className = "toast show" + (type ? " " + type : "");
   clearTimeout(state.toastTimer);
-  state.toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  state.toastTimer = setTimeout(() => { el.className = "toast"; }, 2600);
 }
 function getClient() {
   if (!window.supabase) return null;
@@ -258,7 +357,7 @@ function applyLanguage(nextLang) {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
   $("langBtn").textContent = state.lang === "ar" ? "EN" : "عربي";
-  document.title = state.lang === "ar" ? "LUMÉRA | لوحة الإدارة" : "LUMÉRA | Admin";
+    document.title = state.lang === "ar" ? "LUMÉRA | لوحة الإدارة" : "LUMÉRA | Admin";
   $("orderSearch").placeholder = L().filterPlaceholder;
   $("productSearch").placeholder = L().productPlaceholder;
   document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -284,6 +383,8 @@ function renderStats() {
   $("statRevenue").textContent = money(orders.filter(o => o.status !== "cancelled").reduce((s, o) => s + Number(o.total || 0), 0));
   $("statToday").textContent = orders.filter(o => safe(o.created_at).slice(0, 10) === today).length;
   $("statLow").textContent = state.products.filter(p => p.stock != null && p.stock <= 3).length;
+  $("ordersTabCount").textContent = orders.length;
+  $("productsTabCount").textContent = state.products.length;
 }
 function renderOrders() {
   const q = $("orderSearch").value.trim().toLowerCase();
@@ -295,12 +396,12 @@ function renderOrders() {
       .join(" ").toLowerCase().includes(q);
   });
   const body = $("ordersBody");
-  if (!list.length) { body.innerHTML = `<tr><td colspan="8" class="empty">${esc(L().noOrders)}</td></tr>`; return; }
+  if (!list.length) { body.innerHTML = `<tr><td colspan="8" class="empty"><div class="empty-icon">◎</div>${esc(L().noOrders)}</td></tr>`; return; }
   body.innerHTML = list.map(o => {
     const expanded = state.expanded.has(o.order_number);
     const items = Array.isArray(o.items) ? o.items : [];
     const itemsText = items.map(i => `${i.name || i.id}${i.size ? " / " + i.size : ""} × ${i.qty}`).join(" • ");
-    const waText = `LUMÉRA — ${o.order_number}\n${L()["status_" + (o.status || "new")] || o.status || "new"}`;
+        const waText = `LUMÉRA — ${o.order_number}\n${L()["status_" + (o.status || "new")] || o.status || "new"}`;
     const waPhone = safe(o.customer_phone).replace(/^\+/, "").replace(/^00/, "").replace(/[^\d]/g, "");
     return `
       <tr>
@@ -330,24 +431,24 @@ function renderProducts() {
   const q = $("productSearch").value.trim().toLowerCase();
   const list = state.products.filter(p => !q || [p.name_ar, p.name_en, p.category_ar, p.category_en].join(" ").toLowerCase().includes(q));
   const body = $("productsBody");
-  if (!list.length) { body.innerHTML = `<tr><td colspan="7" class="empty">${esc(L().noProducts)}</td></tr>`; return; }
+  if (!list.length) { body.innerHTML = `<tr><td colspan="7" class="empty"><div class="empty-icon">▦</div>${esc(L().noProducts)}</td></tr>`; return; }
   body.innerHTML = list.map(p => `
     <tr data-product-row="${esc(p.id)}">
-      <td><div style="display:flex;align-items:center;gap:10px">
-        ${p.image_url ? `<img class="img-mini" src="${esc(p.image_url)}" alt="">` : ""}
+      <td><div class="product-cell">
+        ${p.image_url ? `<img class="img-mini" src="${esc(p.image_url)}" alt="">` : `<div class="img-mini" style="display:grid;place-items:center;font-size:10px;color:var(--muted)">—</div>`}
         <strong>${esc(pname(p))}</strong>
       </div></td>
       <td>${esc(pcat(p))}</td>
       <td class="num">${money(p.price)}</td>
-      <td><input class="stock-input${p.stock != null && p.stock <= 3 ? " low" : ""}" type="number" min="0" step="1" data-stock="${esc(p.id)}" value="${p.stock == null ? "" : p.stock}" aria-label="${esc(L().colStock)}"></td>
-      <td><input type="checkbox" data-active="${esc(p.id)}" ${p.is_active ? "checked" : ""}></td>
-      <td><input type="checkbox" data-featured="${esc(p.id)}" ${p.is_featured ? "checked" : ""}></td>
+      <td><input class="stock-input${p.stock != null && p.stock <= 0 ? " empty-stock" : p.stock != null && p.stock <= 3 ? " low" : ""}" type="number" min="0" step="1" data-stock="${esc(p.id)}" value="${p.stock == null ? "" : p.stock}" aria-label="${esc(L().colStock)}"></td>
+      <td><label class="check-wrap"><input type="checkbox" data-active="${esc(p.id)}" ${p.is_active ? "checked" : ""}></label></td>
+      <td><label class="check-wrap"><input type="checkbox" data-featured="${esc(p.id)}" ${p.is_featured ? "checked" : ""}></label></td>
       <td><button class="btn gold sm" type="button" data-save="${esc(p.id)}">${esc(L().save)}</button></td>
     </tr>`).join("");
 }
 async function loadData() {
   const db = getClient();
-  if (!db) { showToast(L().libError); return; }
+  if (!db) { showToast(L().libError, "error"); return; }
   try {
     const [ord, prod] = await Promise.all([
       db.from("orders").select("*").order("created_at", { ascending: false }).limit(500),
@@ -362,19 +463,19 @@ async function loadData() {
     renderProducts();
   } catch (err) {
     console.error("Admin load error:", err);
-    showToast(L().loadError);
+    showToast(L().loadError, "error");
   }
 }
 async function updateOrderStatus(orderNumber, status) {
   const db = getClient();
   if (!db) return;
   const { error } = await db.from("orders").update({ status }).eq("order_number", orderNumber);
-  if (error) { console.error(error); showToast(L().updateError); await loadData(); return; }
+  if (error) { console.error(error); showToast(L().updateError, "error"); await loadData(); return; }
   const order = state.orders.find(o => o.order_number === orderNumber);
   if (order) order.status = status;
   renderStats();
   renderOrders();
-  showToast(L().updated);
+  showToast(L().updated, "ok");
 }
 async function saveProduct(id) {
   const db = getClient();
@@ -388,12 +489,12 @@ async function saveProduct(id) {
   };
   if (stockRaw !== "") payload.stock = Math.max(0, Math.floor(Number(stockRaw)));
   const { error } = await db.from("products").update(payload).eq("id", id);
-  if (error) { console.error(error); showToast(L().updateError); return; }
+  if (error) { console.error(error); showToast(L().updateError, "error"); return; }
   const p = state.products.find(x => String(x.id) === id);
   if (p) Object.assign(p, payload);
   renderStats();
   renderProducts();
-  showToast(L().saved);
+  showToast(L().saved, "ok");
 }
 function exportCsv() {
   const rows = [["order_number", "created_at", "customer_name", "customer_phone", "emirate", "total", "status"]];
