@@ -1,5 +1,5 @@
 /* LUMÉRA — Service Worker (App Shell + Offline Fallback) */
-const CACHE = "lumera-shell-v5";
+const CACHE = "lumera-shell-v6";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
