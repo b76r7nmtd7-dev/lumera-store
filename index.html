@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1752794674824-865d28b67680?auto=format&fit=crop&w=1200&q=80">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#221f1a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://iudfcfthxwydkhurqzyp.supabase.co https://images.unsplash.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://iudfcfthxwydkhurqzyp.supabase.co https://images.unsplash.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2520,6 +2520,7 @@ body.has-mobile-bar .toast { bottom: 82px; }
 
       <div id="checkoutWarning" class="status" role="alert"></div>
       <p class="note" data-i18n="privacyNote">نستخدم اسمك ورقمك وعنوانك لتنفيذ الطلب وتوصيله فقط. تُحفظ بيانات الطلب في قاعدة بيانات المتجر (Supabase) وتُرسل إلينا عبر واتساب.</p>
+      <div id="turnstileBox"></div>
       <button class="btn gold full" type="submit" id="sendOrderBtn" data-i18n="sendOrder">إرسال الطلب عبر واتساب</button>
     </form>
 
@@ -2623,7 +2624,8 @@ const CONFIG = {
   STORAGE_WISHLIST_KEY: "lumera-wishlist",
   STORAGE_REVIEWS_KEY: "lumera-reviews",
   PAGE_SIZE: 60,
-  NEW_DAYS: 30
+  NEW_DAYS: 30,
+  TURNSTILE_SITE_KEY: ""  // ضع هنا Site Key من Cloudflare
 };
 
 const MEDIA = {
@@ -2833,7 +2835,7 @@ const I18N = {
     reviewName: "الاسم",
     reviewComment: "رأيك في القطعة",
     submitReview: "إرسال التقييم",
-    reviewSaved: "شكراً لكِ، تم حفظ تقييمك",
+    reviewSaved: "شكراً لكِ، سيظهر تقييمك بعد المراجعة",
     reviewError: "تعذّر حفظ التقييم. حاولي مجدداً.",
     reviewLocalNote: "يُحفظ تقييمك على هذا الجهاز حتى تُفعّل جدول التقييمات في قاعدة البيانات.",
     reviewsCount: n => `${n} ${n === 1 ? "تقييم" : "تقييمات"}`,
@@ -3056,7 +3058,7 @@ const I18N = {
     reviewName: "Name",
     reviewComment: "Your review",
     submitReview: "Submit review",
-    reviewSaved: "Thank you — your review was saved",
+    reviewSaved: "Thank you — your review will appear after approval",
     reviewError: "Could not save your review. Please try again.",
     reviewLocalNote: "Your review is saved on this device until the reviews table is enabled in the database.",
     reviewsCount: n => `${n} ${n === 1 ? "review" : "reviews"}`,
@@ -4035,6 +4037,26 @@ function openCheckout() {
   btn.disabled = false;
   btn.textContent = L().sendOrder;
   openModal("checkoutModal");
+  renderTurnstile();
+}
+
+/* Cloudflare Turnstile */
+let turnstileId = null;
+function renderTurnstile() {
+  if (!CONFIG.TURNSTILE_SITE_KEY) return;
+  if (!window.turnstile) {
+    if (!document.getElementById("cfTurnstile")) {
+      const s = document.createElement("script");
+      s.id = "cfTurnstile";
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.onload = renderTurnstile;
+      s.onerror = () => s.remove();
+      document.head.appendChild(s);
+    }
+    return;
+  }
+  if (turnstileId === null) turnstileId = window.turnstile.render("#turnstileBox", { sitekey: CONFIG.TURNSTILE_SITE_KEY });
+  else window.turnstile.reset(turnstileId);
 }
 
 /* Save Order in Supabase, then open WhatsApp */
@@ -4069,6 +4091,13 @@ async function sendOrder(event) {
 
   if (!state.supabase) {
     setCheckoutWarning(L().dbUnavailable, "error");
+    return;
+  }
+
+  const token = turnstileId !== null ? window.turnstile.getResponse(turnstileId) : "";
+  if (CONFIG.TURNSTILE_SITE_KEY && !token) {
+    setCheckoutWarning(state.lang === "ar" ? "أكملي التحقق الأمني ثم أعيدي الإرسال" : "Complete the security check, then try again", "error");
+    if (turnstileId === null) renderTurnstile();
     return;
   }
 
@@ -4175,7 +4204,9 @@ async function sendOrder(event) {
       status: "new"
     };
 
-    const { error } = await state.supabase.from("orders").insert(orderData);
+    const { error } = CONFIG.TURNSTILE_SITE_KEY
+      ? await state.supabase.functions.invoke("create-order", { body: { order: orderData, token } })
+      : await state.supabase.from("orders").insert(orderData);
     if (error) throw error;
 
     state.lastOrderNumber = orderNumber;
@@ -4198,6 +4229,7 @@ async function sendOrder(event) {
     showToast(L().orderSaved);
   } catch (err) {
     if (whatsappWindow) whatsappWindow.close();
+    if (turnstileId !== null) window.turnstile.reset(turnstileId);
     console.error("LUMÉRA order save error:", err);
     setCheckoutWarning(L().orderSaveError, "error");
     btn.disabled = false;
@@ -4348,7 +4380,7 @@ async function loadReviews(productId) {
     } catch { /* reviews table not enabled yet */ }
   }
   state.reviewsRemoteAvailable = remoteOk;
-  const all = [...local, ...remote].sort((a, b) => Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0));
+  const all = [...remote].sort((a, b) => Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0));
   state.reviewsCache[productId] = all;
   if (state.activeProductId === productId) renderReviews(productId);
 }
@@ -4418,11 +4450,13 @@ function renderReviews(productId) {
       } catch { saved = false; }
     }
     if (!saved) {
-      const store = readLocalReviews();
-      store[productId] = [entry, ...(store[productId] || [])].slice(0, 30);
-      writeStored(CONFIG.STORAGE_REVIEWS_KEY, store);
+      status.textContent = state.lang === "ar" ? "تعذّر إرسال التقييم، حاولي مرة أخرى" : "Could not send your review, please try again";
+      status.className = "status error";
+      status.hidden = false;
+      btn.disabled = false;
+      btn.textContent = L().submitReview;
+      return;
     }
-    state.reviewsCache[productId] = [entry, ...(state.reviewsCache[productId] || [])];
     renderReviews(productId);
     showToast(L().reviewSaved);
   });
