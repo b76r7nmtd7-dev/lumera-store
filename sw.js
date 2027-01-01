@@ -1,5 +1,5 @@
 /* LUMÉRA — Service Worker (App Shell + Offline Fallback) */
-const CACHE = "lumera-shell-v6";
+const CACHE = "lumera-shell-v7";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
@@ -21,23 +21,8 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET") return; // لا نلمس طلبات POST/PUT (الطلبات وSupabase)
 
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin && !url.hostname.endsWith("supabase.co")) return;
-
-  // بيانات Supabase: شبكة أولاً مع كاش كاحتياط
-  if (url.hostname.endsWith("supabase.co")) {
-    event.respondWith(
-      fetch(req)
-        .then(res => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then(c => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
-    return;
-  }
+  // لا نخزّن بيانات Supabase أبداً: الأسعار والمخزون يجب أن تأتي من الشبكة دائماً
+  if (url.origin !== self.location.origin || url.hostname.endsWith("supabase.co")) return;
 
   // ملفات المتجر: شبكة أولاً ثم كاش، ومع fallback للتنقل
   event.respondWith(
