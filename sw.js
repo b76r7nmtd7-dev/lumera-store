@@ -1,5 +1,5 @@
 /* LUMÉRA — Service Worker (App Shell + Offline Fallback) */
-const CACHE = "lumera-shell-v7";
+const CACHE = "lumera-shell-v8";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
@@ -34,6 +34,10 @@ self.addEventListener("fetch", event => {
         }
         return res;
       })
-      .catch(() => caches.match(req) || (req.mode === "navigate" ? caches.match("./index.html") : Response.error()))
+      .catch(async () =>
+        (await caches.match(req)) ||
+        (req.mode === "navigate" && await caches.match("./index.html")) ||
+        Response.error()
+      )
   );
 });
