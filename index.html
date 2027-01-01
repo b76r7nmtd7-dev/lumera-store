@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -3617,35 +3617,62 @@ async function loadProducts() {
   showProductStatus(L().loading);
   renderSkeletons(6);
 
-  if (!window.supabase) {
-    state.loading = false;
-    $("productGrid").innerHTML = "";
-    showProductStatus(L().libError, "error", { label: L().retry, onClick: loadProducts });
-    return;
-  }
+  const fetchProductsREST = async () => {
+    const controller = new AbortController();
+    const t = setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT_MS);
+    try {
+      const url = `${CONFIG.SUPABASE_URL}/rest/v1/products?select=*&order=created_at.desc&offset=0&limit=${CONFIG.PAGE_SIZE}`;
+      const res = await fetch(url, {
+        signal: controller.signal,
+        headers: {
+          apikey: CONFIG.SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${CONFIG.SUPABASE_PUBLISHABLE_KEY}`
+        }
+      });
+      if (!res.ok) {
+        let msg = `HTTP ${res.status}`;
+        try { const body = await res.json(); msg = body.message || body.error_description || body.error || msg; } catch {}
+        throw new Error(msg);
+      }
+      return await res.json();
+    } finally {
+      clearTimeout(t);
+    }
+  };
 
   let timer;
   try {
-    if (!state.supabase) {
-      state.supabase = window.supabase.createClient(
-        CONFIG.SUPABASE_URL,
-        CONFIG.SUPABASE_PUBLISHABLE_KEY
-      );
+    let data = null;
+    let error = null;
+
+    if (window.supabase) {
+      try {
+        if (!state.supabase) {
+          state.supabase = window.supabase.createClient(
+            CONFIG.SUPABASE_URL,
+            CONFIG.SUPABASE_PUBLISHABLE_KEY
+          );
+        }
+        const timeoutPromise = new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error("Request timeout")), CONFIG.REQUEST_TIMEOUT_MS);
+        });
+        const fetchPromise = state.supabase
+          .from("products")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .range(0, CONFIG.PAGE_SIZE - 1);
+        ({ data, error } = await Promise.race([fetchPromise, timeoutPromise]));
+        clearTimeout(timer);
+        if (error) throw error;
+      } catch (sdkErr) {
+        clearTimeout(timer);
+        console.warn("Supabase SDK failed, trying REST fallback:", sdkErr);
+        data = await fetchProductsREST();
+      }
+    } else {
+      // Fallback: direct REST fetch (works even if CDN script was blocked)
+      data = await fetchProductsREST();
     }
-
-    const timeoutPromise = new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error("Request timeout")), CONFIG.REQUEST_TIMEOUT_MS);
-    });
-    const fetchPromise = state.supabase
-      .from("products")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .range(0, CONFIG.PAGE_SIZE - 1);
-
-    const { data, error } = await Promise.race([fetchPromise, timeoutPromise]);
-    clearTimeout(timer);
-
-    if (error) throw error;
     if (!Array.isArray(data)) throw new Error("Invalid products response");
 
     state.products = data
@@ -3680,8 +3707,12 @@ async function loadProducts() {
     clearTimeout(timer);
     state.loading = false;
     $("productGrid").innerHTML = "";
-    console.error("LUMÉRA products load error:", err);
-    showProductStatus(L().loadError, "error", { label: L().retry, onClick: loadProducts });
+    console.error("LUMERA products load error:", err);
+    const detail = (err && (err.message || err.error_description || err.details || err.hint))
+      ? String(err.message || err.error_description || err.details || err.hint)
+      : "";
+    const msg = detail ? (L().loadError + " (" + detail + ")") : L().loadError;
+    showProductStatus(msg, "error", { label: L().retry, onClick: loadProducts });
   }
 }
 
