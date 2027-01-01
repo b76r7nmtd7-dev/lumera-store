@@ -4205,7 +4205,7 @@ async function sendOrder(event) {
     };
 
     const { error } = CONFIG.TURNSTILE_SITE_KEY
-      ? await state.supabase.functions.invoke("create-order", { body: { order: orderData, token } })
+      ? await state.supabase.functions.invoke("super-responder", { body: { order: orderData, token } })
       : await state.supabase.from("orders").insert(orderData);
     if (error) throw error;
 
