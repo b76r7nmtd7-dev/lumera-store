@@ -3536,7 +3536,8 @@ function renderCollectionTiles(categories) {
   const featured = categories.slice(0, 4);
   section.hidden = false;
   grid.innerHTML = featured.map((c, i) => {
-    const img = productByCategory(c.key)?.image || Object.values(MEDIA)[i % 2];
+    const match = state.products.find(p => p.category_key === c.key) || state.products[i] || null;
+    const img = (match && match.image) || Object.values(MEDIA)[i % Object.values(MEDIA).length] || MEDIA.abaya1;
     const label = escapeHTML(c.label);
     const count = state.products.filter(p => p.category_key === c.key).length;
     const countLabel = state.lang === "ar" ? `${count} قطعة` : `${count} item${count === 1 ? "" : "s"}`;
@@ -3611,6 +3612,17 @@ function renderEmirates() {
   select.value = current;
 }
 
+/* Ensure Supabase SDK client exists (used by checkout, tracking, reviews, products) */
+function ensureSupabase() {
+  if (!state.supabase && window.supabase?.createClient) {
+    state.supabase = window.supabase.createClient(
+      CONFIG.SUPABASE_URL,
+      CONFIG.SUPABASE_PUBLISHABLE_KEY
+    );
+  }
+  return state.supabase;
+}
+
 /* Load Products from Supabase (with timeout & retry) */
 async function loadProducts() {
   state.loading = true;
@@ -3647,12 +3659,7 @@ async function loadProducts() {
 
     if (window.supabase) {
       try {
-        if (!state.supabase) {
-          state.supabase = window.supabase.createClient(
-            CONFIG.SUPABASE_URL,
-            CONFIG.SUPABASE_PUBLISHABLE_KEY
-          );
-        }
+        ensureSupabase();
         const timeoutPromise = new Promise((_, reject) => {
           timer = setTimeout(() => reject(new Error("Request timeout")), CONFIG.REQUEST_TIMEOUT_MS);
         });
@@ -4823,6 +4830,7 @@ $("installBtn").addEventListener("click", async () => {
 });
 
 /* Init */
+ensureSupabase();
 $("year").textContent = new Date().getFullYear();
 state.cart = readCart();
 state.wishlist = readWishlist();
